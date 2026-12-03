@@ -1,0 +1,67 @@
+{
+  "openssl_version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+  "payload_sha256": "b6c6218c77a54fe12a4be1a30e0e5f73f0ea6ebb5e9392fad663a2c7fa29e505",
+  "measurements": [
+    {
+      "profile": "protocol-q",
+      "recipient_algorithm": "ML-KEM-768",
+      "sender_algorithm": "ML-DSA-65",
+      "payload_bytes": 43,
+      "encrypted_der_bytes": 1385,
+      "signed_der_bytes": 4982,
+      "round_trips": 5,
+      "distinct_encryptions": 5,
+      "median_round_trip_ms": 58.83,
+      "exact_recovery": true,
+      "refused": {
+        "changed_sender_signature": true,
+        "wrong_trusted_sender": true,
+        "changed_gcm_tag_with_valid_signature": true,
+        "wrong_recipient_key": true
+      }
+    },
+    {
+      "profile": "rsa-3072",
+      "recipient_algorithm": "RSA",
+      "sender_algorithm": "RSA",
+      "payload_bytes": 43,
+      "encrypted_der_bytes": 636,
+      "signed_der_bytes": 1329,
+      "round_trips": 5,
+      "distinct_encryptions": 5,
+      "median_round_trip_ms": 64.12,
+      "exact_recovery": true,
+      "refused": {
+        "changed_sender_signature": true,
+        "wrong_trusted_sender": true,
+        "changed_gcm_tag_with_valid_signature": true,
+        "wrong_recipient_key": true
+      }
+    },
+    {
+      "profile": "p256",
+      "recipient_algorithm": "EC",
+      "sender_algorithm": "EC",
+      "payload_bytes": 43,
+      "encrypted_der_bytes": 340,
+      "signed_der_bytes": 662,
+      "round_trips": 5,
+      "distinct_encryptions": 5,
+      "median_round_trip_ms": 59.21,
+      "exact_recovery": true,
+      "refused": {
+        "changed_sender_signature": true,
+        "wrong_trusted_sender": true,
+        "changed_gcm_tag_with_valid_signature": true,
+        "wrong_recipient_key": true
+      }
+    }
+  ],
+  "provider_archive": "conda-forge/win-64/openssl-4.1.1-hcddeb53_0.conda",
+  "archive_sha256": "a862eae048594707fe783c50b22b22642bdb1986559a9b4beeced6890ba4a127",
+  "local_library_sha256": {
+    "libcrypto-4-x64.dll": "32573425b5335201cae404263528e5b5de591c78582d5aac2ae3f7a4eb50f227",
+    "libssl-4-x64.dll": "e1d8bb68415204016f0732c1495f600facfb4ec12b305982df160673c9e6f356"
+  }
+}

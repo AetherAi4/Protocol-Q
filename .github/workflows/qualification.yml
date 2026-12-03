@@ -1,0 +1,18 @@
+name: Public fixture qualification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install ".[ibm,test]" zstandard==0.25.0
+      - run: python tests/windows_provider.py
+      - run: python -m pytest -q

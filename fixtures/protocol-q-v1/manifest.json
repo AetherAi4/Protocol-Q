@@ -1,0 +1,7 @@
+{
+  "profile": "protocol-q",
+  "payload_sha256": "b6c6218c77a54fe12a4be1a30e0e5f73f0ea6ebb5e9392fad663a2c7fa29e505",
+  "signed_sha256": "6fa8c659218ffd787cdd6e2e568e06b631a8ce0630257f17e8ee316b49199914",
+  "encrypted_sha256": "8d780ff0cebdb2eaf14999cd88f51ea1ddfb742e12be4b4752f457617a212b18",
+  "scope": "Generated public fixture. Static outer signature and inner digest can be checked offline. Private keys discarded."
+}

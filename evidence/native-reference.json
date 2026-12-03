@@ -1,0 +1,12 @@
+{
+  "upstream_preflight_revision": "d764988bb7da73fcd4529b67928c8fd43ca4d120",
+  "upstream_blob": "e6e9629456740457dd1dd2435e7c77fdb71f05d1",
+  "reference": "RFC 9936 Appendix C public vector from Atlas preflight",
+  "vector_sha256": "e514ca67fcf4cd89883fe6a7294e15c05baef6799d37ba900a92fbae7b4b21cf",
+  "native_reference_open": true,
+  "native_modified_tag_refused": true,
+  "installed_protocol_q_seal_open_exact_recovery": true,
+  "installed_version": "0.1.0",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7"
+}
