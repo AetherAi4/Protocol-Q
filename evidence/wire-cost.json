@@ -1,0 +1,185 @@
+[
+  {
+    "measurements": [
+      {
+        "distinct_encryptions": 2,
+        "encrypted_der_bytes": 1385,
+        "exact_recovery": true,
+        "median_round_trip_ms": 90.54,
+        "payload_bytes": 43,
+        "profile": "protocol-q",
+        "recipient_algorithm": "ML-KEM-768",
+        "refused": {
+          "changed_gcm_tag_with_valid_signature": true,
+          "changed_sender_signature": true,
+          "wrong_recipient_key": true,
+          "wrong_trusted_sender": true
+        },
+        "round_trips": 2,
+        "sender_algorithm": "ML-DSA-65",
+        "signed_der_bytes": 4982
+      },
+      {
+        "distinct_encryptions": 2,
+        "encrypted_der_bytes": 636,
+        "exact_recovery": true,
+        "median_round_trip_ms": 70.35,
+        "payload_bytes": 43,
+        "profile": "rsa-3072",
+        "recipient_algorithm": "RSA",
+        "refused": {
+          "changed_gcm_tag_with_valid_signature": true,
+          "changed_sender_signature": true,
+          "wrong_recipient_key": true,
+          "wrong_trusted_sender": true
+        },
+        "round_trips": 2,
+        "sender_algorithm": "RSA",
+        "signed_der_bytes": 1329
+      },
+      {
+        "distinct_encryptions": 2,
+        "encrypted_der_bytes": 340,
+        "exact_recovery": true,
+        "median_round_trip_ms": 60.48,
+        "payload_bytes": 43,
+        "profile": "p256",
+        "recipient_algorithm": "EC",
+        "refused": {
+          "changed_gcm_tag_with_valid_signature": true,
+          "changed_sender_signature": true,
+          "wrong_recipient_key": true,
+          "wrong_trusted_sender": true
+        },
+        "round_trips": 2,
+        "sender_algorithm": "EC",
+        "signed_der_bytes": 661
+      }
+    ],
+    "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+    "openssl_version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+    "payload_sha256": "b6c6218c77a54fe12a4be1a30e0e5f73f0ea6ebb5e9392fad663a2c7fa29e505"
+  },
+  {
+    "measurements": [
+      {
+        "distinct_encryptions": 2,
+        "encrypted_der_bytes": 5442,
+        "exact_recovery": true,
+        "median_round_trip_ms": 102.27,
+        "payload_bytes": 4096,
+        "profile": "protocol-q",
+        "recipient_algorithm": "ML-KEM-768",
+        "refused": {
+          "changed_gcm_tag_with_valid_signature": true,
+          "changed_sender_signature": true,
+          "wrong_recipient_key": true,
+          "wrong_trusted_sender": true
+        },
+        "round_trips": 2,
+        "sender_algorithm": "ML-DSA-65",
+        "signed_der_bytes": 9039
+      },
+      {
+        "distinct_encryptions": 2,
+        "encrypted_der_bytes": 4693,
+        "exact_recovery": true,
+        "median_round_trip_ms": 65.9,
+        "payload_bytes": 4096,
+        "profile": "rsa-3072",
+        "recipient_algorithm": "RSA",
+        "refused": {
+          "changed_gcm_tag_with_valid_signature": true,
+          "changed_sender_signature": true,
+          "wrong_recipient_key": true,
+          "wrong_trusted_sender": true
+        },
+        "round_trips": 2,
+        "sender_algorithm": "RSA",
+        "signed_der_bytes": 5386
+      },
+      {
+        "distinct_encryptions": 2,
+        "encrypted_der_bytes": 4397,
+        "exact_recovery": true,
+        "median_round_trip_ms": 60.53,
+        "payload_bytes": 4096,
+        "profile": "p256",
+        "recipient_algorithm": "EC",
+        "refused": {
+          "changed_gcm_tag_with_valid_signature": true,
+          "changed_sender_signature": true,
+          "wrong_recipient_key": true,
+          "wrong_trusted_sender": true
+        },
+        "round_trips": 2,
+        "sender_algorithm": "EC",
+        "signed_der_bytes": 4718
+      }
+    ],
+    "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+    "openssl_version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+    "payload_sha256": "4fdb34615a6242712486412b1eaac1321655646d9ccc9a42509f36364e6a8d18"
+  },
+  {
+    "measurements": [
+      {
+        "distinct_encryptions": 2,
+        "encrypted_der_bytes": 1049927,
+        "exact_recovery": true,
+        "median_round_trip_ms": 79.31,
+        "payload_bytes": 1048576,
+        "profile": "protocol-q",
+        "recipient_algorithm": "ML-KEM-768",
+        "refused": {
+          "changed_gcm_tag_with_valid_signature": true,
+          "changed_sender_signature": true,
+          "wrong_recipient_key": true,
+          "wrong_trusted_sender": true
+        },
+        "round_trips": 2,
+        "sender_algorithm": "ML-DSA-65",
+        "signed_der_bytes": 1053530
+      },
+      {
+        "distinct_encryptions": 2,
+        "encrypted_der_bytes": 1049178,
+        "exact_recovery": true,
+        "median_round_trip_ms": 84.64,
+        "payload_bytes": 1048576,
+        "profile": "rsa-3072",
+        "recipient_algorithm": "RSA",
+        "refused": {
+          "changed_gcm_tag_with_valid_signature": true,
+          "changed_sender_signature": true,
+          "wrong_recipient_key": true,
+          "wrong_trusted_sender": true
+        },
+        "round_trips": 2,
+        "sender_algorithm": "RSA",
+        "signed_der_bytes": 1049877
+      },
+      {
+        "distinct_encryptions": 2,
+        "encrypted_der_bytes": 1048882,
+        "exact_recovery": true,
+        "median_round_trip_ms": 82.76,
+        "payload_bytes": 1048576,
+        "profile": "p256",
+        "recipient_algorithm": "EC",
+        "refused": {
+          "changed_gcm_tag_with_valid_signature": true,
+          "changed_sender_signature": true,
+          "wrong_recipient_key": true,
+          "wrong_trusted_sender": true
+        },
+        "round_trips": 2,
+        "sender_algorithm": "EC",
+        "signed_der_bytes": 1049208
+      }
+    ],
+    "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+    "openssl_version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+    "payload_sha256": "8aaa8a1c588ac40e165ae11677ad803950d34f8d01edd97af4a09b5ee9b2ff4e"
+  }
+]

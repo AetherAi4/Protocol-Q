@@ -1,0 +1,58 @@
+{
+  "scope": "Installed local wheels built from selected package inputs on one Windows host; generated fixture identities and release data",
+  "protocol_q_runtime_revision": "249ecd89f1b0725481179e54546244880f04478c",
+  "runtime_python_sources_match_installed": true,
+  "products": {
+    "aether_atlas": {
+      "source_revision": "0b8db384adecae467f7e5561217a159e0feb8657",
+      "pr": "https://github.com/AetherAi4/AETHER-ATLAS/pull/208",
+      "wheel": "aether_atlas-0.1.0-py3-none-any.whl",
+      "sha256": "3b96455e70c86238b4a0e23006ac4e1e88922c0ccc68046b89a4abe173fb603c"
+    },
+    "aether_predator": {
+      "source_revision": "77bd08c0d6a42bbc13dd07489a9493277e7bd350",
+      "pr": "https://github.com/AetherAi4/AETHER-PREDATOR-M/pull/547",
+      "wheel": "aether_predator-2.0.0-py3-none-any.whl",
+      "sha256": "75c18bfc5acd8818324594fb125f06fb03f34930989010eb993acca27435285e"
+    }
+  },
+  "atlas_pr_head": "f2112be8b46306069a1e01a6919dcea08499e87f",
+  "atlas_post_build_changes": [
+    "peer policy test fixture serialization",
+    "documentation"
+  ],
+  "cms_interop_receipt_sha256": "79a56dbb4ec1c210689ca9f310cfa4dce3b2000fcbbac09a370ffe178b7f8a43",
+  "compiled_java_peer_sha256": "efb6263772d81337fa726be006322a948767d99f7d948bb42aeeba8c7e961800",
+  "eclipse_compiler_3_26_0_sha256": "ac0ba5876eaf7ebb47749a0d1be179c51f194b9dd0b875d1c09e1b530f5a2db5",
+  "java_test_runtime": "1.8.0_211-b12",
+  "wire_cost_receipt_sha256": "619a0ce6f6454283bb9ab9cfbf45b64c2f67885a48561a333021a1681501e79c",
+  "scoped_pytest": [
+    {
+      "paths": [
+        "Protocol-Q/tests"
+      ],
+      "passed": 17,
+      "warnings": 2
+    },
+    {
+      "paths": [
+        "aether-atlas/tests/test_delivery_peer_policy.py",
+        "aether-atlas/tests/test_atlas_delivery.py"
+      ],
+      "passed": 12
+    },
+    {
+      "paths": [
+        "tests/test_ship_confidential_delivery.py",
+        "tests/test_ship_pipeline.py"
+      ],
+      "passed": 23
+    }
+  ],
+  "remaining": [
+    "enrolled recipient challenge",
+    "nominated archive offline recovery and independent operator timing",
+    "historical validation evidence",
+    "client rollout"
+  ]
+}

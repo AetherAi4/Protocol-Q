@@ -1,0 +1,82 @@
+{
+  "scope": "generated fixture; enrolled laptop and nominated historical ZIP untested",
+  "provider": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+  "classpath_sha256": {
+    "bcpkix-jdk18on-1.87.jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1",
+    "bcprov-jdk18on-1.87.jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+    "bcutil-jdk18on-1.87.jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0"
+  },
+  "bc_peer_source_sha256": "ee5443267d38ac0f37641597f03ab297f6422edebf66f6738aad34bce385d2e0",
+  "package": "sha256:85f7bc5e987f20e0dc8a853d72cae8491d7ce11077da5a7b5d006de771321ff8",
+  "target": "sha256:2f973fd94f099ef107909ced7ebd737c804832dd3e9b1903c6978481b8d1197e",
+  "native_to_bc_exact": true,
+  "bc_to_atlas_exact": true,
+  "product_receipts": [
+    {
+      "operation": "deliver",
+      "package_digest": "sha256:85f7bc5e987f20e0dc8a853d72cae8491d7ce11077da5a7b5d006de771321ff8",
+      "peer_policy_digest": "sha256:b0b41aa235183bed6bba27d125339affce86b36d775eb3b3e08efbfa2b2359b1",
+      "plan_digest": "sha256:a8e212a486f09e7111a46cde8c31ec67e1cde75e4811949075e8e7da0083d3e1",
+      "profile": "protocol-q",
+      "result_digest": "sha256:5b0ae613e22a024bf554dca068e8e955bdacc79571d5c5855bd001e4ae07cd28",
+      "status": "MATCH",
+      "wire_digest": "sha256:09b23bb55ecb6aae4d7342287e898065ca5db0ea9b63e1f5e3249d0d3e9480b2"
+    },
+    {
+      "operation": "receive",
+      "package_digest": "sha256:85f7bc5e987f20e0dc8a853d72cae8491d7ce11077da5a7b5d006de771321ff8",
+      "peer_policy_digest": "sha256:b0b41aa235183bed6bba27d125339affce86b36d775eb3b3e08efbfa2b2359b1",
+      "plan_digest": "sha256:a8e212a486f09e7111a46cde8c31ec67e1cde75e4811949075e8e7da0083d3e1",
+      "profile": "protocol-q",
+      "result_digest": "sha256:5b0ae613e22a024bf554dca068e8e955bdacc79571d5c5855bd001e4ae07cd28",
+      "status": "MATCH",
+      "wire_digest": "sha256:abae1e9d09df7d371a5d0851a59e30f2879a35ff835319b6b7b32dca0960f174"
+    },
+    {
+      "operation": "deliver",
+      "package_digest": "sha256:85f7bc5e987f20e0dc8a853d72cae8491d7ce11077da5a7b5d006de771321ff8",
+      "peer_policy_digest": "sha256:b0b41aa235183bed6bba27d125339affce86b36d775eb3b3e08efbfa2b2359b1",
+      "plan_digest": "sha256:a8e212a486f09e7111a46cde8c31ec67e1cde75e4811949075e8e7da0083d3e1",
+      "profile": "protocol-q",
+      "result_digest": "sha256:5b0ae613e22a024bf554dca068e8e955bdacc79571d5c5855bd001e4ae07cd28",
+      "status": "MATCH",
+      "wire_digest": "sha256:df77db04551823b64acee4ba6499566c7a85d8702f7d235672f3a83f5b5e9a7b"
+    },
+    {
+      "operation": "receive",
+      "package_digest": "sha256:85f7bc5e987f20e0dc8a853d72cae8491d7ce11077da5a7b5d006de771321ff8",
+      "peer_policy_digest": "sha256:b0b41aa235183bed6bba27d125339affce86b36d775eb3b3e08efbfa2b2359b1",
+      "plan_digest": "sha256:a8e212a486f09e7111a46cde8c31ec67e1cde75e4811949075e8e7da0083d3e1",
+      "profile": "protocol-q",
+      "result_digest": "sha256:5b0ae613e22a024bf554dca068e8e955bdacc79571d5c5855bd001e4ae07cd28",
+      "status": "MATCH",
+      "wire_digest": "sha256:df77db04551823b64acee4ba6499566c7a85d8702f7d235672f3a83f5b5e9a7b"
+    }
+  ],
+  "refusals_without_output": {
+    "native_to_bc_bad_signature": "BC refused",
+    "native_to_bc_resigned_bad_tag": "BC refused",
+    "bc_to_atlas_bad_signature": "PROTOCOL_Q_TRANSPORT_REFUSED",
+    "bc_to_atlas_resigned_bad_tag": "PROTOCOL_Q_TRANSPORT_REFUSED",
+    "revoked": "REVISION_REVOKED",
+    "expired": "STALE_LOCAL_POLICY",
+    "audience": "AUDIENCE_MISMATCH",
+    "peer_key_rotated": "PEER_CERTIFICATE_MISMATCH",
+    "peer_trust_expired": "STALE_PEER_POLICY",
+    "peer_audience": "PEER_POLICY_SCOPE_MISMATCH",
+    "stale_plan": "STALE_OR_UNAPPROVED_PLAN",
+    "wrong_package_authority": "INVALID_SIGNATURE"
+  },
+  "duplicate_preserved_existing_bytes": "DELIVERY_OUTPUT_EXISTS",
+  "zip_exchanges": {
+    "native": {
+      "wire": "sha256:1c7b9ef7671110eb167b7417652011dd31b7a36fc8d934706ffe1e99e17dbac9",
+      "recovered": "sha256:2f973fd94f099ef107909ced7ebd737c804832dd3e9b1903c6978481b8d1197e"
+    },
+    "bc": {
+      "wire": "sha256:ddf6d7394be7d3abf355fa92d986621e3dd46fc67ec9478414246341021f3a83",
+      "recovered": "sha256:2f973fd94f099ef107909ced7ebd737c804832dd3e9b1903c6978481b8d1197e"
+    }
+  }
+}
