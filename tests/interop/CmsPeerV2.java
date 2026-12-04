@@ -1,5 +1,6 @@
 // Independent Protocol-Q v2 fixture peer using Bouncy Castle CMS and JCA.
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -37,9 +38,17 @@ public final class CmsPeerV2 {
 
     private static byte[] bounded(Path path, int limit) throws Exception {
         try (InputStream in = Files.newInputStream(path)) {
-            byte[] bytes = in.readNBytes(limit + 1);
-            require(bytes.length <= limit, "Input exceeds the Protocol-Q v2 " + limit + "-byte limit");
-            return bytes;
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int remaining = limit + 1;
+            while (remaining > 0) {
+                int n = in.read(buffer, 0, Math.min(remaining, buffer.length));
+                if (n == -1) break;
+                bytes.write(buffer, 0, n);
+                remaining -= n;
+            }
+            require(remaining > 0, "Input exceeds the Protocol-Q v2 " + limit + "-byte limit");
+            return bytes.toByteArray();
         }
     }
 
