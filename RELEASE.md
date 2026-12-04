@@ -1,4 +1,6 @@
-# Prepare the Protocol-Q public profile
+# Historical four-file profile review
+
+The installable Apache-2.0 CLI is distributed from the [public release](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) with [its own source inventory](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/RIGHTS.md). The procedure below records the earlier, narrower owner-review candidate.
 
 The proposed distribution consists of the following four files. The source repository is private.
 

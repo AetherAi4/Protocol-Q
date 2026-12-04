@@ -1,45 +1,29 @@
 # Protocol-Q
 
-**Post-quantum package delivery for Aether.** Seal a file for one enrolled recipient, authenticate the sender, and recover the original bytes. Protocol-Q implements the Protocol L delivery profile in CMS. Installed Predator Ship and Atlas builds exchanged signed verification packages with an independent Bouncy Castle peer on generated fixtures. Package release requires a separate Atlas authorization decision.
+**Send one file to one recipient with post-quantum encryption.** Protocol-Q signs the encrypted envelope, checks both peer certificate fingerprints, and opens the file only after authentication. The standalone Apache-2.0 CLI runs locally with Python and OpenSSL.
 
-[Wire profile](PROFILE.md) · [Public test vector](fixtures/protocol-q-v1/manifest.json) · [Two-way CMS receipt](evidence/cms-interop.json) · [Security and wire cost](#security-and-wire-cost)
+**[Download the GitHub preview](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [Two-person Windows quickstart](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md) · [Browse the licensed source](https://github.com/AetherAi4/Protocol-Q/tree/v0.1.0rc4)**
 
 ## What travels with a package
 
 ```text
 CMS SignedData                         ML-DSA-65 sender signature
-└── CMS AuthEnvelopedData
-    ├── Recipient information          ML-KEM-768 → HKDF-SHA-256 → AES-256 key wrap
-    └── Encrypted package + tag        AES-256-GCM
+â””â”€â”€ CMS AuthEnvelopedData
+    â”œâ”€â”€ Recipient information          ML-KEM-768 â†’ HKDF-SHA-256 â†’ AES-256 key wrap
+    â””â”€â”€ Encrypted package + tag        AES-256-GCM
 ```
 
-The sender needs an authenticated recipient public key. The recipient needs a trusted sender certificate and its own decapsulation key. The reader checks the exact sender pin and allowed suite, verifies the signature, then authenticates the ciphertext before creating the output file. A successful transport open returns package bytes. The consuming application still checks the audience, current authorization, approved plan and inner release signature. [Wire profile](PROFILE.md) · [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) · [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
+The sender needs an authenticated recipient public key. The recipient needs a trusted sender certificate and its own decapsulation key. The reader checks the exact sender pin and allowed suite, verifies the signature, then authenticates the ciphertext before creating the output file. A successful transport open returns package bytes. The consuming application still checks the audience, current authorization, approved plan and inner release signature. [Wire profile](PROFILE.md) Â· [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) Â· [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
 
-## Seal and open
+## First exchange
 
-Install Python 3.10+ and an approved OpenSSL build on each endpoint. The current preflight accepts OpenSSL 4.0.x from 4.0.4 and 4.1.x from 4.1.1. Take the executable digest from approved build provenance, apply current vendor patch guidance and provision trusted shared libraries, provider modules and loader settings. The CLI digest check covers the executable.
-
-```sh
-python -m pip install .
-
-# Sender
-protocol-q seal --openssl /path/to/openssl --sha256 APPROVED_DIGEST \
-  --sender-cert sender.pem --recipient-cert recipient.pem --key sender.key \
-  package.atlas delivery.der
-
-# Recipient
-protocol-q open --openssl /path/to/openssl --sha256 APPROVED_DIGEST \
-  --sender-cert sender.pem --recipient-cert recipient.pem --key recipient.key \
-  delivery.der recovered.atlas
-```
-
-Use an ML-DSA-65 sender certificate and an ML-KEM-768 recipient certificate selected through authenticated enrollment. Protect the plaintext output directory with the recipient's access policy. Files and envelopes are limited to 16 MiB, including envelope overhead on the wire. Output uses a new name in a directory supporting hard links. Existing paths are refused.
+Install the release wheel on both endpoints. Bob creates his recipient key and authenticates his public-key fingerprint to Alice. Alice seals her file and gives Bob the envelope and authenticated sender and recipient pins. Bob opens the envelope and compares the recovered file hash. The quickstart includes a one-byte tampering test and the expected refusal. Use Python 3.10+, a qualified native OpenSSL build, and a new output filename on a filesystem supporting hard links. The complete envelope must fit within 16 MiB. [Commands, prerequisites and expected results](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)
 
 ## Security and wire cost
 
-**Why choose this profile?** For a package that must stay confidential for years, both the recipient key exchange and the sender signature matter. ML-KEM-768 and ML-DSA-65 target NIST post-quantum security category 3. RSA-3072 and P-256 carry roughly 128 bits of estimated classical strength and are vulnerable to a sufficiently capable quantum computer. All three fixtures encrypt the file bytes with AES-256-GCM. NIST assigns the category to the public-key primitives. The full delivery also depends on enrollment, implementation and key custody. [NIST transition guidance, Tables 2–5](https://doi.org/10.6028/NIST.IR.8547) · [NIST key-management guidance, Table 2](https://doi.org/10.6028/NIST.SP.800-57pt1r5)
+**Why choose this profile?** For a package that must stay confidential for years, both the recipient key exchange and the sender signature matter. ML-KEM-768 and ML-DSA-65 target NIST post-quantum security category 3. RSA-3072 and P-256 carry roughly 128 bits of estimated classical strength and are vulnerable to a sufficiently capable quantum computer. All three fixtures encrypt the file bytes with AES-256-GCM. NIST assigns the category to the public-key primitives. The full delivery also depends on enrollment, implementation and key custody. [NIST transition guidance, Tables 2â€“5](https://doi.org/10.6028/NIST.IR.8547) Â· [NIST key-management guidance, Table 2](https://doi.org/10.6028/NIST.SP.800-57pt1r5)
 
-**What does that choice cost on the wire?** The table shows signed envelope bytes from one Windows OpenSSL 4.1.1 run. Each cell represents the final envelope of two successful fresh round trips on the same public input. Sender certificates were provisioned separately. ECDSA signature encoding can change a P-256 total slightly between runs. [Measured results](evidence/wire-cost.json) · [Reproduce the measurements](tests/test_wire_cost.py)
+**What does that choice cost on the wire?** The table shows signed envelope bytes from one Windows OpenSSL 4.1.1 run. Each cell represents the final envelope of two successful fresh round trips on the same public input. Sender certificates were provisioned separately. ECDSA signature encoding can change a P-256 total slightly between runs. [Measured results](evidence/wire-cost.json) Â· [Reproduce the measurements](tests/test_wire_cost.py)
 
 | Public payload | Protocol-Q | RSA-3072 / PSS | P-256 ECDH / ECDSA |
 | --- | ---: | ---: | ---: |
@@ -47,13 +31,13 @@ Use an ML-DSA-65 sender certificate and an ML-KEM-768 recipient certificate sele
 | 4 KiB | 9,039 B | 5,386 B | 4,718 B |
 | 1 MiB | 1,053,530 B | 1,049,877 B | 1,049,208 B |
 
-The frozen 4,982-byte envelope contains a **3,309-byte ML-DSA signature**, a **1,088-byte ML-KEM ciphertext**, 43 bytes of encrypted payload and 542 bytes for everything else, including the wrapped key, nonce, GCM tag, signer and recipient identifiers, and DER framing. That explains why the difference is conspicuous on a short message. At 1 MiB, Protocol-Q added **4,954 bytes (0.472% of payload)** in this run. [Public vector](fixtures/protocol-q-v1/manifest.json) · [FIPS 203, Table 3](https://doi.org/10.6028/NIST.FIPS.203) · [FIPS 204, Table 2](https://doi.org/10.6028/NIST.FIPS.204)
+The frozen 4,982-byte envelope contains a **3,309-byte ML-DSA signature**, a **1,088-byte ML-KEM ciphertext**, 43 bytes of encrypted payload and 542 bytes for everything else, including the wrapped key, nonce, GCM tag, signer and recipient identifiers, and DER framing. That explains why the difference is conspicuous on a short message. At 1 MiB, Protocol-Q added **4,954 bytes (0.472% of payload)** in this run. [Public vector](fixtures/protocol-q-v1/manifest.json) Â· [FIPS 203, Table 3](https://doi.org/10.6028/NIST.FIPS.203) Â· [FIPS 204, Table 2](https://doi.org/10.6028/NIST.FIPS.204)
 
 Every profile recovered identical bytes and rejected a changed signature, an untrusted signer, a wrong recipient key and a re-signed damaged GCM tag at every measured size. Re-signing the damaged ciphertext makes the last check reach AEAD verification. The separate five-round timing receipt includes four CLI process starts per round and excludes key generation. Timing and rejection counts establish local behavior; estimating cryptanalytic work requires a threat model. [Native comparison receipt](evidence/windows-native.json)
 
 ## Reproduce the evidence
 
-**Installed confidential delivery.** The qualified entry points are `atlas-delivery deliver/receive` and `predator ship deliver/receive`. They accept a signed verification manifest, a separately supplied target ZIP and host-owned peer and release policies. Four operations agreed on one approved release result. A separate exchange encrypted and recovered the generated ZIP bytes in both directions. A client canary requires fresh evidence from the enrolled recipient. Inner Atlas signing still uses Ed25519. [Two-way replay guide](tests/interop/README.md) · [Build pins and tests](evidence/product-builds.json) · [Atlas integration](https://github.com/AetherAi4/AETHER-ATLAS/pull/208) · [Predator integration](https://github.com/AetherAi4/AETHER-PREDATOR-M/pull/547)
+**Installed confidential delivery.** The qualified entry points are `atlas-delivery deliver/receive` and `predator ship deliver/receive`. They accept a signed verification manifest, a separately supplied target ZIP and host-owned peer and release policies. Four operations agreed on one approved release result. A separate exchange encrypted and recovered the generated ZIP bytes in both directions. A client canary requires fresh evidence from the enrolled recipient. Inner Atlas signing still uses Ed25519. [Two-way replay guide](tests/interop/README.md) Â· [Build pins and tests](evidence/product-builds.json) Â· [Atlas integration](https://github.com/AetherAi4/AETHER-ATLAS/pull/208) Â· [Predator integration](https://github.com/AetherAi4/AETHER-PREDATOR-M/pull/547)
 
 ```sh
 python -m pip install ".[test]"
@@ -63,7 +47,7 @@ protocol-q compare --openssl /absolute/path/to/openssl --sha256 APPROVED_DIGEST 
 
 For pytest, set `PROTOCOL_Q_OPENSSL` to the trusted absolute executable path and `PROTOCOL_Q_OPENSSL_SHA256` to its approved digest. Run `python -m pytest -q`. Run `python -m pytest -q -s tests/test_wire_cost.py` to see each profile's measurements at each payload size. Without a configured provider, pytest marks native cases skipped. Classical suites are available only in the comparison harness.
 
-The pinned native provider opened the public RFC 9936 Appendix C reference and rejected its modified tag. A separate installed CLI round trip recovered the target-profile payload. The published reference uses ML-KEM-512. Protocol-Q's own fixtures use ML-KEM-768. [Reference receipt](evidence/native-reference.json) · [RFC 9936 Appendix C](https://www.rfc-editor.org/rfc/rfc9936.html#appendix-C)
+The pinned native provider opened the public RFC 9936 Appendix C reference and rejected its modified tag. A separate installed CLI round trip recovered the target-profile payload. The published reference uses ML-KEM-512. Protocol-Q's own fixtures use ML-KEM-768. [Reference receipt](evidence/native-reference.json) Â· [RFC 9936 Appendix C](https://www.rfc-editor.org/rfc/rfc9936.html#appendix-C)
 
 ## Optional IBM target probe
 
@@ -77,6 +61,6 @@ The default samples a public one-qubit circuit through Qiskit Runtime SamplerV2 
 
 ## Source and release scope
 
-The profile descends from the Atlas Protocol L rehearsal. Nano's target inspection and canonical encoding come from MIT-licensed Nano at `a1884e4fbbcb5bf6f4345e5856d0ce1348d8764d`. [Nano compilation source](https://github.com/AetherAi4/Nano/blob/a1884e4fbbcb5bf6f4345e5856d0ce1348d8764d/nano_qsearch/compile.py) · [Nano notice](LICENSES/Nano-MIT.txt)
+The profile descends from the Atlas Protocol L rehearsal. Nano's target inspection and canonical encoding come from MIT-licensed Nano at `a1884e4fbbcb5bf6f4345e5856d0ce1348d8764d`. [Nano compilation source](https://github.com/AetherAi4/Nano/blob/a1884e4fbbcb5bf6f4345e5856d0ce1348d8764d/nano_qsearch/compile.py) Â· [Nano notice](LICENSES/Nano-MIT.txt)
 
-The open-source candidate contains the delivery profile and three generated public-vector files. The private implementation, product integration evidence and Nano/Qiskit tools have separate distribution scope. A deterministic export builds the four files directly from a pinned Git revision. Apache-2.0 is proposed for that selection, pending rights-holder approval. [Release contents and owner review](RELEASE.md)
+The Apache-2.0 distribution covers the files in the CLI release tag, including the Protocol L-derived runtime and generated public vector. This development branch also houses separate Aether integrations and research tooling. [Distribution inventory and notices](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/RIGHTS.md) · [License](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/LICENSE)
