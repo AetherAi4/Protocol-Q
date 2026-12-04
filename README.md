@@ -111,7 +111,7 @@ protocol-q mission send mission.json --index 0 --message 0123456789abcdef
 - **A 32-bit check is small.** It catches readout noise and casual tampering. A blind forgery succeeds about once in four billion tries, which is far weaker than a full message authentication code.
 - **It is a reference construction.** Predator's own deployed check lives in its private software and has not been shown to match this one.
 
-Measured on the local noise model only, ten random messages per row: with one shot, 2 of 10 briefings came back exact and were accepted; with a majority over 8 shots, 10 of 10. No IBM service or hardware was contacted. [Local baseline](evidence/commops-local-baseline.json) · [Tests and fixed vector](tests/test_commops.py) · [Construction](protocol_q/commops.py)
+Measured on the local noise model only, ten random messages per row: with one shot, 2 of 10 briefings came back exact and were accepted; with a majority over 8 shots, 10 of 10. A finer search with twenty messages per row found 18, 17, 19, 20 and 20 accepted at 3, 4, 5, 6 and 7 shots, so 6 was the smallest count that got every briefing through. Twenty messages cannot rule out a failure rate of a few percent, and a refused briefing is simply sent again, never accepted wrong. No IBM service or hardware was contacted. [Local baseline](evidence/commops-local-baseline.json) · [Shot search](evidence/commops-shot-search.json) · [Tests and fixed vector](tests/test_commops.py) · [Construction](protocol_q/commops.py)
 
 ## Inventory your keys and certificates
 
