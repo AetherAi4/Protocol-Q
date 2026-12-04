@@ -1,8 +1,19 @@
-# Protocol-Q
+# Protocol-Q — post-quantum file encryption
 
-**Send one file to one recipient with post-quantum encryption.** Protocol-Q signs the encrypted envelope, checks both peer certificate fingerprints, and opens the file only after authentication. The standalone Apache-2.0 CLI runs locally with Python and OpenSSL.
+**Send a signed, encrypted file to one recipient.** Protocol-Q is a local Python CLI that uses OpenSSL to encrypt for the recipient with ML-KEM-768 and sign the envelope with ML-DSA-65. The recipient checks both certificate fingerprints and authenticates the file before writing plaintext.
 
-**[Download the GitHub preview](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [Two-person Windows quickstart](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md) · [Browse the licensed source](https://github.com/AetherAi4/Protocol-Q/tree/v0.1.0rc4)**
+Windows and Ubuntu exchanged files in both directions on one workstation. An independent CMS implementation, Bouncy Castle, opened files produced by Protocol-Q, and Protocol-Q opened files produced by Bouncy Castle. [Test receipts](evidence/rc4-platforms.json)
+
+## Try the CLI
+
+In an activated Python 3.10+ virtual environment, install the Apache-2.0 RC4 preview directly from GitHub. The URL pins the published wheel’s SHA-256.
+
+```sh
+python -m pip install "https://github.com/AetherAi4/Protocol-Q/releases/download/v0.1.0rc4/aether_protocol_q-0.1.0rc4-py3-none-any.whl#sha256=8745df19d29459ab880a874a8c857d2dd8eada5cbe34331f91b0589b5eef0082"
+protocol-q --help
+```
+
+The help lists `seal` and `open`. To exchange your first file, follow the quickstart to select a qualified OpenSSL build and authenticate the peer fingerprints. [Two-person Windows quickstart](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md) · [Release files and checksums](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4)
 
 ## What travels with a package
 
@@ -15,9 +26,7 @@ CMS SignedData                         ML-DSA-65 sender signature
 
 The sender needs an authenticated recipient public key. The recipient needs a trusted sender certificate and its own decapsulation key. The reader checks the exact sender pin and allowed suite, verifies the signature, then authenticates the ciphertext before creating the output file. A successful transport open returns package bytes. The consuming application still checks the audience, current authorization, approved plan and inner release signature. [Wire profile](PROFILE.md) · [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) · [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
 
-## First exchange
-
-Install the release wheel on both endpoints. Bob creates his recipient key and authenticates his public-key fingerprint to Alice. Alice seals her file and gives Bob the envelope and authenticated sender and recipient pins. Bob opens the envelope and compares the recovered file hash. The quickstart includes a one-byte tampering test and the expected refusal. Use Python 3.10+, a qualified native OpenSSL build, and a new output filename on a filesystem supporting hard links. The complete envelope must fit within 16 MiB. [Commands, prerequisites and expected results](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)
+The complete envelope must fit within 16 MiB. Choose a new output filename on a filesystem that supports hard links. The quickstart includes a one-byte tampering test and its expected refusal.
 
 ## Tested platforms
 
