@@ -1,9 +1,10 @@
-"""Run the exact downloaded Windows CLI wheel and sdist on a fresh host."""
+"""Qualify the downloaded CLI wheel and sdist on the current host."""
 import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import subprocess
 import sys
 import tarfile
@@ -49,11 +50,12 @@ def replay(args, root):
     for name, artifact_path in (("wheel", wheel), ("sdist", sdist)):
         env = root / name
         run([sys.executable, "-m", "venv", env], root)
-        python = env / "Scripts/python.exe"
+        scripts = env / ("Scripts" if os.name == "nt" else "bin")
+        python = scripts / ("python.exe" if os.name == "nt" else "python")
         run([python, "-m", "pip", "--isolated", "install", "--no-cache-dir", "--index-url",
              "https://pypi.org/simple", artifact_path], root)
         run([python, "-m", "pip", "check"], root)
-        executables.append(env / "Scripts/protocol-q.exe")
+        executables.append(scripts / ("protocol-q.exe" if os.name == "nt" else "protocol-q"))
     rows = []
     wheel_cli, source_cli = executables
     for sender, recipient in ((wheel_cli, source_cli), (source_cli, wheel_cli)):
@@ -64,7 +66,9 @@ def replay(args, root):
              "--classpath", os.pathsep.join([str(root), *jars])], cwd=root)
         rows.append({"sender": sender.parents[1].name, "recipient": recipient.parents[1].name,
                      "result": json.loads(data)})
-    return {"wheel_sha256": args.wheel_sha256, "sdist_sha256": args.sdist_sha256, "runs": rows}
+    return {"platform": platform.system(), "architecture": platform.machine(),
+            "python": platform.python_version(), "wheel_sha256": args.wheel_sha256,
+            "sdist_sha256": args.sdist_sha256, "runs": rows}
 
 
 if __name__ == "__main__":
