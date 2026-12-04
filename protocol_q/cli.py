@@ -9,7 +9,7 @@ from .backend import OpenSSLBackend
 from .delivery import deliver_file
 from .identity import (enroll, fingerprint, format_fingerprint, keygen, operation_files,
                        peer_for_transfer, single_cert)
-from .provider import PRIMARY, Provider
+from .provider import PRIMARY, PROFILES, Provider
 
 BACKENDS = ("native", "openssl")
 DEFAULT_BACKEND = "openssl"   # native becomes the default only after Lane 20 acceptance
@@ -38,14 +38,22 @@ def add_commands(commands, *, require_pins=True):
         command.add_argument("--sender-sha256", help="Authenticated sender certificate DER SHA-256")
         command.add_argument("--recipient-sha256", help="Authenticated recipient certificate DER SHA-256")
         command.add_argument("--key", type=Path, required=True, help=key_help)
+        command.add_argument("--profile", choices=("v1", "v2"), default="v1",
+                             help="Wire layout: v1, or v2 which seals both identities inside (default: v1)")
+        if action == "seal":
+            command.add_argument("--suite", choices=tuple(PROFILES), default="v1",
+                                 help="Algorithm suite to seal with (default: v1)")
+        else:
+            command.add_argument("--min-suite", choices=tuple(PROFILES), default=None,
+                                 help="Refuse envelopes below this suite (order: cnsa2 > v1)")
         command.add_argument("input", type=Path)
         command.add_argument("output", type=Path)
         command.set_defaults(require_pins=require_pins)
 
     gen = commands.add_parser("keygen", help="Create NAME.key (private, 0600) and NAME.pem (share this)")
     _backend_options(gen)
-    gen.add_argument("--profile", choices=("v1",), default="v1",
-                     help="v1: ML-KEM-768 + ML-DSA-65. cnsa2 arrives with the Lane 19 profile table.")
+    gen.add_argument("--suite", choices=tuple(PROFILES), default="v1",
+                     help="v1: ML-KEM-768 + ML-DSA-65. cnsa2: ML-KEM-1024 + ML-DSA-87. Default: v1")
     gen.add_argument("--name", required=True)
     gen.add_argument("--dir", type=Path, default=Path("."))
 
@@ -77,7 +85,7 @@ def transfer(args):
     if args.peer:
         if any(explicit):
             raise ValueError("Use either --to/--from or explicit certificate and pin flags, not both")
-        _peer_transfer(args, backend)
+        suite = _peer_transfer(args, backend)
     else:
         if args.cert:
             raise ValueError("--cert is used with --to/--from")
@@ -88,11 +96,17 @@ def transfer(args):
         role = "sign" if args.command == "seal" else "decrypt"
         own_cert = args.sender_cert if role == "sign" else args.recipient_cert
         with operation_files(own_cert, args.key, role) as (_, key):
-            deliver_file(backend, args.command, args.input, args.output, args.recipient_cert,
-                         args.sender_cert, key, sender_sha256=args.sender_sha256,
-                         recipient_sha256=args.recipient_sha256)
-    return {"operation": args.command, "output": str(args.output), "profile": PRIMARY.name,
-            "backend": backend.name}
+            suite = deliver_file(backend, args.command, args.input, args.output, args.recipient_cert,
+                                 args.sender_cert, key, sender_sha256=args.sender_sha256,
+                                 recipient_sha256=args.recipient_sha256, **_choices(args))
+    profile = "protocol-q-v2" if args.profile == "v2" else PRIMARY.name
+    return {"operation": args.command, "output": str(args.output), "profile": profile,
+            "suite": suite, "backend": backend.name}
+
+
+def _choices(args):
+    return {"profile": args.profile, "suite": getattr(args, "suite", "v1"),
+            "min_suite": getattr(args, "min_suite", None)}
 
 
 def _peer_transfer(args, backend):
@@ -109,8 +123,9 @@ def _peer_transfer(args, backend):
             recipient, recipient_pin = single_cert(own, "decrypt", folder)
             role = "decrypt"
         with operation_files(own, args.key, role) as (_, key):
-            deliver_file(backend, args.command, args.input, args.output, recipient, sender, key,
-                         sender_sha256=sender_pin, recipient_sha256=recipient_pin)
+            return deliver_file(backend, args.command, args.input, args.output, recipient, sender, key,
+                                sender_sha256=sender_pin, recipient_sha256=recipient_pin,
+                                **_choices(args))
 
 
 def identity_command(args):
@@ -121,8 +136,8 @@ def identity_command(args):
             provider = backend.provider
         elif args.openssl or args.sha256:
             raise ValueError("--openssl and --sha256 apply only to --backend openssl")
-        key, pem, digest = keygen(args.name, args.dir, args.profile, args.backend, provider)
-        return {"operation": "keygen", "backend": args.backend, "profile": args.profile,
+        key, pem, digest = keygen(args.name, args.dir, args.suite, args.backend, provider)
+        return {"operation": "keygen", "backend": args.backend, "suite": args.suite,
                 "private_key": str(key), "share_this": str(pem),
                 "fingerprint": format_fingerprint(digest),
                 "next": "Send the .pem to your peer and read this fingerprint to them by voice or in person."}

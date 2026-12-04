@@ -1,0 +1,10 @@
+{
+  "profile": "protocol-q",
+  "suite": "cnsa2",
+  "payload_sha256": "b6c6218c77a54fe12a4be1a30e0e5f73f0ea6ebb5e9392fad663a2c7fa29e505",
+  "signed_sha256": "c71b6939f60d19d93f8708589149588a15a6350b1a91244285d0d737d440311b",
+  "encrypted_sha256": "8fecd6f42c0947f24e57371178e5abe1c794e1980d207d2020928e9dc474e9dd",
+  "generator_openssl": "OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)",
+  "generator_openssl_sha256": "2c92cf17d5b8580ddb030d8eddc4e0f7f9c9dda52681170a526efd72abc14ddb",
+  "scope": "Generated public fixture. Static outer signature and inner digest can be checked offline. Private keys discarded after a recovery check."
+}

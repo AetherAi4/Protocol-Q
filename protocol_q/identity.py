@@ -26,7 +26,11 @@ PEM_CERT = re.compile(rb"-----BEGIN CERTIFICATE-----[A-Za-z0-9+/=\s]+?-----END C
 PEM_KEY = re.compile(rb"-----BEGIN PRIVATE KEY-----[A-Za-z0-9+/=\s]+?-----END PRIVATE KEY-----")
 ML_DSA_65 = "2.16.840.1.101.3.4.3.18"
 ML_KEM_768 = "2.16.840.1.101.3.4.4.2"
-PROFILES = {"v1": (ML_DSA_65, ML_KEM_768)}   # cnsa2 arrives with Lane 19's PROFILES table
+ML_DSA_87 = "2.16.840.1.101.3.4.3.19"
+ML_KEM_1024 = "2.16.840.1.101.3.4.4.3"
+# Suite name -> (signing key type, decryption key type). Same names as provider.PROFILES.
+PROFILES = {"v1": (ML_DSA_65, ML_KEM_768), "cnsa2": (ML_DSA_87, ML_KEM_1024)}
+_OPENSSL_NAMES = {"v1": ("ML-DSA-65", "ML-KEM-768"), "cnsa2": ("ML-DSA-87", "ML-KEM-1024")}
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 VALID_DAYS = 365
 
@@ -151,7 +155,7 @@ def _write_public(path: Path, data: bytes):
 def operation_files(cert_path: Path, key_path: Path, role: str):
     """Yield (single_cert_path, single_key_path) for one role ('sign' or 'decrypt') in a private
     temporary folder. Accepts either an identity bundle or the RC4 one-cert / one-key files."""
-    want_key = {"sign": (ML_DSA_65,), "decrypt": (ML_KEM_768,)}[role]
+    want_key = {"sign": (ML_DSA_65, ML_DSA_87), "decrypt": (ML_KEM_768, ML_KEM_1024)}[role]
     with tempfile.TemporaryDirectory(prefix="protocol-q-") as folder:
         os.chmod(folder, 0o700)
         folder = Path(folder)
@@ -188,15 +192,15 @@ def single_cert(bundle: Path, role: str, folder: Path) -> tuple[Path, str]:
 def keygen(name: str, directory: Path, profile: str = "v1", backend: str = "native", provider=None):
     _check_name(name)
     if profile not in PROFILES:
-        raise IdentityError(f"Profile {profile!r} is not available yet")
+        raise IdentityError(f"Unknown suite {profile!r}")
     key_path, pem_path = directory / f"{name}.key", directory / f"{name}.pem"
     for path in (key_path, pem_path):
         if path.exists():
             raise FileExistsError(f"{path.name} already exists")
     if backend == "native":
-        key_pem, cert_pem = _keygen_native(name)
+        key_pem, cert_pem = _keygen_native(name, profile)
     elif backend == "openssl":
-        key_pem, cert_pem = _keygen_openssl(name, provider)
+        key_pem, cert_pem = _keygen_openssl(name, provider, profile)
     else:
         raise IdentityError("Unknown backend")
     write_private(key_path, key_pem)
@@ -208,13 +212,15 @@ def keygen(name: str, directory: Path, profile: str = "v1", backend: str = "nati
     return key_path, pem_path, fingerprint(pem_path)
 
 
-def _keygen_native(name):
+def _keygen_native(name, suite="v1"):
     from cryptography import x509
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric import mldsa, mlkem
     from cryptography.x509.oid import NameOID
-    signing = mldsa.MLDSA65PrivateKey.generate()
-    decrypting = mlkem.MLKEM768PrivateKey.generate()
+    signing_cls, decrypting_cls = {"v1": (mldsa.MLDSA65PrivateKey, mlkem.MLKEM768PrivateKey),
+                                   "cnsa2": (mldsa.MLDSA87PrivateKey, mlkem.MLKEM1024PrivateKey)}[suite]
+    signing = signing_cls.generate()
+    decrypting = decrypting_cls.generate()
     subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, name)])
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
 
@@ -230,7 +236,7 @@ def _keygen_native(name):
     return keys, certs
 
 
-def _keygen_openssl(name, provider):
+def _keygen_openssl(name, provider, suite="v1"):
     if provider is None:
         raise IdentityError("The openssl backend needs --openssl and --sha256")
     with tempfile.TemporaryDirectory(prefix="protocol-q-keygen-") as folder:
@@ -238,9 +244,10 @@ def _keygen_openssl(name, provider):
         d = Path(folder)
         sk, kk, pub, sc, kc, cnf = (d / n for n in ("s.key", "k.key", "k.pub", "s.pem", "k.pem", "c.cnf"))
         cnf.write_text("[req]\ndistinguished_name=dn\n[dn]\n", encoding="ascii")
-        provider.run(["genpkey", "-algorithm", "ML-DSA-65", "-provparam", "ml-dsa.output_formats=seed-only",
+        dsa, kem = _OPENSSL_NAMES[suite]
+        provider.run(["genpkey", "-algorithm", dsa, "-provparam", "ml-dsa.output_formats=seed-only",
                       "-out", sk])
-        provider.run(["genpkey", "-algorithm", "ML-KEM-768", "-provparam", "ml-kem.output_formats=seed-only",
+        provider.run(["genpkey", "-algorithm", kem, "-provparam", "ml-kem.output_formats=seed-only",
                       "-out", kk])
         provider.run(["req", "-new", "-x509", "-config", cnf, "-key", sk, "-days", str(VALID_DAYS),
                       "-subj", f"/CN={name}", "-set_serial", "1", "-out", sc])

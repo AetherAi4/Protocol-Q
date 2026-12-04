@@ -1,0 +1,177 @@
+{
+  "schema": "protocol-q/cnsa-rules/1",
+  "version": "2026-12-04.1",
+  "note": "Algorithm lists transcribed from the primary NSA documents below. Every entry cites document and PDF page. Table text is quoted as printed; match objects are this tool's machine form of the same row.",
+  "sources": {
+    "csa": {
+      "title": "Announcing the Commercial National Security Algorithm Suite 2.0",
+      "kind": "Cybersecurity Advisory",
+      "number": "PP-22-1338",
+      "edition": "SEP 2022 Ver. 1.0",
+      "pages": 10,
+      "url": "https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF",
+      "bytes": 586858,
+      "sha256": "5abe0a74a66d146b6e617ffad981ecf35bd608714aa8d1441c8f444e9c322c55",
+      "last_modified": "Fri, 30 May 2025 18:47:04 GMT",
+      "retrieved": "2026-12-04",
+      "retrieval_note": "The 2022 URL (2022/Sep/07/2003071834) now returns 404; the press release links this re-upload. Its footer still reads PP-22-1338 SEP 2022 Ver. 1.0."
+    },
+    "faq": {
+      "title": "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ",
+      "kind": "Cybersecurity Information Sheet",
+      "number": "U/OO/6072712-26 | PP-26-3194",
+      "edition": "October 2026 Ver. 2.2",
+      "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+      "bytes": 386784,
+      "sha256": "bc430341c4ae2ca9af723dc4425a05f2d6dfc8e401bf36c3827e17b01362c60d",
+      "last_modified": "Mon, 02 Nov 2026 16:09:48 GMT",
+      "retrieved": "2026-12-04",
+      "used_for": "Only where the advisory says TBD: the standardized names and parameter sets of the CRYSTALS algorithms, plus the scope of SHA-3, LMS/XMSS and HashML-DSA."
+    }
+  },
+  "buckets": {
+    "cnsa-2.0": "in CNSA 2.0",
+    "cnsa-1.0": "in CNSA 1.0 interim list",
+    "outside": "outside the NSA suites"
+  },
+  "bucket_basis": [
+    {"claim": "CNSA 1.0 is the current required suite during the transition; CNSA 2.0 is the future one.", "source": "csa", "page": 4},
+    {"claim": "CNSA 1.0 is the current standard while CNSA 2.0 is the future one.", "source": "csa", "page": 9}
+  ],
+  "suites": {
+    "cnsa-2.0": [
+      {
+        "id": "cnsa2.aes-256",
+        "algorithm": "Advanced Encryption Standard (AES)",
+        "function": "Symmetric block cipher for information protection",
+        "specification": "FIPS PUB 197",
+        "parameters": "Use 256-bit keys for all classification levels.",
+        "refs": [{"source": "csa", "page": 3, "table": "II"}, {"source": "csa", "page": 9, "table": "IV"}, {"source": "faq", "page": 7}],
+        "match": {"kind": "symmetric", "algorithm": "aes", "bits": 256},
+        "inventory_use": "Listed for completeness. Key files in scope do not carry symmetric keys."
+      },
+      {
+        "id": "cnsa2.ml-kem-1024",
+        "algorithm": "ML-KEM (previously CRYSTALS-Kyber)",
+        "function": "Asymmetric algorithm for key establishment",
+        "specification": "FIPS PUB 203",
+        "parameters": "ML-KEM-1024 for all classification levels.",
+        "refs": [{"source": "faq", "page": 7}, {"source": "faq", "page": 11, "note": "Only ML-KEM and ML-DSA are in CNSA 2.0."}, {"source": "csa", "page": 4, "table": "III", "note": "Advisory text: CRYSTALS-Kyber, specification TBD, Level V parameters."}, {"source": "csa", "page": 9, "table": "IV"}],
+        "match": {"kind": "public-key", "algorithm": "ml-kem", "parameter_set": "ML-KEM-1024"}
+      },
+      {
+        "id": "cnsa2.ml-dsa-87",
+        "algorithm": "ML-DSA (previously CRYSTALS-Dilithium)",
+        "function": "Asymmetric algorithm for digital signatures in any use case, including signing firmware and software",
+        "specification": "FIPS PUB 204",
+        "parameters": "ML-DSA-87 for all classification levels.",
+        "refs": [{"source": "faq", "page": 7}, {"source": "faq", "page": 11}, {"source": "faq", "page": 15, "note": "HashML-DSA is not allowed at the present time."}, {"source": "csa", "page": 4, "table": "III", "note": "Advisory text: CRYSTALS-Dilithium, specification TBD, Level V parameters."}, {"source": "csa", "page": 9, "table": "IV"}],
+        "match": {"kind": "public-key", "algorithm": "ml-dsa", "parameter_set": "ML-DSA-87"},
+        "signature": {"scheme": "ml-dsa", "hash": null}
+      },
+      {
+        "id": "cnsa2.sha-384-512",
+        "algorithm": "Secure Hash Algorithm (SHA)",
+        "function": "Algorithm for computing a condensed representation of information",
+        "specification": "FIPS PUB 180-4",
+        "parameters": "Use SHA-384 or SHA-512 for all classification levels.",
+        "refs": [{"source": "csa", "page": 3, "table": "II"}, {"source": "csa", "page": 9, "table": "IV"}, {"source": "faq", "page": 8}],
+        "match": {"kind": "hash", "names": ["sha384", "sha512"]}
+      },
+      {
+        "id": "cnsa2.lms-xmss",
+        "algorithm": "Leighton-Micali Signature (LMS) & Xtended Merkle Signature Scheme (XMSS)",
+        "function": "Asymmetric algorithm for digitally signing firmware and software",
+        "specification": "NIST SP 800-208",
+        "parameters": "All parameters approved for all classification levels. LMS SHA-256/192 is recommended.",
+        "refs": [{"source": "csa", "page": 3, "table": "I"}, {"source": "csa", "page": 9, "table": "IV"}, {"source": "faq", "page": 8, "note": "Listed under Algorithms Allowed in Specific Applications."}, {"source": "faq", "page": 11, "note": "HSS and XMSSMT are not allowed."}],
+        "match": {"kind": "public-key", "algorithm": "lms-xmss"},
+        "inventory_use": "Listed for traceability. The cryptography package cannot parse LMS or XMSS key files, so this tool never reports them."
+      },
+      {
+        "id": "cnsa2.sha3-hardware",
+        "algorithm": "Secure Hash Algorithm 3 (SHA-3)",
+        "function": "Algorithm used for computing a condensed representation of information as part of hardware integrity",
+        "specification": "FIPS PUB 202",
+        "parameters": "SHA3-384 or SHA3-512 allowed for internal hardware functionality only (e.g., boot-up integrity checks)",
+        "refs": [{"source": "faq", "page": 8}],
+        "match": {"kind": "hash-restricted", "names": ["sha3-384", "sha3-512"], "scope": "internal hardware functionality only"},
+        "inventory_use": "Restricted scope. Does not place a certificate signature in any suite."
+      }
+    ],
+    "cnsa-1.0": [
+      {
+        "id": "cnsa1.aes-256",
+        "algorithm": "Advanced Encryption Standard (AES)",
+        "function": "Symmetric block cipher for information protection",
+        "specification": "FIPS PUB 197",
+        "parameters": "Use 256-bit keys for all classification levels.",
+        "refs": [{"source": "csa", "page": 10, "table": "V"}],
+        "match": {"kind": "symmetric", "algorithm": "aes", "bits": 256},
+        "inventory_use": "Listed for completeness. Key files in scope do not carry symmetric keys."
+      },
+      {
+        "id": "cnsa1.ecdh-p384",
+        "algorithm": "Elliptic Curve Diffie-Hellman (ECDH) Key Exchange",
+        "function": "Asymmetric algorithm for key establishment",
+        "specification": "NIST SP 800-56A",
+        "parameters": "Use Curve P-384 for all classification levels.",
+        "refs": [{"source": "csa", "page": 10, "table": "V"}],
+        "match": {"kind": "public-key", "algorithm": "ec", "curve": "secp384r1"}
+      },
+      {
+        "id": "cnsa1.ecdsa-p384",
+        "algorithm": "Elliptic Curve Digital Signature Algorithm (ECDSA)",
+        "function": "Asymmetric algorithm for digital signatures",
+        "specification": "FIPS PUB 186-4",
+        "parameters": "Use Curve P-384 for all classification levels.",
+        "refs": [{"source": "csa", "page": 10, "table": "V"}],
+        "match": {"kind": "public-key", "algorithm": "ec", "curve": "secp384r1"},
+        "signature": {"scheme": "ecdsa", "signer_curve": "secp384r1"}
+      },
+      {
+        "id": "cnsa1.sha-384",
+        "algorithm": "Secure Hash Algorithm (SHA)",
+        "function": "Algorithm for computing a condensed representation of information",
+        "specification": "FIPS PUB 180-4",
+        "parameters": "Use SHA-384 for all classification levels.",
+        "refs": [{"source": "csa", "page": 10, "table": "V"}],
+        "match": {"kind": "hash", "names": ["sha384"]}
+      },
+      {
+        "id": "cnsa1.dh-3072",
+        "algorithm": "Diffie-Hellman (DH) Key Exchange",
+        "function": "Asymmetric algorithm for key establishment",
+        "specification": "IETF RFC 3526",
+        "parameters": "Minimum 3072-bit modulus for all classification levels",
+        "refs": [{"source": "csa", "page": 10, "table": "V"}],
+        "match": {"kind": "public-key", "algorithm": "dh", "min_bits": 3072}
+      },
+      {
+        "id": "cnsa1.rsa-3072-kex",
+        "algorithm": "RSA",
+        "function": "Asymmetric algorithm for key establishment",
+        "specification": "FIPS SP 800-56B",
+        "parameters": "Minimum 3072-bit modulus for all classification levels",
+        "refs": [{"source": "csa", "page": 10, "table": "V"}],
+        "match": {"kind": "public-key", "algorithm": "rsa", "min_bits": 3072}
+      },
+      {
+        "id": "cnsa1.rsa-3072-sig",
+        "algorithm": "RSA",
+        "function": "Asymmetric algorithm for digital signatures",
+        "specification": "FIPS PUB 186-4",
+        "parameters": "Minimum 3072-bit modulus for all classification levels.",
+        "refs": [{"source": "csa", "page": 10, "table": "V"}],
+        "match": {"kind": "public-key", "algorithm": "rsa", "min_bits": 3072},
+        "signature": {"scheme": "rsa", "signer_min_bits": 3072}
+      }
+    ]
+  },
+  "composition": [
+    "A public key is in a suite when an entry of kind public-key in that suite matches its algorithm and parameter.",
+    "A certificate signature is in a suite only when that suite has a signature entry for the scheme, the signer key matches it, and (for schemes that use a separate hash) the hash is listed in that same suite.",
+    "Anything not placed in either suite is outside the NSA suites.",
+    "If the answer depends on a signer key that is not in the scanned set, the signature is reported as not determined."
+  ]
+}

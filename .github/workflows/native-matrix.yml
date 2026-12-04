@@ -59,13 +59,12 @@ jobs:
           javac -cp "$jars" -d "$bc" tests/interop/CmsPeer.java
           echo "BC_CLASSPATH=$bc$sep$jars" >> "$GITHUB_ENV"
       - name: Differential matrix, refusal controls and time-boxed fuzz
-        run: python -m pytest -q -rs tests/test_native.py tests/test_native_interop.py tests/test_native_fuzz.py tests/test_delivery.py
+        run: python -m pytest -q -rs tests/test_native.py tests/test_native_interop.py tests/test_native_fuzz.py tests/test_delivery.py tests/test_backend_matrix.py tests/test_profile_suite_matrix.py
       - name: Quickstart rehearsal from a locally built wheel
         shell: bash
         run: |
-          python tools/export_cli.py HEAD "$RUNNER_TEMP/stage"
-          python -m pip wheel --no-deps -w "$RUNNER_TEMP/dist" "$RUNNER_TEMP/stage"
-          python tools/quickstart_replay.py release/cli/README.md --install-from "$(ls "$RUNNER_TEMP"/dist/*.whl)" \
+          python -m pip wheel --no-deps -w "$RUNNER_TEMP/dist" .
+          python tools/quickstart_replay.py docs/quickstart.md --install-from "$(ls "$RUNNER_TEMP"/dist/*.whl)" \
             --output quickstart-receipt.json
       - uses: actions/upload-artifact@v4
         with:

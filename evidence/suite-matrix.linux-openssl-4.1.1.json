@@ -1,0 +1,150 @@
+{
+  "provider": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "openssl_sha256": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da",
+  "classpath_sha256": {},
+  "peer_source_sha256": "ade8fa91ec021e1dce046ba4f6979fe5364a60f5eb21e47387b2eff99aa51ffa",
+  "passed": 14,
+  "ran": 14,
+  "not_run_columns": [
+    [
+      "cnsa2",
+      "bc->openssl"
+    ],
+    [
+      "cnsa2",
+      "openssl->bc"
+    ],
+    [
+      "v1",
+      "bc->openssl"
+    ],
+    [
+      "v1",
+      "openssl->bc"
+    ]
+  ],
+  "cells": [
+    {
+      "suite": "v1",
+      "direction": "openssl->openssl",
+      "control": "round_trip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "suite": "v1",
+      "direction": "openssl->openssl",
+      "control": "changed_signature",
+      "status": "pass",
+      "detail": "RuntimeError: CMS Verification failure\n40175FE42F7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-"
+    },
+    {
+      "suite": "v1",
+      "direction": "openssl->openssl",
+      "control": "resigned_damaged_gcm_tag",
+      "status": "pass",
+      "detail": "RuntimeError: Error decrypting CMS structure\n40571EE0E37F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_"
+    },
+    {
+      "suite": "v1",
+      "direction": "openssl->openssl",
+      "control": "wrong_recipient_key",
+      "status": "pass",
+      "detail": "RuntimeError: Error decrypting CMS using private key\n4017D205BA7F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementati"
+    },
+    {
+      "suite": "v1",
+      "direction": "openssl->bc",
+      "control": "*",
+      "status": "not_run"
+    },
+    {
+      "suite": "v1",
+      "direction": "bc->openssl",
+      "control": "*",
+      "status": "not_run"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "round_trip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "changed_signature",
+      "status": "pass",
+      "detail": "RuntimeError: CMS Verification failure\n40E79EB75D7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "resigned_damaged_gcm_tag",
+      "status": "pass",
+      "detail": "RuntimeError: Error decrypting CMS structure\n40C7BECBBC7F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "wrong_recipient_key",
+      "status": "pass",
+      "detail": "RuntimeError: Error decrypting CMS using private key\n4047341EF47F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementati"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "downgrade_v1_with_min_cnsa2",
+      "status": "pass",
+      "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "mixed_mlkem1024_under_mldsa65",
+      "status": "pass",
+      "detail": "ProfileMismatch: Mixed suite: ML-DSA-65 signature over ML-KEM-1024 recipient"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "mixed_mlkem768_under_mldsa87",
+      "status": "pass",
+      "detail": "ProfileMismatch: Mixed suite: ML-DSA-87 signature over ML-KEM-768 recipient"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "cnsa2_with_hkdf_sha256",
+      "status": "pass",
+      "detail": "ProfileMismatch: cnsa2 key derivation does not match the suite"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "cnsa2_with_shake256_digest",
+      "status": "pass",
+      "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->openssl",
+      "control": "v1_with_hkdf_sha384",
+      "status": "pass",
+      "detail": "ProfileMismatch: v1 key derivation does not match the suite"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "openssl->bc",
+      "control": "*",
+      "status": "not_run"
+    },
+    {
+      "suite": "cnsa2",
+      "direction": "bc->openssl",
+      "control": "*",
+      "status": "not_run"
+    }
+  ]
+}

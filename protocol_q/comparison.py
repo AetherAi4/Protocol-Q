@@ -7,7 +7,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from .provider import PRIMARY, Provider, Suite
+from .provider import CNSA2, PRIMARY, Provider, Suite
 
 
 BASELINES = (
@@ -75,10 +75,8 @@ def _compare(provider, suite, directory, repeats):
     def describe(wire):
         return provider.run(["cms", "-cmsout", "-print", "-inform", "DER"], wire).decode()
     outer, inner = describe(signed), describe(encrypted)
-    required = [suite.recipient_oid, "2.16.840.1.101.3.4.1.46"]
-    if suite == PRIMARY:
-        required.extend(["1.2.840.113549.1.9.16.3.28", "2.16.840.1.101.3.4.1.45"])
-    if suite.signature_oid not in outer or any(oid not in inner for oid in required):
+    required = [suite.recipient_oid, "2.16.840.1.101.3.4.1.46", *suite.required_oids]
+    if suite.signature_oid not in outer or any(oid not in inner + outer for oid in required):
         raise ValueError("Fixture used an unexpected algorithm")
 
     def damaged(data):

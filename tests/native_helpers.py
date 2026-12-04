@@ -17,9 +17,9 @@ RFC9936_SHA256 = "e514ca67fcf4cd89883fe6a7294e15c05baef6799d37ba900a92fbae7b4b21
 class Party:
     """One person's files, split the way deliver_file takes them."""
 
-    def __init__(self, folder: Path, name: str, backend="native", provider=None):
+    def __init__(self, folder: Path, name: str, backend="native", provider=None, suite="v1"):
         folder.mkdir(parents=True, exist_ok=True)
-        self.key, self.pem, self.fingerprint = keygen(name, folder, "v1", backend, provider)
+        self.key, self.pem, self.fingerprint = keygen(name, folder, suite, backend, provider)
         self.sign_cert, self.sign_pin = single_cert(self.pem, "sign", folder)
         self.enc_cert, self.enc_pin = single_cert(self.pem, "decrypt", folder)
         self.sign_key = self._split(folder, "sign")

@@ -1,0 +1,1 @@
+Plain text with no key material. The inventory must not count this file.

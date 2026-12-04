@@ -1,0 +1,55 @@
+name: Protocol-Q v2 candidate qualification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'PROFILE-v2.md'
+      - 'protocol_q/**'
+      - 'tests/interop/**'
+      - 'release/**v2*'
+      - 'tools/**v2*'
+      - '.github/workflows/protocol-q-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installed-v2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Stage reference provider and pinned dependencies
+        run: |
+          python -m pip --isolated install zstandard==0.25.0
+          python tests/posix_providers.py
+          mkdir qualification-inputs
+          python -m pip --isolated download --no-deps --only-binary=:all: --dest qualification-inputs \
+            pyasn1==0.6.5 pyasn1-alt-modules==0.4.10 setuptools==70.2.0 wheel==0.47.0 packaging==26.2
+          for artifact in bcprov bcpkix bcutil; do
+            jar="$artifact-jdk18on-1.87.jar"
+            curl --fail --location --silent --show-error \
+              "https://repo.maven.apache.org/maven2/org/bouncycastle/$artifact-jdk18on/1.87/$jar" \
+              --output "qualification-inputs/$jar"
+          done
+      - name: Qualify both offline installs
+        run: |
+          python tools/replay_v2_cli.py HEAD --inputs qualification-inputs \
+            --provider-root "$(dirname "$(dirname "$PROTOCOL_Q_OPENSSL")")" \
+            --provider-manifest release/v2-openssl-linux-x64.json \
+            --older-openssl "$OLDER_OPENSSL" --older-sha256 "$OLDER_OPENSSL_SHA256" \
+            --artifacts v2-build --output v2-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: protocol-q-v2-qualification-receipt
+          path: v2-receipt.json
+          if-no-files-found: error

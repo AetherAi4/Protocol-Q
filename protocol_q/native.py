@@ -15,11 +15,13 @@ from pathlib import Path
 
 from cryptography import x509
 from cryptography.exceptions import InvalidSignature, InvalidTag, UnsupportedAlgorithm
-from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import mldsa, mlkem
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.keywrap import InvalidUnwrap, aes_key_unwrap, aes_key_wrap
+
+from .provider import PROFILES
 from pyasn1.codec.der import decoder, encoder
 from pyasn1.error import PyAsn1Error
 from pyasn1.type import tag, univ, useful
@@ -170,6 +172,13 @@ def load_private_key(path: Path, family: dict):
     return name, key
 
 
+def _private_key_oid(data: bytes) -> str:
+    blocks = re.findall(rb"-----BEGIN PRIVATE KEY-----([A-Za-z0-9+/=\s]+)-----END PRIVATE KEY-----", data)
+    _need(len(blocks) == 1, "Supply exactly one unencrypted PEM private key")
+    der = base64.b64decode(b"".join(blocks[0].split()), validate=True)
+    return _no_parameters(_decode(der, rfc5958.OneAsymmetricKey())["privateKeyAlgorithm"])
+
+
 def _check_expanded(name, key, expanded):
     """Refuse a seed+expanded key whose two halves disagree, without re-deriving the expansion."""
     public = key.public_key().public_bytes_raw()
@@ -259,11 +268,12 @@ def open_auth_enveloped(wire: bytes, select_recipient, decapsulate) -> bytes:
                                _attributes_aad(env["authAttrs"]))
 
 
-def seal_auth_enveloped(data: bytes, recipient: Certificate) -> bytes:
+def seal_auth_enveloped(data: bytes, recipient: Certificate, kdf_oid: str = SEAL_HKDF) -> bytes:
     kem_name = _cert_algorithm(recipient, ML_KEM)
+    _need(kdf_oid in HKDF_OIDS, "Unsupported key derivation")
     secret, kemct = recipient.public_key().encapsulate()
     kek_length = WRAP_OIDS[SEAL_WRAP]
-    kek = _derive_kek(SEAL_HKDF, secret, SEAL_WRAP, kek_length)
+    kek = _derive_kek(kdf_oid, secret, SEAL_WRAP, kek_length)
     cek = AESGCM.generate_key(bit_length=8 * GCM_OIDS[SEAL_GCM])
     nonce = os.urandom(12)
     sealed = AESGCM(cek).encrypt(nonce, data, b"")
@@ -274,7 +284,7 @@ def seal_auth_enveloped(data: bytes, recipient: Certificate) -> bytes:
     recipient.issuer_and_serial(kemri["rid"]["issuerAndSerialNumber"])
     kemri["kem"] = _algorithm(recipient.algorithm)
     kemri["kemct"] = kemct
-    kemri["kdf"] = _algorithm(SEAL_HKDF)
+    kemri["kdf"] = _algorithm(kdf_oid)
     kemri["kekLength"] = kek_length
     kemri["wrap"] = _algorithm(SEAL_WRAP)
     kemri["encryptedKey"] = aes_key_wrap(kek, cek)
@@ -325,28 +335,34 @@ def _attribute(attr_type, value):
     return attribute
 
 
-def sign_signed_data(data: bytes, signer: Certificate, key_name: str, key) -> bytes:
+def sign_signed_data(data: bytes, signer: Certificate, key_name: str, key,
+                     digest_oid: str = SHAKE256, econtent_type=None) -> bytes:
+    """Sign `data` as attached content. With `econtent_type`, `data` is the bare value of
+    that type (the v2 layout signs an AuthEnvelopedData value directly)."""
     dsa_name = _cert_algorithm(signer, ML_DSA)
+    _need(digest_oid in ALLOWED_DIGESTS[dsa_name], "Digest too weak for this ML-DSA level")
+    content_oid = rfc5652.id_data if econtent_type is None else univ.ObjectIdentifier(econtent_type)
     _need(dsa_name == key_name and key.public_key().public_bytes_raw() == signer.public_key().public_bytes_raw(),
           "Signing key does not match the signer certificate")
     now = datetime.datetime.now(datetime.timezone.utc)
     si = rfc5652.SignerInfo()
     si["version"] = 1
     signer.issuer_and_serial(si["sid"]["issuerAndSerialNumber"])
-    si["digestAlgorithm"] = _algorithm(SHAKE256)
+    si["digestAlgorithm"] = _algorithm(digest_oid)
     attrs = si["signedAttrs"]
     for i, attribute in enumerate((
-            _attribute(ID_CONTENT_TYPE, rfc5652.id_data),
+            _attribute(ID_CONTENT_TYPE, content_oid),
             _attribute(ID_SIGNING_TIME, useful.UTCTime(now.strftime("%y%m%d%H%M%SZ"))),
-            _attribute(ID_MESSAGE_DIGEST, univ.OctetString(_digest(SHAKE256, data))))):
+            _attribute(ID_MESSAGE_DIGEST, univ.OctetString(_digest(digest_oid, data))))):
         attrs[i] = attribute
     si["signatureAlgorithm"] = _algorithm(signer.algorithm)
     si["signature"] = key.sign(_signed_attrs_input(si["signedAttrs"]))
 
     signed = rfc5652.SignedData()
-    signed["version"] = 1
-    signed["digestAlgorithms"][0] = _algorithm(SHAKE256)
-    signed["encapContentInfo"]["eContentType"] = rfc5652.id_data
+    # RFC 5652 section 5.1: version 3 when the encapsulated content is not id-data.
+    signed["version"] = 1 if content_oid == rfc5652.id_data else 3
+    signed["digestAlgorithms"][0] = _algorithm(digest_oid)
+    signed["encapContentInfo"]["eContentType"] = content_oid
     signed["encapContentInfo"]["eContent"] = signed["encapContentInfo"]["eContent"].clone(data)
     signed["signerInfos"][0] = si
     return _content_info(rfc5652.id_signedData, signed)
@@ -422,13 +438,39 @@ class NativeBackend:
         except _INPUT_ERRORS as exc:
             raise NativeRefusal(f"Native backend refused the input ({type(exc).__name__})") from exc
 
-    def encrypt_cms(self, data, recipient_cert):
-        return self._guard(lambda: seal_auth_enveloped(bytes(data), Certificate.from_file(recipient_cert)))
+    def encrypt_cms(self, data, recipient_cert, entry=None):
+        entry = entry or PROFILES["v1"]
 
-    def sign_cms(self, data, signer_cert, signer_key):
+        def run():
+            cert = Certificate.from_file(recipient_cert)
+            _need(cert.algorithm == entry.kem_oid, "Recipient certificate does not match the suite")
+            _need((entry.wrap_oid, entry.content_oid) == (SEAL_WRAP, SEAL_GCM), "Unsupported suite")
+            return seal_auth_enveloped(bytes(data), cert, entry.kdf_oid)
+        return self._guard(run)
+
+    def sign_cms(self, data, signer_cert, signer_key, entry=None, econtent_type=None):
+        entry = entry or PROFILES["v1"]
+
         def run():
             name, key = load_private_key(signer_key, ML_DSA)
-            return sign_signed_data(bytes(data), Certificate.from_file(signer_cert), name, key)
+            cert = Certificate.from_file(signer_cert)
+            _need(cert.algorithm == entry.signature_oid, "Signer certificate does not match the suite")
+            # OpenSSL signs ML-DSA attributes with SHAKE256 unless the suite names a digest.
+            return sign_signed_data(bytes(data), cert, name, key,
+                                    entry.digest_oid or SHAKE256, econtent_type)
+        return self._guard(run)
+
+    def public_key_der(self, path, kind):
+        """SubjectPublicKeyInfo DER of a certificate ("cert") or of a private key ("key")."""
+        def run():
+            if kind == "cert":
+                public = Certificate.from_file(path).public_key()
+            else:
+                data = Path(path).read_bytes()
+                family = ML_DSA if _private_key_oid(data) in ML_DSA else ML_KEM
+                public = load_private_key(path, family)[1].public_key()
+            return public.public_bytes(serialization.Encoding.DER,
+                                       serialization.PublicFormat.SubjectPublicKeyInfo)
         return self._guard(run)
 
     def verify_cms(self, wire, signer_cert):

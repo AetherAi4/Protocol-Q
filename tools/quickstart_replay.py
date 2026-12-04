@@ -27,6 +27,8 @@ BLOCK = re.compile(r"<!-- quickstart:(both|alice|bob) -->\s*```sh\n(.*?)```", re
 WINDOWS = os.name == "nt"
 
 
+GITHUB_SOURCE = '"git+https://github.com/AetherAi4/Protocol-Q"'
+
 def blocks(readme: str):
     found = {"alice": [], "bob": []}
     for who, body in BLOCK.findall(readme):
@@ -54,7 +56,7 @@ def run_lines(lines, cwd, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("readme", type=Path)
-    parser.add_argument("--install-from", type=Path, help="Install this wheel instead of from PyPI (rehearsal only)")
+    parser.add_argument("--install-from", type=Path, help="Install this wheel instead of from GitHub (rehearsal only)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     text = args.readme.read_text(encoding="utf-8")
@@ -80,7 +82,9 @@ def main():
         for who, bs in script.items():
             install, keygen, *transfer = bs
             if args.install_from:
-                install = [ln.replace("--pre aether-protocol-q", str(args.install_from.resolve())) for ln in install]
+                install = [ln.replace(GITHUB_SOURCE, str(args.install_from.resolve())) for ln in install]
+                if not any(str(args.install_from.resolve()) in ln for ln in install):
+                    raise RuntimeError("The quickstart's install line no longer matches GITHUB_SOURCE")
             setup[who] = install + keygen
             rest[who] = [ln for b in transfer for ln in b]
         activate = next(ln for ln in setup["alice"] if "activate" in ln)
@@ -107,7 +111,7 @@ def main():
         receipt = {
             "readme_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "platform": platform.platform(), "python": platform.python_version(),
-            "install_source": str(args.install_from.name) if args.install_from else "PyPI (aether-protocol-q --pre)",
+            "install_source": str(args.install_from.name) if args.install_from else GITHUB_SOURCE,
             "commands_per_person": counts, "floor": FLOOR,
             "seal_backend": sealed["backend"], "open_backend": opened["backend"],
             "exact_recovery": True, "payload_sha256": hashlib.sha256(report).hexdigest(),
