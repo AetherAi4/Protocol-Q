@@ -1,0 +1,38 @@
+{
+  "schema": "protocol-q.commops-local-baseline/v1",
+  "mode": "local-simulation",
+  "model": "FakeFez noise model, matrix-product-state simulator",
+  "hardware_contacted": false,
+  "target_digest": "sha256:b35a99b6abb9a47909d1fe6301b642fedd223a7cf861a09c987a66d276674f9c",
+  "rows": [
+    {
+      "shots": 1,
+      "briefings": 10,
+      "accepted": 2,
+      "mean_exact_shot_fraction": 0.2,
+      "max_bit_errors_after_majority": 4
+    },
+    {
+      "shots": 8,
+      "briefings": 10,
+      "accepted": 10,
+      "mean_exact_shot_fraction": 0.412,
+      "max_bit_errors_after_majority": 0
+    },
+    {
+      "shots": 32,
+      "briefings": 10,
+      "accepted": 10,
+      "mean_exact_shot_fraction": 0.3,
+      "max_bit_errors_after_majority": 0
+    },
+    {
+      "shots": 64,
+      "briefings": 10,
+      "accepted": 10,
+      "mean_exact_shot_fraction": 0.314,
+      "max_bit_errors_after_majority": 0
+    }
+  ],
+  "note": "accepted counts briefings whose exact message came back and passed the check. Ten random messages per row, one seed each. Local model only; no IBM service or hardware was contacted."
+}

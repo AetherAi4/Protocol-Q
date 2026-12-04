@@ -66,6 +66,29 @@ Select it with `--profile v2` on both `seal` and `open`. It is opt-in and RC4 st
 
 Status: qualified on one Windows host against the independent Bouncy Castle peer, with 16 exact recoveries and 116 refusals that wrote no output. The hosted run has not started yet, and no v2 release is published. [Wire profile](PROFILE-v2.md) · [Acceptance matrix](release/acceptance-v2.md) · [Receipts](evidence/protocol-q-v2-windows.json) · [Replay it](release/replay-v2.md)
 
+## Quantum comm ops: a keyed briefing through an IBM device
+
+This is the piece Predator's comm-ops work needed from Protocol-Q: a way for two people to share a mission key with post-quantum protection, and a small keyed check that ties each short message to that mission and to one quantum device.
+
+A briefing is 96 bits: 64 message bits and a 32-bit check. The sender prepares those bits on 96 qubits and measures them. The receiver reads the bits back and accepts the message only if the check matches, the device is the one the mission names, and the mission has not expired.
+
+```sh
+python -m pip install "aether-protocol-q[ibm] @ git+https://github.com/AetherAi4/Protocol-Q"
+protocol-q ibm-probe                      # prints the device's target digest
+protocol-q mission new --id demo-01 --target-digest sha256:... --not-after 2027-01-01T00:00:00Z mission.json
+protocol-q seal --backend native --profile v2 --to bob.pem --expect "<bob's fingerprint>" --key alice.key mission.json mission.pq
+protocol-q mission send mission.json --index 0 --message 0123456789abcdef
+```
+
+`mission send` runs on IBM's local FakeFez model unless you name a live backend. What this is and is not:
+
+- **It is classical information read from a quantum device.** Nothing is transmitted by quantum effects, and nothing here is quantum key distribution.
+- **The mission key is the secret.** Seal `mission.json` before it leaves your machine. The `--profile v2` layout seals both identities inside.
+- **A 32-bit check is small.** It catches readout noise and casual tampering. A blind forgery succeeds about once in four billion tries, which is far weaker than a full message authentication code.
+- **It is a reference construction.** Predator's own deployed check lives in its private software and has not been shown to match this one.
+
+Measured on the local noise model only, ten random messages per row: with one shot, 2 of 10 briefings came back exact and were accepted; with a majority over 8 shots, 10 of 10. No IBM service or hardware was contacted. [Local baseline](evidence/commops-local-baseline.json) · [Tests and fixed vector](tests/test_commops.py) · [Construction](protocol_q/commops.py)
+
 ## Inventory your keys and certificates
 
 Before you can plan a move to post-quantum algorithms, you need to know what you have. `protocol-q inventory` walks a folder and lists every key and certificate it can read. For each one it shows the algorithm, its size or curve, and which NSA list names it: **in CNSA 2.0**, **in CNSA 1.0 interim list**, or **outside the NSA suites**. It only reads files. It never opens a network connection and never prints private key material.
