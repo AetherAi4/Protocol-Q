@@ -13,3 +13,14 @@ python3 tools/replay_v2_cli.py HEAD \
 ```
 
 This command exports the reviewed standalone source inventory, builds a candidate wheel and sdist, installs both separately offline, and invokes the installed commands from temporary fixture directories. It compiles the three Java fixture sources shipped in the sdist. The receipt includes archive contents, hashes, exact toolchain versions, both native install pairings, output byte counts, recovered content hashes, refusal gates, and byte overhead measurements. The keys and envelopes are freshly generated. Run the command from the implementation revision to reproduce the [acceptance matrix](acceptance-v2.md).
+
+## Windows replay
+
+Use the [Windows x64 provider manifest](v2-openssl-windows-x64.json). The Windows run used Python 3.13.5, Java 8u211 and the Eclipse 3.26.0 compiler, with the Bouncy Castle and OpenSSL binaries verified against their hashes. On a Windows runner with a modern JDK, omit the Eclipse option. The driver checks the Eclipse JAR when it is supplied.
+
+```powershell
+python tools/replay_v2_cli.py HEAD --inputs $env:PQ_INPUTS `
+  --provider-root $env:PQ_PROVIDER_ROOT --provider-manifest release/v2-openssl-windows-x64.json `
+  --older-openssl $env:PQ_OLDER_OPENSSL --older-sha256 $env:PQ_OLDER_SHA256 `
+  --ecj $env:PQ_ECJ --artifacts v2-build --output v2-receipt.json
+```

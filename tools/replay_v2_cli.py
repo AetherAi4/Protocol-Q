@@ -15,6 +15,7 @@ from replay_cli_release import JARS, pinned
 
 
 ROOT = Path(__file__).resolve().parents[1]
+ECJ_SHA256 = "ac0ba5876eaf7ebb47749a0d1be179c51f194b9dd0b875d1c09e1b530f5a2db5"
 WHEELHOUSE = {
     "pyasn1-0.6.5-py3-none-any.whl": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587",
     "pyasn1_alt_modules-0.4.10-py3-none-any.whl": "7bd3ff93bcf575fb66e69f4828df5d6d9586fdde4f77d7a991a0d52bc3709cf9",
@@ -53,7 +54,7 @@ def replay(args, root):
         executables = target / ("Scripts" if os.name == "nt" else "bin")
         python = executables / ("python.exe" if os.name == "nt" else "python")
         cli = executables / ("protocol-q.exe" if os.name == "nt" else "protocol-q")
-        run([python, "-I", "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", *wheels], root)
+        run([python, "-I", "-m", "pip", "--isolated", "install", "--no-cache-dir", "--no-index", "--no-deps", *wheels], root)
         return python, cli
 
     builder, _ = environment("build")
@@ -81,16 +82,26 @@ def replay(args, root):
         jar = args.inputs / f"{prefix}-jdk18on-1.87.jar"
         pinned(jar, digest)
         jars.append(str(jar))
-    javac = Path(shutil.which("javac")).resolve(strict=True)
+    if args.ecj:
+        pinned(args.ecj, ECJ_SHA256)
+        java = Path(shutil.which("java")).resolve(strict=True)
+        compiler = [java, "-jar", args.ecj]
+        compiler_flags = ["-1.8"]
+        compiler_sha256 = ECJ_SHA256
+    else:
+        javac = Path(shutil.which("javac")).resolve(strict=True)
+        compiler = [javac]
+        compiler_flags = []
+        compiler_sha256 = hashlib.sha256(javac.read_bytes()).hexdigest()
     classes = root / "classes"
     classes.mkdir()
-    run([javac, "-proc:none", "-cp", os.pathsep.join(jars), "-d", classes,
+    run([*compiler, *compiler_flags, "-proc:none", "-cp", os.pathsep.join(jars), "-d", classes,
          tests / "CmsPeer.java", tests / "CmsPeerV2.java", tests / "CmsPeerV2Fixture.java"], root)
 
     installs = {}
     for name, artifact in (("wheel", wheel), ("sdist", sdist)):
         python, cli = environment(name)
-        run([python, "-I", "-m", "pip", "--isolated", "install", "--no-index", "--no-deps",
+        run([python, "-I", "-m", "pip", "--isolated", "install", "--no-cache-dir", "--no-index", "--no-deps",
              "--no-build-isolation", artifact], root, build_env)
         run([python, "-I", "-m", "pip", "check"], root)
         smoke = run([cli, "open", "--help"], root)
@@ -100,6 +111,7 @@ def replay(args, root):
 
     exchanges = []
     for sender, recipient in (("wheel", "sdist"), ("sdist", "wheel")):
+        print(f"Qualifying {sender} sender and {recipient} receiver", file=sys.stderr, flush=True)
         py, recipient_cli = installs[recipient]
         result = run([py, "-I", tests / "qualify_v2.py", "--sender-cli", installs[sender][1],
                       "--recipient-cli", recipient_cli, "--openssl", openssl, "--sha256", ssl_pin,
@@ -109,8 +121,8 @@ def replay(args, root):
 
     return {
         "revision": revision, "profile": "protocol-q-v2", "provider": manifest,
-        "javac": run([javac, "-version"], root).strip(),
-        "javac_sha256": hashlib.sha256(javac.read_bytes()).hexdigest(),
+        "java_compiler": run([*compiler, "-version"], root).strip(),
+        "java_compiler_sha256": compiler_sha256,
         "pip": run([builder, "-I", "-m", "pip", "--version"], root).split()[1],
         "pinned_python_inputs": WHEELHOUSE,
         "artifacts": {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in (wheel, sdist)},
@@ -124,6 +136,8 @@ if __name__ == "__main__":
     for name in ("inputs", "provider-root", "provider-manifest", "older-openssl"):
         parser.add_argument("--" + name, type=lambda p: Path(p).resolve(strict=True), required=True)
     parser.add_argument("--older-sha256", required=True)
+    parser.add_argument("--ecj", type=lambda p: Path(p).resolve(strict=True),
+                        help="Use the digest-pinned Eclipse 3.26 compiler with Java 8")
     for name in ("artifacts", "output"):
         parser.add_argument("--" + name, type=lambda p: Path(p).resolve(), required=True)
     options = parser.parse_args()
