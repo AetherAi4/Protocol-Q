@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+from ssl import PEM_cert_to_DER_cert
 import subprocess
 import tempfile
 
@@ -56,11 +57,16 @@ def verify(args, root):
     controls = {}
 
     def transfer(action, source, output, *, fault=None, sender="alice.pem", key=None,
-                 native=None, pin=None, preserve=None, reason=None):
+                 native=None, pin=None, preserve=None, reason=None, sender_pin=None, recipient_pin=None):
         sending = action == "seal"
         cli, cwd = (args.sender_cli, alice) if sending else (args.recipient_cli, bob)
+        def fixture_pin(name):
+            return hashlib.sha256(PEM_cert_to_DER_cert((alice / name).read_text())).hexdigest()
+
         result = run([cli, action, "--openssl", native or args.openssl, "--sha256", pin or args.sha256,
                       "--sender-cert", sender, "--recipient-cert", "bob.pem",
+                      "--sender-sha256", sender_pin or fixture_pin(sender),
+                      "--recipient-sha256", recipient_pin or fixture_pin("bob.pem"),
                       "--key", key or ("alice.key" if sending else "bob.key"), source, output],
                      cwd, success=fault is None)
         if fault:
@@ -97,9 +103,11 @@ def verify(args, root):
     transfer("open", bad, denied, fault="changed_signature")
     transfer("open", wire, denied, fault="wrong_trusted_sender", sender="other.pem")
     transfer("open", wire, denied, fault="wrong_recipient_key", key="other.key")
+    transfer("open", wire, denied, fault="wrong_sender_pin", sender_pin="0" * 64, reason="fingerprint mismatch")
+    transfer("seal", report, denied, fault="wrong_recipient_pin", recipient_pin="0" * 64, reason="fingerprint mismatch")
     (bob / "multiple.pem").write_bytes((bob / "other.pem").read_bytes() + (bob / "alice.pem").read_bytes())
     transfer("open", wire, denied, fault="multiple_trusted_senders", sender="multiple.pem",
-             reason="one authenticated PEM")
+             sender_pin="0" * 64, reason="one authenticated PEM")
     verify_flags = ("cms", "-verify", "-binary", "-inform", "DER", "-nointern", "-certfile", "alice.pem", "-noverify")
     inner = ssl(alice, *verify_flags, data=wire.read_bytes())
     damaged_inner = flip(inner)

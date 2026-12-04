@@ -14,7 +14,7 @@ def main():
     benchmark.add_argument("--sha256", required=True, help="Approved executable SHA-256")
     benchmark.add_argument("--baselines", action="store_true", help="Also measure RSA and P-256")
     benchmark.add_argument("--repeats", type=int, default=3)
-    add_commands(commands)
+    add_commands(commands, require_pins=False)
     ibm = commands.add_parser("ibm-probe", help="Compile a public circuit and fingerprint its target")
     ibm.add_argument("--live-backend", help="Read the named IBM target using a configured account; compile only")
     args = parser.parse_args()

@@ -1,7 +1,10 @@
 """Pinned-peer, single-recipient Protocol L CMS transport for Protocol-Q."""
 from pathlib import Path
+import hashlib
+import hmac
 import os
 import re
+import ssl
 import tempfile
 
 from pyasn1.codec.der import decoder, encoder
@@ -86,26 +89,32 @@ def open_envelope(provider, wire, recipient_cert, sender_cert, recipient_key):
                          "-inkey", recipient_key], encrypted)
 
 
-def _snapshot_cert(source, destination):
+def _snapshot_cert(source, destination, expected):
     with source.open("rb") as stream:
         data = stream.read(65537)
     if len(data) > 65536 or not re.fullmatch(
         rb"\s*-----BEGIN CERTIFICATE-----\s+[A-Za-z0-9+/=\r\n]+-----END CERTIFICATE-----\s*", data
     ):
         raise ValueError("Supply one authenticated PEM certificate per peer")
+    if expected is not None:
+        der = ssl.PEM_cert_to_DER_cert(data.strip().decode("ascii"))
+        fingerprint = hashlib.sha256(der).hexdigest()
+        if not re.fullmatch(r"[0-9A-Fa-f]{64}", expected) or not hmac.compare_digest(fingerprint, expected.lower()):
+            raise ValueError("Peer certificate fingerprint mismatch")
     destination.write_bytes(data)
     return destination
 
 
-def deliver_file(provider, action, source, output, recipient_cert, sender_cert, private_key):
+def deliver_file(provider, action, source, output, recipient_cert, sender_cert, private_key,
+                 *, sender_sha256=None, recipient_sha256=None):
     with source.open("rb") as stream:
         data = stream.read(16 * 1024 * 1024 + 1)
     if len(data) > 16 * 1024 * 1024:
         raise ValueError("Input exceeds the 16 MiB in-memory delivery limit")
     key = private_key.resolve(strict=True)
     with tempfile.TemporaryDirectory() as folder:
-        recipient = _snapshot_cert(recipient_cert, Path(folder) / "recipient.pem")
-        sender = _snapshot_cert(sender_cert, Path(folder) / "sender.pem")
+        recipient = _snapshot_cert(recipient_cert, Path(folder) / "recipient.pem", recipient_sha256)
+        sender = _snapshot_cert(sender_cert, Path(folder) / "sender.pem", sender_sha256)
         if action == "seal":
             result = seal(provider, data, recipient, sender, key)
             if len(result) > 16 * 1024 * 1024:
