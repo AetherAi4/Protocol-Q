@@ -11,6 +11,8 @@ from .provider import PRIMARY, Provider
 def add_commands(commands, *, require_pins=True):
     for action, key_help in (("seal", "Sender signing key"), ("open", "Recipient decapsulation key")):
         command = commands.add_parser(action)
+        command.add_argument("--profile", choices=("v1", "v2"), default="v1",
+                             help="Delivery profile (default: v1)")
         command.add_argument("--openssl", type=Path, required=True)
         command.add_argument("--sha256", required=True)
         command.add_argument("--sender-cert", type=Path, required=True)
@@ -25,8 +27,10 @@ def add_commands(commands, *, require_pins=True):
 def transfer(args):
     provider = Provider(args.openssl, args.sha256)
     deliver_file(provider, args.command, args.input, args.output, args.recipient_cert,
-                 args.sender_cert, args.key, sender_sha256=args.sender_sha256, recipient_sha256=args.recipient_sha256)
-    return {"operation": args.command, "output": str(args.output), "profile": PRIMARY.name}
+                 args.sender_cert, args.key, sender_sha256=args.sender_sha256,
+                 recipient_sha256=args.recipient_sha256, profile=args.profile)
+    profile = "protocol-q-v2" if args.profile == "v2" else PRIMARY.name
+    return {"operation": args.command, "output": str(args.output), "profile": profile}
 
 
 def main():
