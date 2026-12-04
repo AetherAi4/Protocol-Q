@@ -4,16 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aether-protocol-q"
-version = "0.1.0"
+version = "0.2.0a1"
 description = "Aether post-quantum CMS delivery profile and public fixture comparisons"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["pyasn1>=0.6.5,<0.7", "pyasn1-alt-modules>=0.4.10,<0.5"]
+# cryptography 50.0.0 is the first release that both parses ML-KEM certificates and issues them.
+dependencies = ["pyasn1>=0.6.5,<0.7", "pyasn1-alt-modules>=0.4.10,<0.5", "cryptography>=50.0.0,<52"]
 
 [project.optional-dependencies]
 ibm = ["qiskit>=2.3.1,<3", "qiskit-ibm-runtime>=0.45,<1", "qiskit-aer>=0.17,<1"]
-test = ["pytest>=8"]
-inventory = ["cryptography>=48"]
+test = ["pytest>=8", "hypothesis>=6.100"]
+inventory = ["cryptography>=50.0.0,<52"]
 
 [project.scripts]
 protocol-q = "protocol_q.__main__:main"

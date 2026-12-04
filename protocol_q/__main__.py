@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .cli import add_commands, transfer
+from .cli import add_commands, handle
 from .comparison import BASELINES, CNSA2, PRIMARY, Provider, compare
 from .inventory import add_inventory_command
 
@@ -27,8 +27,8 @@ def main():
     if args.command == "compare":
         suites = (PRIMARY, *((CNSA2,) if args.cnsa2 else ()), *(BASELINES if args.baselines else ()))
         result = compare(Provider(args.openssl, args.sha256), suites, args.repeats)
-    elif args.command in ("seal", "open"):
-        result = transfer(args)
+    elif args.command in ("seal", "open", "keygen", "fingerprint", "enroll"):
+        return handle(parser, args)
     else:
         from .ibm import probe
         result = probe(args.live_backend)

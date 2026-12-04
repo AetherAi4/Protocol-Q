@@ -17,6 +17,17 @@ protocol-q --help
 
 For your first exchange, you’ll also need a qualified OpenSSL build and a way to confirm fingerprints with the other person. The Windows walkthrough takes you from generating disposable keys to opening a sample file. It ends by changing one byte so you can see what a refusal looks like. [Follow the walkthrough](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)
 
+## Try it without installing OpenSSL (preview)
+
+A second engine, `--backend native`, needs nothing but `pip install`. Each person runs five commands: make a virtual environment, step into it, install, make keys, then seal or open. The fingerprint you read to each other is still required on the first send.
+
+```sh
+python -m pip install "git+https://github.com/AetherAi4/Protocol-Q"
+protocol-q keygen --backend native --name alice
+```
+
+Where it stands: on Linux, with OpenSSL 4.1.1 as the referee, all 16 combinations of engine, layout and suite recover the exact file, and the refusal controls hold on both engines. Bouncy Castle, macOS and Windows have not been run against the native engine, it is not on PyPI, and the default engine stays OpenSSL until they have. [Preview quickstart](docs/quickstart.md) · [Engine matrix](tests/test_backend_matrix.py) · [What was tested, and how](prereg/native.md)
+
 ## How an exchange works
 
 1. **Enroll the recipient.** The recipient creates a key pair and shares the public key. The sender confirms its fingerprint over an independently trusted channel. Both parties keep their private keys locally.

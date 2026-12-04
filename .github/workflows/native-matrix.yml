@@ -1,0 +1,73 @@
+name: Native backend differential matrix (preview)
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, macos-15, windows-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      PROTOCOL_Q_FUZZ_EXAMPLES: '300'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m pip install ".[test]" zstandard==0.25.0
+      - name: Stage the pinned OpenSSL reference
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then python tests/windows_provider.py; else python tests/posix_providers.py; fi
+      - name: Fetch Bouncy Castle 1.87 and check the pinned digests
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/bc"
+          for a in bcprov bcpkix bcutil; do
+            curl -sSfL -o "$RUNNER_TEMP/bc/$a-jdk18on-1.87.jar" \
+              "https://repo1.maven.org/maven2/org/bouncycastle/$a-jdk18on/1.87/$a-jdk18on-1.87.jar"
+          done
+          python - "$RUNNER_TEMP/bc" <<'EOF'
+          import hashlib, json, pathlib, sys
+          pins = json.loads(pathlib.Path("evidence/cms-interop.json").read_text())
+          flat = {}
+          def walk(v):
+              if isinstance(v, dict):
+                  for k, x in v.items():
+                      if k.endswith(".jar") and isinstance(x, str):
+                          flat[k] = x
+                      walk(x)
+          walk(pins)
+          for jar in pathlib.Path(sys.argv[1]).glob("*.jar"):
+              digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+              assert flat[jar.name] == digest, f"{jar.name} digest {digest} does not match the receipt"
+          print("Bouncy Castle JARs match evidence/cms-interop.json")
+          EOF
+      - name: Compile the Java peer
+        shell: bash
+        run: |
+          bc="$RUNNER_TEMP/bc"; sep=":"; [ "$RUNNER_OS" = "Windows" ] && sep=";"
+          jars="$bc/bcprov-jdk18on-1.87.jar$sep$bc/bcpkix-jdk18on-1.87.jar$sep$bc/bcutil-jdk18on-1.87.jar"
+          javac -cp "$jars" -d "$bc" tests/interop/CmsPeer.java
+          echo "BC_CLASSPATH=$bc$sep$jars" >> "$GITHUB_ENV"
+      - name: Differential matrix, refusal controls and time-boxed fuzz
+        run: python -m pytest -q -rs tests/test_native.py tests/test_native_interop.py tests/test_native_fuzz.py tests/test_delivery.py tests/test_backend_matrix.py tests/test_profile_suite_matrix.py
+      - name: Quickstart rehearsal from a locally built wheel
+        shell: bash
+        run: |
+          python -m pip wheel --no-deps -w "$RUNNER_TEMP/dist" .
+          python tools/quickstart_replay.py docs/quickstart.md --install-from "$(ls "$RUNNER_TEMP"/dist/*.whl)" \
+            --output quickstart-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.runner }}-native-quickstart
+          path: quickstart-receipt.json
+          if-no-files-found: error
