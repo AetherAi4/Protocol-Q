@@ -59,9 +59,9 @@ def replay(args, root):
 
     builder, _ = environment("build")
     args.artifacts.mkdir()
-    run([builder, "-I", "-c",
-         "import sys, setuptools.build_meta as backend; backend.build_sdist(sys.argv[1]); backend.build_wheel(sys.argv[1])",
-         args.artifacts], source, build_env)
+    for artifact_type in ("sdist", "wheel"):
+        backend = f"import sys, setuptools.build_meta as backend; backend.build_{artifact_type}(sys.argv[1])"
+        run([builder, "-I", "-c", backend, args.artifacts], source, build_env)
     wheel, = args.artifacts.glob("*.whl")
     sdist, = args.artifacts.glob("*.tar.gz")
     with zipfile.ZipFile(wheel) as archive:
@@ -120,7 +120,7 @@ def replay(args, root):
         exchanges.append({"native_sender": sender, "native_recipient": recipient, "result": json.loads(result)})
 
     return {
-        "revision": revision, "profile": "protocol-q-v2", "provider": manifest,
+        "revision": revision, "source_date_epoch": int(epoch), "profile": "protocol-q-v2", "provider": manifest,
         "java_compiler": run([*compiler, "-version"], root).strip(),
         "java_compiler_sha256": compiler_sha256,
         "pip": run([builder, "-I", "-m", "pip", "--version"], root).split()[1],
