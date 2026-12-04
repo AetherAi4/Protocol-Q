@@ -1,40 +1,60 @@
-# Protocol-Q — post-quantum file encryption
+![Protocol-Q — a cream paper envelope closed with a teal glass seal](assets/protocol-q-banner.jpg)
 
-**Send a signed, encrypted file to one recipient.** Protocol-Q is a local Python CLI that uses OpenSSL to encrypt for the recipient with ML-KEM-768 and sign the envelope with ML-DSA-65. The recipient checks both certificate fingerprints and authenticates the file before writing plaintext.
+# Post-quantum file encryption
 
-Windows and Ubuntu exchanged files in both directions on one workstation. An independent CMS implementation, Bouncy Castle, opened files produced by Protocol-Q, and Protocol-Q opened files produced by Bouncy Castle. [Test receipts](evidence/rc4-platforms.json)
+Protocol-Q lets you send a signed, encrypted file to one recipient. You seal it with the recipient’s public key. They open it with their private key and verify that it came from you. Both commands run locally.
+
+**[Send your first file](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)** · [Download the RC4 preview](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [See what passed testing](#what-we-tested)
 
 ## Try the CLI
 
-In an activated Python 3.10+ virtual environment, install the Apache-2.0 RC4 preview directly from GitHub. The URL pins the published wheel’s SHA-256.
+With Python 3.10+ in an activated virtual environment, run these commands to install the preview and see its two operations, `seal` and `open`. The install URL checks the wheel against its published SHA-256 digest.
 
 ```sh
 python -m pip install "https://github.com/AetherAi4/Protocol-Q/releases/download/v0.1.0rc4/aether_protocol_q-0.1.0rc4-py3-none-any.whl#sha256=8745df19d29459ab880a874a8c857d2dd8eada5cbe34331f91b0589b5eef0082"
 protocol-q --help
 ```
 
-The help lists `seal` and `open`. To exchange your first file, follow the quickstart to select a qualified OpenSSL build and authenticate the peer fingerprints. [Two-person Windows quickstart](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md) · [Release files and checksums](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4)
+For your first exchange, you’ll also need a qualified OpenSSL build and a way to confirm fingerprints with the other person. The Windows walkthrough takes you from generating disposable keys to opening a sample file. It ends by changing one byte so you can see what a refusal looks like. [Follow the walkthrough](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)
 
-## What travels with a package
+## How an exchange works
+
+1. **Enroll the recipient.** The recipient creates a key pair and shares the public key. The sender confirms its fingerprint over an independently trusted channel. Both parties keep their private keys locally.
+2. **Seal the file.** The sender checks the certificate fingerprints, encrypts the file for that recipient, and signs the resulting envelope. The envelope can then travel over the usual file-transfer channel.
+3. **Open and verify.** The recipient supplies the trusted certificate fingerprints and their private key. Protocol-Q checks the sender’s signature and authenticates the ciphertext before creating the output file.
+
+The complete envelope must fit within **16 MiB**, including overhead. Choose a fresh output filename on a filesystem that supports hard links.
+
+<details>
+<summary>Inside the CMS envelope</summary>
 
 ```text
 CMS SignedData                         ML-DSA-65 sender signature
 └── CMS AuthEnvelopedData
     ├── Recipient information          ML-KEM-768 → HKDF-SHA-256 → AES-256 key wrap
-    └── Encrypted package + tag        AES-256-GCM
+    └── Encrypted file + tag           AES-256-GCM
 ```
 
-The sender needs an authenticated recipient public key. The recipient needs a trusted sender certificate and its own decapsulation key. The reader checks the exact sender pin and allowed suite, verifies the signature, then authenticates the ciphertext before creating the output file. A successful transport open returns package bytes. The consuming application still checks the audience, current authorization, approved plan and inner release signature. [Wire profile](PROFILE.md) · [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) · [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
+Opening the envelope recovers the file bytes. Applications such as Atlas still check the intended audience, current authorization, approved plan, and inner release signature. [Wire profile and public fixture](PROFILE.md) · [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) · [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
 
-The complete envelope must fit within 16 MiB. Choose a new output filename on a filesystem that supports hard links. The quickstart includes a one-byte tampering test and its expected refusal.
+</details>
 
-## Tested platforms
+## What we tested
 
-The RC4 wheel and source distribution passed on Windows x64 and an offline Ubuntu 24.04.5 x86-64 guest with OpenSSL 4.1.1. On Ubuntu, each install pairing exchanged files with Bouncy Castle 1.87 in both directions and passed all 11 refusal controls. A separate Windows-to-Ubuntu and Ubuntu-to-Windows exchange recovered both binary files exactly. Each endpoint generated and retained its own private keys. Both operating systems ran on one physical workstation. [Platform receipt](evidence/rc4-platforms.json) · [Original Windows receipt](https://github.com/AetherAi4/Protocol-Q/releases/download/v0.1.0rc4/qualification.json)
+| RC4 check | Observed result |
+| --- | --- |
+| Windows ↔ Ubuntu | Both endpoints recovered the other’s binary file exactly. The Ubuntu guest and Windows host shared one physical workstation. [Platform receipt](evidence/rc4-platforms.json) |
+| Independent implementation | Bouncy Castle 1.87 opened Protocol-Q envelopes, and Protocol-Q opened Bouncy Castle envelopes. Each Ubuntu wheel/source pairing passed 11 refusal checks. [Interop results](evidence/rc4-platforms.json) |
+| Public installation | Two fresh Windows environments followed the quickstart. A changed envelope produced no plaintext, and retrying preserved the existing destination. [Install receipt](evidence/rc4-public-install.json) |
 
-Native macOS and an independent two-person exchange on separate machines remain open. The release handoff includes the download hashes, source comparison, and public install receipt. [Release handoff](RELEASE.md) · [Replay RC4 on another host](release/replay-rc4.md)
+Native macOS qualification and an independent two-person exchange on separate machines remain open. [Replay RC4 on another host](release/replay-rc4.md) · [Release status and checksums](RELEASE.md)
 
-## Security and wire cost
+## Wire size
+
+In the published Windows OpenSSL 4.1.1 comparison, a 43-byte payload became a 4,982-byte Protocol-Q envelope. For a 1 MiB file, the overhead was **4,954 bytes (0.472%)**. Sender certificates were provisioned separately. [Measured results](evidence/wire-cost.json)
+
+<details>
+<summary>Compare the three profiles and inspect the measurements</summary>
 
 **Why choose this profile?** For a package that must stay confidential for years, both the recipient key exchange and the sender signature matter. ML-KEM-768 and ML-DSA-65 target NIST post-quantum security category 3. RSA-3072 and P-256 carry roughly 128 bits of estimated classical strength and are vulnerable to a sufficiently capable quantum computer. All three fixtures encrypt the file bytes with AES-256-GCM. NIST assigns the category to the public-key primitives. The full delivery also depends on enrollment, implementation and key custody. [NIST transition guidance, Tables 2–5](https://doi.org/10.6028/NIST.IR.8547) · [NIST key-management guidance, Table 2](https://doi.org/10.6028/NIST.SP.800-57pt1r5)
 
@@ -50,7 +70,12 @@ The frozen 4,982-byte envelope contains a **3,309-byte ML-DSA signature**, a **1
 
 Every profile recovered identical bytes and rejected a changed signature, an untrusted signer, a wrong recipient key and a re-signed damaged GCM tag at every measured size. Re-signing the damaged ciphertext makes the last check reach AEAD verification. The separate five-round timing receipt includes four CLI process starts per round and excludes key generation. Timing and rejection counts establish local behavior; estimating cryptanalytic work requires a threat model. [Native comparison receipt](evidence/windows-native.json)
 
-## Reproduce the evidence
+</details>
+
+## For developers
+
+<details>
+<summary>Atlas, Predator, comparison tests, and the optional IBM probe</summary>
 
 **Installed confidential delivery.** The qualified entry points are `atlas-delivery deliver/receive` and `predator ship deliver/receive`. They accept a signed verification manifest, a separately supplied target ZIP and host-owned peer and release policies. Four operations agreed on one approved release result. A separate exchange encrypted and recovered the generated ZIP bytes in both directions. A client canary requires fresh evidence from the enrolled recipient. Inner Atlas signing still uses Ed25519. [Two-way replay guide](tests/interop/README.md) · [Build pins and tests](evidence/product-builds.json) · [Atlas integration](https://github.com/AetherAi4/AETHER-ATLAS/pull/208) · [Predator integration](https://github.com/AetherAi4/AETHER-PREDATOR-M/pull/547)
 
@@ -64,7 +89,7 @@ For pytest, set `PROTOCOL_Q_OPENSSL` to the trusted absolute executable path and
 
 The pinned native provider opened the public RFC 9936 Appendix C reference and rejected its modified tag. A separate installed CLI round trip recovered the target-profile payload. The published reference uses ML-KEM-512. Protocol-Q's own fixtures use ML-KEM-768. [Reference receipt](evidence/native-reference.json) · [RFC 9936 Appendix C](https://www.rfc-editor.org/rfc/rfc9936.html#appendix-C)
 
-## Optional IBM target probe
+### Optional IBM target probe
 
 ```sh
 python -m pip install ".[ibm,test]"
@@ -74,7 +99,9 @@ protocol-q ibm-probe --live-backend ENROLLED_BACKEND_NAME
 
 The default samples a public one-qubit circuit through Qiskit Runtime SamplerV2 on local FakeFez. With a configured account, the live option reads the named target and compiles the circuit. Nano's target fingerprint and instruction validation bind the result to the target inspected. The live path is compile-only. OpenSSL supplies the cryptographic randomness used for delivery.
 
-## Source and release scope
+</details>
+
+## Source and license
 
 The profile descends from the Atlas Protocol L rehearsal. Nano's target inspection and canonical encoding come from MIT-licensed Nano at `a1884e4fbbcb5bf6f4345e5856d0ce1348d8764d`. [Nano compilation source](https://github.com/AetherAi4/Nano/blob/a1884e4fbbcb5bf6f4345e5856d0ce1348d8764d/nano_qsearch/compile.py) · [Nano notice](LICENSES/Nano-MIT.txt)
 
