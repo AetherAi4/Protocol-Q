@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .cli import add_commands, transfer
 from .comparison import BASELINES, CNSA2, PRIMARY, Provider, compare
+from .inventory import add_inventory_command
 
 
 def main():
@@ -18,7 +19,11 @@ def main():
     add_commands(commands, require_pins=False)
     ibm = commands.add_parser("ibm-probe", help="Compile a public circuit and fingerprint its target")
     ibm.add_argument("--live-backend", help="Read the named IBM target using a configured account; compile only")
+    add_inventory_command(commands)
     args = parser.parse_args()
+    if args.command == "inventory":
+        from .inventory import run_inventory
+        raise SystemExit(run_inventory(args))
     if args.command == "compare":
         suites = (PRIMARY, *((CNSA2,) if args.cnsa2 else ()), *(BASELINES if args.baselines else ()))
         result = compare(Provider(args.openssl, args.sha256), suites, args.repeats)

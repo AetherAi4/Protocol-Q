@@ -1,0 +1,10 @@
+{
+  "provider_package": "conda-forge/linux-64/openssl-4.1.1-h781a0a9_0.conda",
+  "provider_package_sha256": "69445c8638b4934e4ab014d50883c048e941356d096fb1ef33f5e5d7adde5cda",
+  "executable": "bin/openssl",
+  "provider_files_sha256": {
+    "bin/openssl": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da",
+    "lib/libcrypto.so.4": "e4ab7818e8d0b60a3bbf5fdc56cb1392c49b6445f7b18dbd7e0b3cf7272734a1",
+    "lib/libssl.so.4": "ed99d61e4cf898c98554e6637884d3e865b6b449981e4dcb6cf4de936aa15e91"
+  }
+}

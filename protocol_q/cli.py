@@ -5,12 +5,14 @@ import subprocess
 from pathlib import Path
 
 from .delivery import deliver_file
-from .provider import PROFILES, Provider
+from .provider import PRIMARY, PROFILES, Provider
 
 
 def add_commands(commands, *, require_pins=True):
     for action, key_help in (("seal", "Sender signing key"), ("open", "Recipient decapsulation key")):
         command = commands.add_parser(action)
+        command.add_argument("--profile", choices=("v1", "v2"), default="v1",
+                             help="Wire layout: v1, or v2 which seals both identities inside (default: v1)")
         command.add_argument("--openssl", type=Path, required=True)
         command.add_argument("--sha256", required=True)
         command.add_argument("--sender-cert", type=Path, required=True)
@@ -31,9 +33,11 @@ def add_commands(commands, *, require_pins=True):
 def transfer(args):
     provider = Provider(args.openssl, args.sha256)
     suite = deliver_file(provider, args.command, args.input, args.output, args.recipient_cert,
-                 args.sender_cert, args.key, sender_sha256=args.sender_sha256, recipient_sha256=args.recipient_sha256,
-                 suite=getattr(args, "suite", "v1"), min_suite=getattr(args, "min_suite", None))
-    return {"operation": args.command, "output": str(args.output), "profile": "protocol-q", "suite": suite}
+                         args.sender_cert, args.key, sender_sha256=args.sender_sha256,
+                         recipient_sha256=args.recipient_sha256, profile=args.profile,
+                         suite=getattr(args, "suite", "v1"), min_suite=getattr(args, "min_suite", None))
+    profile = "protocol-q-v2" if args.profile == "v2" else PRIMARY.name
+    return {"operation": args.command, "output": str(args.output), "profile": profile, "suite": suite}
 
 
 def main():

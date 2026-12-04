@@ -1,0 +1,1357 @@
+{
+  "schema": "protocol-q-v2-windows-qualification/1",
+  "result": "PASS",
+  "scope": "Two separate offline installations on one Windows x64 host, generated files and identities",
+  "base_repository_revision": "304bb62d6d7e424376559911f05f545fa2e80038",
+  "candidate_source_revision": "6210bcd7923516ff930fcd977c0330ac2dcdc663",
+  "replay_driver_revision": "b2df8c9486b55e5e16b3df6d30f1b40be34c7a20",
+  "source_provenance": {
+    "verified_candidate_git_blobs": 30,
+    "verified_local_export_commit": "a7b3b90101eb5c5e359156a37a56e6b3d2ffc2df",
+    "method": "Matched local source inputs byte-for-byte against the candidate Git blob IDs before a clean local export."
+  },
+  "totals": {
+    "exact_cross_engine_recoveries": 16,
+    "zero_new_output_refusals": 116,
+    "legacy_v1_refusals": 11
+  },
+  "qualification": {
+    "source_date_epoch": 1796360803,
+    "profile": "protocol-q-v2",
+    "provider": {
+      "provider_package": "conda-forge/win-64/openssl-4.1.1-hcddeb53_0.conda",
+      "provider_package_sha256": "a862eae048594707fe783c50b22b22642bdb1986559a9b4beeced6890ba4a127",
+      "executable": "openssl.exe",
+      "provider_files_sha256": {
+        "openssl.exe": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+        "libcrypto-4-x64.dll": "32573425b5335201cae404263528e5b5de591c78582d5aac2ae3f7a4eb50f227",
+        "libssl-4-x64.dll": "e1d8bb68415204016f0732c1495f600facfb4ec12b305982df160673c9e6f356"
+      }
+    },
+    "java_compiler": "Eclipse Compiler for Java(TM) v20210609-0549, 3.26.0, Copyright IBM Corp 2000, 2020. All rights reserved.",
+    "java_compiler_sha256": "ac0ba5876eaf7ebb47749a0d1be179c51f194b9dd0b875d1c09e1b530f5a2db5",
+    "pip": "25.1.1",
+    "pinned_python_inputs": {
+      "pyasn1-0.6.5-py3-none-any.whl": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587",
+      "pyasn1_alt_modules-0.4.10-py3-none-any.whl": "7bd3ff93bcf575fb66e69f4828df5d6d9586fdde4f77d7a991a0d52bc3709cf9",
+      "setuptools-70.2.0-py3-none-any.whl": "b8b8060bb426838fbe942479c90296ce976249451118ef566a5a0b7d8b78fb05",
+      "wheel-0.47.0-py3-none-any.whl": "212281cab4dff978f6cedd499cd893e1f620791ca6ff7107cf270781e587eced",
+      "packaging-26.2-py3-none-any.whl": "5fc45236b9446107ff2415ce77c807cee2862cb6fac22b8a73826d0693b0980e"
+    },
+    "artifacts": {
+      "aether_protocol_q-0.2.0rc1-py3-none-any.whl": "2be4c0ec44a2ad623322c2f4a7ced193f24ae727761ae3517c630a3e2eb3b5e5",
+      "aether_protocol_q-0.2.0rc1.tar.gz": "6cef3702ced34f1cd771947a0b4ba4a37b7e5ba571273ceb24c9153d600cb31a"
+    },
+    "wheel_contents": [
+      "aether_protocol_q-0.2.0rc1.dist-info/LICENSE",
+      "aether_protocol_q-0.2.0rc1.dist-info/METADATA",
+      "aether_protocol_q-0.2.0rc1.dist-info/RECORD",
+      "aether_protocol_q-0.2.0rc1.dist-info/RIGHTS.md",
+      "aether_protocol_q-0.2.0rc1.dist-info/WHEEL",
+      "aether_protocol_q-0.2.0rc1.dist-info/entry_points.txt",
+      "aether_protocol_q-0.2.0rc1.dist-info/top_level.txt",
+      "protocol_q/__init__.py",
+      "protocol_q/__main__.py",
+      "protocol_q/cli.py",
+      "protocol_q/comparison.py",
+      "protocol_q/delivery.py",
+      "protocol_q/provider.py"
+    ],
+    "sdist_contents": [
+      "aether_protocol_q-0.2.0rc1/LICENSE",
+      "aether_protocol_q-0.2.0rc1/MANIFEST.in",
+      "aether_protocol_q-0.2.0rc1/PKG-INFO",
+      "aether_protocol_q-0.2.0rc1/PROFILE-v2.md",
+      "aether_protocol_q-0.2.0rc1/PROFILE.md",
+      "aether_protocol_q-0.2.0rc1/README.md",
+      "aether_protocol_q-0.2.0rc1/RIGHTS.md",
+      "aether_protocol_q-0.2.0rc1/acceptance-v2.md",
+      "aether_protocol_q-0.2.0rc1/aether_protocol_q.egg-info/PKG-INFO",
+      "aether_protocol_q-0.2.0rc1/aether_protocol_q.egg-info/SOURCES.txt",
+      "aether_protocol_q-0.2.0rc1/aether_protocol_q.egg-info/dependency_links.txt",
+      "aether_protocol_q-0.2.0rc1/aether_protocol_q.egg-info/entry_points.txt",
+      "aether_protocol_q-0.2.0rc1/aether_protocol_q.egg-info/requires.txt",
+      "aether_protocol_q-0.2.0rc1/aether_protocol_q.egg-info/top_level.txt",
+      "aether_protocol_q-0.2.0rc1/fixtures/protocol-q-v1/envelope.der",
+      "aether_protocol_q-0.2.0rc1/fixtures/protocol-q-v1/manifest.json",
+      "aether_protocol_q-0.2.0rc1/fixtures/protocol-q-v1/sender.pem",
+      "aether_protocol_q-0.2.0rc1/protocol_q/__init__.py",
+      "aether_protocol_q-0.2.0rc1/protocol_q/__main__.py",
+      "aether_protocol_q-0.2.0rc1/protocol_q/cli.py",
+      "aether_protocol_q-0.2.0rc1/protocol_q/comparison.py",
+      "aether_protocol_q-0.2.0rc1/protocol_q/delivery.py",
+      "aether_protocol_q-0.2.0rc1/protocol_q/provider.py",
+      "aether_protocol_q-0.2.0rc1/pyproject.toml",
+      "aether_protocol_q-0.2.0rc1/setup.cfg",
+      "aether_protocol_q-0.2.0rc1/tests/CmsPeer.java",
+      "aether_protocol_q-0.2.0rc1/tests/CmsPeerV2.java",
+      "aether_protocol_q-0.2.0rc1/tests/CmsPeerV2Fixture.java",
+      "aether_protocol_q-0.2.0rc1/tests/qualify.py",
+      "aether_protocol_q-0.2.0rc1/tests/qualify_v2.py"
+    ],
+    "runs": [
+      {
+        "native_sender": "wheel",
+        "native_recipient": "sdist",
+        "result": {
+          "profile": "protocol-q-v2",
+          "scope": "installed standalone CLI and independent CMS peer, synthetic files",
+          "platform": {
+            "system": "Windows",
+            "release": "10",
+            "architecture": "AMD64"
+          },
+          "toolchain": {
+            "python": "3.13.5",
+            "python_executable_sha256": "935016795f3e6908e75acbc2040a01e2e4cdb494a57c42f63a0d6eedb2372256",
+            "python_dependencies": {
+              "pyasn1": "0.6.5",
+              "pyasn1-alt-modules": "0.4.10"
+            },
+            "openssl": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+            "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+            "older_openssl": "OpenSSL 3.5.4 30 Sep 2025 (Library: OpenSSL 3.5.4 30 Sep 2025)",
+            "older_openssl_sha256": "2c6f2c64612cf45349f15850e4647b2fe594c2759de63a695ec4cbe13b2404da",
+            "java": "java version \"1.8.0_211\"\r\nJava(TM) SE Runtime Environment (build 1.8.0_211-b12)\r\nJava HotSpot(TM) Client VM (build 25.211-b12, mixed mode)",
+            "java_sha256": "e58109151395d6e8668a750c5d107fc691c7c9d5e488486869af2a1876b1504a",
+            "bouncy_castle_sha256": {
+              "bcpkix-jdk18on-1.87.jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1",
+              "bcprov-jdk18on-1.87.jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+              "bcutil-jdk18on-1.87.jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0"
+            },
+            "sources_sha256": {
+              "qualify_v2.py": "5a0a4a9822ca93bee3bdaa382e0873ec7fb13cc2019148ad3e6f996b1918de32",
+              "CmsPeerV2.java": "c27f3c43be7d3af79fd31f9240dd34cce027918735fc3a844e725b4efc05f959",
+              "CmsPeerV2Fixture.java": "e8c0e3dab7058a04f5d2097b6cd68a00641556ecbee527bebfa6833c125f4d26"
+            }
+          },
+          "counts": {
+            "positive": 8,
+            "refused": 58
+          },
+          "positives": {
+            "native_to_java_empty": {
+              "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "envelope_sha256": "d5c5a173d6cc9570f3fe9e72758335772914eb8ead1174c1a88b192d218d3329",
+              "sender_certificate_sha256": "f370c0ae7fb07266d065c25f2f97ba77684369a10fc1022ba82e07dc2ffdf70a",
+              "recipient_certificate_sha256": "a98c85c3c7166b8568835b9f74bdf52cc683d0ff77e21fda9ee09be1d1cb0e32",
+              "file_bytes": 0,
+              "envelope_bytes": 4962,
+              "seal_ms": 412.026,
+              "open_ms": 1865.275
+            },
+            "java_to_native_empty": {
+              "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "envelope_sha256": "0161d580eea6f0b435298f73fdf0efdd223cf4e9cf9e267a4bc476a86fed76cc",
+              "sender_certificate_sha256": "f370c0ae7fb07266d065c25f2f97ba77684369a10fc1022ba82e07dc2ffdf70a",
+              "recipient_certificate_sha256": "a98c85c3c7166b8568835b9f74bdf52cc683d0ff77e21fda9ee09be1d1cb0e32",
+              "file_bytes": 0,
+              "envelope_bytes": 5005,
+              "seal_ms": 1817.823,
+              "open_ms": 389.653
+            },
+            "native_to_java_short": {
+              "input_sha256": "eec00726b9c9fdaab396af236141c7c4a80921a6b467010e6921b1d170ffe57e",
+              "output_sha256": "eec00726b9c9fdaab396af236141c7c4a80921a6b467010e6921b1d170ffe57e",
+              "envelope_sha256": "f0ed6d4a72f2a325a0ee35ecf4b0a47d430d529ea24094e2b599e647a7663f3a",
+              "sender_certificate_sha256": "f370c0ae7fb07266d065c25f2f97ba77684369a10fc1022ba82e07dc2ffdf70a",
+              "recipient_certificate_sha256": "a98c85c3c7166b8568835b9f74bdf52cc683d0ff77e21fda9ee09be1d1cb0e32",
+              "file_bytes": 27,
+              "envelope_bytes": 4990,
+              "seal_ms": 381.041,
+              "open_ms": 1881.004
+            },
+            "java_to_native_short": {
+              "input_sha256": "eec00726b9c9fdaab396af236141c7c4a80921a6b467010e6921b1d170ffe57e",
+              "output_sha256": "eec00726b9c9fdaab396af236141c7c4a80921a6b467010e6921b1d170ffe57e",
+              "envelope_sha256": "88aeaf2c14cc4f7efd9f1b74e70aee3d46f37c6dd0a28b6d434e5dec7a68212d",
+              "sender_certificate_sha256": "f370c0ae7fb07266d065c25f2f97ba77684369a10fc1022ba82e07dc2ffdf70a",
+              "recipient_certificate_sha256": "a98c85c3c7166b8568835b9f74bdf52cc683d0ff77e21fda9ee09be1d1cb0e32",
+              "file_bytes": 27,
+              "envelope_bytes": 5033,
+              "seal_ms": 1757.05,
+              "open_ms": 420.671
+            },
+            "native_to_java_1mib": {
+              "input_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+              "output_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+              "envelope_sha256": "e6675a67d3ca8f720a9d7c320cc739741b0d8724b6e5526d32e50fff99ce46bb",
+              "sender_certificate_sha256": "f370c0ae7fb07266d065c25f2f97ba77684369a10fc1022ba82e07dc2ffdf70a",
+              "recipient_certificate_sha256": "a98c85c3c7166b8568835b9f74bdf52cc683d0ff77e21fda9ee09be1d1cb0e32",
+              "file_bytes": 1048576,
+              "envelope_bytes": 1053551,
+              "seal_ms": 416.279,
+              "open_ms": 1830.612
+            },
+            "java_to_native_1mib": {
+              "input_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+              "output_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+              "envelope_sha256": "288f80309c06029e89d580fc1fa9c69198e41dae18d3de82ff8b8a154764ea7a",
+              "sender_certificate_sha256": "f370c0ae7fb07266d065c25f2f97ba77684369a10fc1022ba82e07dc2ffdf70a",
+              "recipient_certificate_sha256": "a98c85c3c7166b8568835b9f74bdf52cc683d0ff77e21fda9ee09be1d1cb0e32",
+              "file_bytes": 1048576,
+              "envelope_bytes": 1053594,
+              "seal_ms": 1905.891,
+              "open_ms": 425.101
+            },
+            "native_to_java_file_ceiling": {
+              "input_sha256": "43f7b3304b8e4e5c4362242df187e01731e1a45bfb4eacc860650dfaa9d4c8bd",
+              "output_sha256": "43f7b3304b8e4e5c4362242df187e01731e1a45bfb4eacc860650dfaa9d4c8bd",
+              "envelope_sha256": "25a7e1e613b42888b55755d6df6cb97db14c66138aad1ba89f3e7b74f68adecc",
+              "sender_certificate_sha256": "f370c0ae7fb07266d065c25f2f97ba77684369a10fc1022ba82e07dc2ffdf70a",
+              "recipient_certificate_sha256": "a98c85c3c7166b8568835b9f74bdf52cc683d0ff77e21fda9ee09be1d1cb0e32",
+              "file_bytes": 16769024,
+              "envelope_bytes": 16773999,
+              "seal_ms": 752.002,
+              "open_ms": 2793.697
+            },
+            "java_to_native_file_ceiling": {
+              "input_sha256": "43f7b3304b8e4e5c4362242df187e01731e1a45bfb4eacc860650dfaa9d4c8bd",
+              "output_sha256": "43f7b3304b8e4e5c4362242df187e01731e1a45bfb4eacc860650dfaa9d4c8bd",
+              "envelope_sha256": "847c71748e4bf318b6761ace5cc65fa8a843f905373230fe96d14cb6d3644eb6",
+              "sender_certificate_sha256": "f370c0ae7fb07266d065c25f2f97ba77684369a10fc1022ba82e07dc2ffdf70a",
+              "recipient_certificate_sha256": "a98c85c3c7166b8568835b9f74bdf52cc683d0ff77e21fda9ee09be1d1cb0e32",
+              "file_bytes": 16769024,
+              "envelope_bytes": 16774042,
+              "seal_ms": 2759.047,
+              "open_ms": 740.461
+            }
+          },
+          "refusals": {
+            "v1_as_v2_native": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "outside the Protocol-Q profile"
+            },
+            "v1_as_v2_java": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "outside the Protocol-Q v2 profile"
+            },
+            "v2_as_v1_native": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "outside the Protocol-Q profile"
+            },
+            "native_to_java_protected_sender_mismatch": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Protected sender fingerprint mismatch"
+            },
+            "native_to_java_protected_recipient_mismatch": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Protected recipient fingerprint mismatch"
+            },
+            "native_to_java_absent_sender": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_absent_recipient": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_bad_sender_length": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_bad_recipient_tag": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_duplicate_sender": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_duplicate_recipient": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "native_to_java_reordered": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_unknown_version": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_length_mismatch": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "native_to_java_trailing_data": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "native_to_java_protected_file_over_ceiling": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "java_changed_signature": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_resigned_bad_tag": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_wrong_trusted_sender": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_wrong_recipient_key": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_wrong_sender_pin": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "fingerprint mismatch"
+            },
+            "java_wrong_recipient_pin": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "fingerprint mismatch"
+            },
+            "java_malformed_pin": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_missing_pin": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_multiple_trusted_senders": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "one authenticated PEM"
+            },
+            "java_existing_destination": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": true,
+              "expected_gate": null
+            },
+            "java_to_native_protected_sender_mismatch": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Protected sender fingerprint mismatch"
+            },
+            "java_to_native_protected_recipient_mismatch": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Protected recipient fingerprint mismatch"
+            },
+            "java_to_native_absent_sender": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_absent_recipient": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_bad_sender_length": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_bad_recipient_tag": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_duplicate_sender": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_duplicate_recipient": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "java_to_native_reordered": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_unknown_version": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_length_mismatch": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "java_to_native_trailing_data": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "java_to_native_protected_file_over_ceiling": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "native_changed_signature": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_resigned_bad_tag": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_wrong_trusted_sender": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_wrong_recipient_key": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_wrong_sender_pin": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "fingerprint mismatch"
+            },
+            "native_wrong_recipient_pin": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "fingerprint mismatch"
+            },
+            "native_malformed_pin": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_missing_pin": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_multiple_trusted_senders": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "one authenticated PEM"
+            },
+            "native_existing_destination": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": true,
+              "expected_gate": null
+            },
+            "native_unsupported_provider": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "qualification range"
+            },
+            "native_file_ceiling_plus_one": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "16769024"
+            },
+            "native_exact_envelope_ceiling_reaches_der": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "DER"
+            },
+            "java_file_ceiling_plus_one": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "16769024"
+            },
+            "java_exact_envelope_ceiling_reaches_der": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "DER"
+            },
+            "native_envelope_ceiling_plus_one": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "16777216"
+            },
+            "java_envelope_ceiling_plus_one": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "16777216"
+            },
+            "native_seal_envelope_over_ceiling": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Result exceeds"
+            },
+            "java_seal_envelope_over_ceiling": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Result exceeds"
+            }
+          },
+          "overhead": {
+            "native_short": {
+              "file_bytes": 27,
+              "v1_envelope_bytes": 4926,
+              "v2_envelope_bytes": 4990,
+              "v2_overhead_bytes": 4963,
+              "v2_minus_v1_bytes": 64
+            },
+            "java_short": {
+              "file_bytes": 27,
+              "v1_envelope_bytes": 4969,
+              "v2_envelope_bytes": 5033,
+              "v2_overhead_bytes": 5006,
+              "v2_minus_v1_bytes": 64
+            },
+            "native_1mib": {
+              "file_bytes": 1048576,
+              "v1_envelope_bytes": 1053490,
+              "v2_envelope_bytes": 1053551,
+              "v2_overhead_bytes": 4975,
+              "v2_minus_v1_bytes": 61
+            },
+            "java_1mib": {
+              "file_bytes": 1048576,
+              "v1_envelope_bytes": 1053533,
+              "v2_envelope_bytes": 1053594,
+              "v2_overhead_bytes": 5018,
+              "v2_minus_v1_bytes": 61
+            }
+          }
+        }
+      },
+      {
+        "native_sender": "sdist",
+        "native_recipient": "wheel",
+        "result": {
+          "profile": "protocol-q-v2",
+          "scope": "installed standalone CLI and independent CMS peer, synthetic files",
+          "platform": {
+            "system": "Windows",
+            "release": "10",
+            "architecture": "AMD64"
+          },
+          "toolchain": {
+            "python": "3.13.5",
+            "python_executable_sha256": "935016795f3e6908e75acbc2040a01e2e4cdb494a57c42f63a0d6eedb2372256",
+            "python_dependencies": {
+              "pyasn1": "0.6.5",
+              "pyasn1-alt-modules": "0.4.10"
+            },
+            "openssl": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+            "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+            "older_openssl": "OpenSSL 3.5.4 30 Sep 2025 (Library: OpenSSL 3.5.4 30 Sep 2025)",
+            "older_openssl_sha256": "2c6f2c64612cf45349f15850e4647b2fe594c2759de63a695ec4cbe13b2404da",
+            "java": "java version \"1.8.0_211\"\r\nJava(TM) SE Runtime Environment (build 1.8.0_211-b12)\r\nJava HotSpot(TM) Client VM (build 25.211-b12, mixed mode)",
+            "java_sha256": "e58109151395d6e8668a750c5d107fc691c7c9d5e488486869af2a1876b1504a",
+            "bouncy_castle_sha256": {
+              "bcpkix-jdk18on-1.87.jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1",
+              "bcprov-jdk18on-1.87.jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+              "bcutil-jdk18on-1.87.jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0"
+            },
+            "sources_sha256": {
+              "qualify_v2.py": "5a0a4a9822ca93bee3bdaa382e0873ec7fb13cc2019148ad3e6f996b1918de32",
+              "CmsPeerV2.java": "c27f3c43be7d3af79fd31f9240dd34cce027918735fc3a844e725b4efc05f959",
+              "CmsPeerV2Fixture.java": "e8c0e3dab7058a04f5d2097b6cd68a00641556ecbee527bebfa6833c125f4d26"
+            }
+          },
+          "counts": {
+            "positive": 8,
+            "refused": 58
+          },
+          "positives": {
+            "native_to_java_empty": {
+              "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "envelope_sha256": "580f4b744a27b0a31f436a4b7859efbb38a85de58413da6732489e1f189c9e9c",
+              "sender_certificate_sha256": "90062be6821e3e7c9ffda466d9f2856d82f7d934d153f952e5b1c2893ed3f3b1",
+              "recipient_certificate_sha256": "8d715e3195163386ad3dad016ca0560ca008cd443c0ecca1ce6dcb3584fe7783",
+              "file_bytes": 0,
+              "envelope_bytes": 4962,
+              "seal_ms": 392.941,
+              "open_ms": 1722.857
+            },
+            "java_to_native_empty": {
+              "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "envelope_sha256": "f4778fcda5a2d21389b3651fe80f87336f51bef80ca8d742c8050c67ca1d2a26",
+              "sender_certificate_sha256": "90062be6821e3e7c9ffda466d9f2856d82f7d934d153f952e5b1c2893ed3f3b1",
+              "recipient_certificate_sha256": "8d715e3195163386ad3dad016ca0560ca008cd443c0ecca1ce6dcb3584fe7783",
+              "file_bytes": 0,
+              "envelope_bytes": 5005,
+              "seal_ms": 1786.406,
+              "open_ms": 436.666
+            },
+            "native_to_java_short": {
+              "input_sha256": "eec00726b9c9fdaab396af236141c7c4a80921a6b467010e6921b1d170ffe57e",
+              "output_sha256": "eec00726b9c9fdaab396af236141c7c4a80921a6b467010e6921b1d170ffe57e",
+              "envelope_sha256": "75cff838e366f79d7099c97671f6091f9c32299919c109bf5fdf786e4c89304a",
+              "sender_certificate_sha256": "90062be6821e3e7c9ffda466d9f2856d82f7d934d153f952e5b1c2893ed3f3b1",
+              "recipient_certificate_sha256": "8d715e3195163386ad3dad016ca0560ca008cd443c0ecca1ce6dcb3584fe7783",
+              "file_bytes": 27,
+              "envelope_bytes": 4990,
+              "seal_ms": 412.007,
+              "open_ms": 1787.859
+            },
+            "java_to_native_short": {
+              "input_sha256": "eec00726b9c9fdaab396af236141c7c4a80921a6b467010e6921b1d170ffe57e",
+              "output_sha256": "eec00726b9c9fdaab396af236141c7c4a80921a6b467010e6921b1d170ffe57e",
+              "envelope_sha256": "b326e22d7db6730a6c24d13891f6084726b9d85d52b4719f68bfa39109ed3579",
+              "sender_certificate_sha256": "90062be6821e3e7c9ffda466d9f2856d82f7d934d153f952e5b1c2893ed3f3b1",
+              "recipient_certificate_sha256": "8d715e3195163386ad3dad016ca0560ca008cd443c0ecca1ce6dcb3584fe7783",
+              "file_bytes": 27,
+              "envelope_bytes": 5033,
+              "seal_ms": 1774.946,
+              "open_ms": 391.779
+            },
+            "native_to_java_1mib": {
+              "input_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+              "output_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+              "envelope_sha256": "9e1854ee6f219e0f45b1855cdf56af8674ace0a6c8fc9882d8e91ef3b8a0f1e1",
+              "sender_certificate_sha256": "90062be6821e3e7c9ffda466d9f2856d82f7d934d153f952e5b1c2893ed3f3b1",
+              "recipient_certificate_sha256": "8d715e3195163386ad3dad016ca0560ca008cd443c0ecca1ce6dcb3584fe7783",
+              "file_bytes": 1048576,
+              "envelope_bytes": 1053551,
+              "seal_ms": 442.339,
+              "open_ms": 1925.106
+            },
+            "java_to_native_1mib": {
+              "input_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+              "output_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+              "envelope_sha256": "93a784f30a55946ff2969970b35fbec31201899399c6f0568c67cb81b3b8cb69",
+              "sender_certificate_sha256": "90062be6821e3e7c9ffda466d9f2856d82f7d934d153f952e5b1c2893ed3f3b1",
+              "recipient_certificate_sha256": "8d715e3195163386ad3dad016ca0560ca008cd443c0ecca1ce6dcb3584fe7783",
+              "file_bytes": 1048576,
+              "envelope_bytes": 1053594,
+              "seal_ms": 1944.049,
+              "open_ms": 432.473
+            },
+            "native_to_java_file_ceiling": {
+              "input_sha256": "43f7b3304b8e4e5c4362242df187e01731e1a45bfb4eacc860650dfaa9d4c8bd",
+              "output_sha256": "43f7b3304b8e4e5c4362242df187e01731e1a45bfb4eacc860650dfaa9d4c8bd",
+              "envelope_sha256": "db2ebc9f129d3c45b231cf48fa031685f0af577fc48949b155b5b1ea88d30fed",
+              "sender_certificate_sha256": "90062be6821e3e7c9ffda466d9f2856d82f7d934d153f952e5b1c2893ed3f3b1",
+              "recipient_certificate_sha256": "8d715e3195163386ad3dad016ca0560ca008cd443c0ecca1ce6dcb3584fe7783",
+              "file_bytes": 16769024,
+              "envelope_bytes": 16773999,
+              "seal_ms": 781.458,
+              "open_ms": 2905.706
+            },
+            "java_to_native_file_ceiling": {
+              "input_sha256": "43f7b3304b8e4e5c4362242df187e01731e1a45bfb4eacc860650dfaa9d4c8bd",
+              "output_sha256": "43f7b3304b8e4e5c4362242df187e01731e1a45bfb4eacc860650dfaa9d4c8bd",
+              "envelope_sha256": "7a30a0fb0d54a79fc7b55a1589f967cc86ab4ce7cf1e7c7cac8e7b5238bd72c9",
+              "sender_certificate_sha256": "90062be6821e3e7c9ffda466d9f2856d82f7d934d153f952e5b1c2893ed3f3b1",
+              "recipient_certificate_sha256": "8d715e3195163386ad3dad016ca0560ca008cd443c0ecca1ce6dcb3584fe7783",
+              "file_bytes": 16769024,
+              "envelope_bytes": 16774042,
+              "seal_ms": 2753.573,
+              "open_ms": 736.01
+            }
+          },
+          "refusals": {
+            "v1_as_v2_native": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "outside the Protocol-Q profile"
+            },
+            "v1_as_v2_java": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "outside the Protocol-Q v2 profile"
+            },
+            "v2_as_v1_native": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "outside the Protocol-Q profile"
+            },
+            "native_to_java_protected_sender_mismatch": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Protected sender fingerprint mismatch"
+            },
+            "native_to_java_protected_recipient_mismatch": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Protected recipient fingerprint mismatch"
+            },
+            "native_to_java_absent_sender": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_absent_recipient": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_bad_sender_length": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_bad_recipient_tag": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_duplicate_sender": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_duplicate_recipient": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "native_to_java_reordered": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_unknown_version": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "native_to_java_length_mismatch": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "native_to_java_trailing_data": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "native_to_java_protected_file_over_ceiling": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "java_changed_signature": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_resigned_bad_tag": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_wrong_trusted_sender": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_wrong_recipient_key": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_wrong_sender_pin": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "fingerprint mismatch"
+            },
+            "java_wrong_recipient_pin": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "fingerprint mismatch"
+            },
+            "java_malformed_pin": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_missing_pin": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "java_multiple_trusted_senders": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "one authenticated PEM"
+            },
+            "java_existing_destination": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": true,
+              "expected_gate": null
+            },
+            "java_to_native_protected_sender_mismatch": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Protected sender fingerprint mismatch"
+            },
+            "java_to_native_protected_recipient_mismatch": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Protected recipient fingerprint mismatch"
+            },
+            "java_to_native_absent_sender": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_absent_recipient": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_bad_sender_length": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_bad_recipient_tag": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_duplicate_sender": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_duplicate_recipient": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "java_to_native_reordered": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_unknown_version": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Malformed Protocol-Q v2 identity frame"
+            },
+            "java_to_native_length_mismatch": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "java_to_native_trailing_data": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "java_to_native_protected_file_over_ceiling": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Invalid Protocol-Q v2 file length"
+            },
+            "native_changed_signature": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_resigned_bad_tag": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_wrong_trusted_sender": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_wrong_recipient_key": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_wrong_sender_pin": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "fingerprint mismatch"
+            },
+            "native_wrong_recipient_pin": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "fingerprint mismatch"
+            },
+            "native_malformed_pin": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_missing_pin": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": null
+            },
+            "native_multiple_trusted_senders": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "one authenticated PEM"
+            },
+            "native_existing_destination": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": true,
+              "expected_gate": null
+            },
+            "native_unsupported_provider": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "qualification range"
+            },
+            "native_file_ceiling_plus_one": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "16769024"
+            },
+            "native_exact_envelope_ceiling_reaches_der": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "DER"
+            },
+            "java_file_ceiling_plus_one": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "16769024"
+            },
+            "java_exact_envelope_ceiling_reaches_der": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "DER"
+            },
+            "native_envelope_ceiling_plus_one": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "16777216"
+            },
+            "java_envelope_ceiling_plus_one": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "16777216"
+            },
+            "native_seal_envelope_over_ceiling": {
+              "reader_or_writer": "native",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Result exceeds"
+            },
+            "java_seal_envelope_over_ceiling": {
+              "reader_or_writer": "java",
+              "exit": 2,
+              "new_output_bytes": 0,
+              "destination_preserved": false,
+              "expected_gate": "Result exceeds"
+            }
+          },
+          "overhead": {
+            "native_short": {
+              "file_bytes": 27,
+              "v1_envelope_bytes": 4926,
+              "v2_envelope_bytes": 4990,
+              "v2_overhead_bytes": 4963,
+              "v2_minus_v1_bytes": 64
+            },
+            "java_short": {
+              "file_bytes": 27,
+              "v1_envelope_bytes": 4969,
+              "v2_envelope_bytes": 5033,
+              "v2_overhead_bytes": 5006,
+              "v2_minus_v1_bytes": 64
+            },
+            "native_1mib": {
+              "file_bytes": 1048576,
+              "v1_envelope_bytes": 1053490,
+              "v2_envelope_bytes": 1053551,
+              "v2_overhead_bytes": 4975,
+              "v2_minus_v1_bytes": 61
+            },
+            "java_1mib": {
+              "file_bytes": 1048576,
+              "v1_envelope_bytes": 1053533,
+              "v2_envelope_bytes": 1053594,
+              "v2_overhead_bytes": 5018,
+              "v2_minus_v1_bytes": 61
+            }
+          }
+        }
+      }
+    ]
+  },
+  "archive_audit": {
+    "runtime_files_identical_between_archives": 6,
+    "v1_fixture_sha256": {
+      "fixtures/protocol-q-v1/envelope.der": "6fa8c659218ffd787cdd6e2e568e06b631a8ce0630257f17e8ee316b49199914",
+      "fixtures/protocol-q-v1/manifest.json": "330a14388fb5129e077a035236ff81208de6f66992db2ca636887d20827a6c99",
+      "fixtures/protocol-q-v1/sender.pem": "28fbb7d56ce913263ee6fedffd3e7a9275c3314faf8ac3207f09ebd789e84556"
+    },
+    "artifact_sha256": {
+      "aether_protocol_q-0.2.0rc1-py3-none-any.whl": "2be4c0ec44a2ad623322c2f4a7ced193f24ae727761ae3517c630a3e2eb3b5e5",
+      "aether_protocol_q-0.2.0rc1.tar.gz": "6cef3702ced34f1cd771947a0b4ba4a37b7e5ba571273ceb24c9153d600cb31a"
+    }
+  },
+  "v1_regression": {
+    "scope": "automated two-directory fixture on one host",
+    "archive_hashes": {
+      "wheel": "9f1a647ae85592cdd602d062692a29d0f8c6af41b17505a7880452206f779580",
+      "sdist": "42296e45c4853d27e06a6402bffbd61b4d51fbb49e8b123de8675e3edea961b5"
+    },
+    "pyasn1_dependency": {
+      "version": "0.6.5",
+      "cached_wheel_sha256": "a2e6d978e12e7ce759a5a847878faa8b950429bbc543b6d2e6e65cd6a0723ef3",
+      "upstream_tag": "v0.6.5",
+      "upstream_git_tree": "5d1673657b729fb580467e2cf4875856bbca5e59",
+      "identical_python_files": 32
+    },
+    "source_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+    "cli_to_java_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+    "java_to_cli_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+    "cli_to_cli_exact": true,
+    "cli_envelope_sha256": "c79d696b96a57f92269286009ebe8bb1d14f30543d9cdfa3604642ff0c096b16",
+    "near_limit_plaintext_bytes": 16769024,
+    "near_limit_envelope_bytes": 16773938,
+    "refusals": {
+      "changed_signature": {
+        "exit": 2,
+        "new_output": false
+      },
+      "wrong_trusted_sender": {
+        "exit": 2,
+        "new_output": false
+      },
+      "wrong_recipient_key": {
+        "exit": 2,
+        "new_output": false
+      },
+      "wrong_sender_pin": {
+        "exit": 2,
+        "new_output": false
+      },
+      "wrong_recipient_pin": {
+        "exit": 2,
+        "new_output": false
+      },
+      "multiple_trusted_senders": {
+        "exit": 2,
+        "new_output": false
+      },
+      "resigned_bad_tag": {
+        "exit": 2,
+        "new_output": false
+      },
+      "unsupported_provider": {
+        "exit": 2,
+        "new_output": false
+      },
+      "existing_destination": {
+        "exit": 2,
+        "new_output": false
+      },
+      "envelope_over_limit": {
+        "exit": 2,
+        "new_output": false
+      },
+      "input_over_limit": {
+        "exit": 2,
+        "new_output": false
+      }
+    },
+    "provider": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+    "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+    "older_openssl_sha256": "2c6f2c64612cf45349f15850e4647b2fe594c2759de63a695ec4cbe13b2404da",
+    "peer_classpath_sha256": {
+      "bcpkix-jdk18on-1.87.jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1",
+      "bcprov-jdk18on-1.87.jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+      "bcutil-jdk18on-1.87.jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0"
+    },
+    "peer_source_sha256": "ee5443267d38ac0f37641597f03ab297f6422edebf66f6738aad34bce385d2e0"
+  },
+  "rc4_release": {
+    "id": 468553950,
+    "tag": "v0.1.0rc4",
+    "pre_release": true,
+    "assets": [
+      {
+        "name": "aether_protocol_q-0.1.0rc4-py3-none-any.whl",
+        "digest": "sha256:8745df19d29459ab880a874a8c857d2dd8eada5cbe34331f91b0589b5eef0082",
+        "id": 829854359
+      },
+      {
+        "name": "aether_protocol_q-0.1.0rc4.tar.gz",
+        "digest": "sha256:8ce718ed2201a510bd8f433349307f19f33aacb5126d076177f90cb49efb8c79",
+        "id": 829854357
+      },
+      {
+        "name": "qualification.json",
+        "digest": "sha256:86d3e43ea4f17000d864dad542d45d66bcd140c402d01992e1f515be2756f68e",
+        "id": 829854358
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "digest": "sha256:80b2b59141d37ced8b3217225809312f714945f5430d04cfa77662bb3de7cce6",
+        "id": 829854355
+      }
+    ],
+    "tag_commit": "2279bb821f90bf6f1be2b934b71446f20eace61c"
+  },
+  "hosted_attempt": {
+    "url": "https://github.com/AetherAi4/Protocol-Q/actions/runs/47270616743",
+    "job_id": 144832052957,
+    "head": "ee7136203477ed941fe221fb65e5607eb867ea06",
+    "conclusion": "failure",
+    "executed_steps": 0,
+    "artifact_count": 0
+  }
+}

@@ -8,3 +8,6 @@ dist/
 *.p12
 *.pfx
 .env
+
+# Synthetic inventory fixtures are test data, not credentials
+!fixtures/inventory/**

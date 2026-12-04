@@ -15,6 +15,14 @@ from pyasn1_alt_modules import rfc5083, rfc5084, rfc5280, rfc5652, rfc9629
 from .provider import ALGORITHM_NAMES, ORI_KEM, PROFILES, profile
 
 
+ENVELOPE_LIMIT = 16 * 1024 * 1024
+V2_FILE_LIMIT = ENVELOPE_LIMIT - 8192
+_FRAME_MAGIC = b"PQFILE\x00\x02"
+_SENDER_FIELD = b"\x01\x20"
+_RECIPIENT_FIELD = b"\x02\x20"
+_FRAME_HEADER_SIZE = 80
+
+
 class ProfileMismatch(ValueError):
     """The input is outside the supported delivery profile."""
 
@@ -51,7 +59,7 @@ def _suite_by(field, oid):
     return matches[0]
 
 
-def _check_outer(wire):
+def _check_outer(wire, content_type=rfc5652.id_data):
     """Validate the SignedData layer against the suite its signature algorithm names."""
     signed = _content(wire, rfc5652.id_signedData, rfc5652.SignedData())
     _require(len(signed["signerInfos"]) == 1)
@@ -63,8 +71,10 @@ def _check_outer(wire):
         _algorithm(info["digestAlgorithm"], entry.digest_oid, f"{entry.name} signed-attribute digest")
         _require([str(a["algorithm"]) for a in signed["digestAlgorithms"]] == [entry.digest_oid],
                  f"{entry.name} digest algorithm set does not match the suite")
+    if content_type == rfc5083.id_ct_authEnvelopedData:
+        _require(int(signed["version"]) == 3 and info["signedAttrs"].hasValue())
     content = signed["encapContentInfo"]
-    _require(content["eContentType"] == rfc5652.id_data and content["eContent"].hasValue())
+    _require(content["eContentType"] == content_type and content["eContent"].hasValue())
     return entry
 
 
@@ -87,7 +97,7 @@ def _check_inner(wire):
     _require(str(aes["algorithm"]) == entry.content_oid and aes["parameters"].hasValue())
     params = _der(aes["parameters"].asOctets(), rfc5084.GCMParameters())
     _require(len(params["aes-nonce"]) == 12 and int(params["aes-ICVlen"]) == 16 and len(env["mac"]) == 16)
-    return entry
+    return entry, env
 
 
 def _same_suite(outer, inner):
@@ -118,40 +128,88 @@ def _check_keys(provider, entry, recipient_cert, sender_cert, sender_key):
                 f"{label} is {name} but suite {entry.name} requires {ALGORITHM_NAMES[wanted]}")
 
 
-def seal(provider, data, recipient_cert, sender_cert, sender_key, suite="v1"):
+def _pack_frame(data, sender_pin, recipient_pin):
+    return b"".join((_FRAME_MAGIC, _SENDER_FIELD, sender_pin, _RECIPIENT_FIELD, recipient_pin,
+                     len(data).to_bytes(4, "big"), data))
+
+
+def _unpack_frame(frame, sender_pin, recipient_pin):
+    if (len(frame) < _FRAME_HEADER_SIZE or frame[:8] != _FRAME_MAGIC
+            or frame[8:10] != _SENDER_FIELD or frame[42:44] != _RECIPIENT_FIELD):
+        raise ProfileMismatch("Malformed Protocol-Q v2 identity frame")
+    size = int.from_bytes(frame[76:80], "big")
+    if size > V2_FILE_LIMIT or len(frame) != _FRAME_HEADER_SIZE + size:
+        raise ProfileMismatch("Invalid Protocol-Q v2 file length")
+    if not hmac.compare_digest(frame[10:42], sender_pin):
+        raise ProfileMismatch("Protected sender fingerprint mismatch")
+    if not hmac.compare_digest(frame[44:76], recipient_pin):
+        raise ProfileMismatch("Protected recipient fingerprint mismatch")
+    return frame[_FRAME_HEADER_SIZE:]
+
+
+def _inner_wire(content, v2):
+    """The CMS ContentInfo OpenSSL decrypts. In v2 the signature covers the bare value."""
+    if not v2:
+        return content
+    ci = rfc5652.ContentInfo()
+    ci["contentType"] = rfc5083.id_ct_authEnvelopedData
+    ci["content"] = content
+    return encoder.encode(ci)
+
+
+def _seal_cms(provider, data, recipient_cert, sender_cert, sender_key, *, v2, suite="v1"):
     entry = profile(suite)
     _check_keys(provider, entry, recipient_cert, sender_cert, sender_key)
     encrypted = provider.run(["cms", "-encrypt", "-binary", "-outform", "DER", "-aes-256-gcm",
                               "-aes256-wrap", "-recip", recipient_cert, *entry.recipient_options], data)
-    _require(_check_inner(encrypted) is entry, "Provider produced a different suite")
+    inner, envelope = _check_inner(encrypted)
+    _require(inner is entry, "Provider produced a different suite")
+    content_type = rfc5652.id_data
+    options = []
+    if v2:
+        content_type = rfc5083.id_ct_authEnvelopedData
+        options = ["-econtent_type", str(content_type)]
+        encrypted = encoder.encode(envelope)
     signed = provider.run(["cms", "-sign", "-binary", "-nodetach", "-nocerts", "-nosmimecap",
                            "-outform", "DER", "-signer", sender_cert, "-inkey", sender_key,
-                           *entry.signing_options], encrypted)
-    _require(_check_outer(signed) is entry, "Provider produced a different suite")
+                           *options, *entry.signing_options], encrypted)
+    _require(_check_outer(signed, content_type) is entry, "Provider produced a different suite")
     return signed
 
 
-def open_envelope(provider, wire, recipient_cert, sender_cert, recipient_key, min_suite=None):
+def seal(provider, data, recipient_cert, sender_cert, sender_key, suite="v1"):
+    return _seal_cms(provider, data, recipient_cert, sender_cert, sender_key, v2=False, suite=suite)
+
+
+def _open_cms(provider, wire, recipient_cert, sender_cert, recipient_key, *, v2, min_suite=None):
     floor = profile(min_suite) if min_suite is not None else None
-    outer = _check_outer(wire)
+    content_type = rfc5083.id_ct_authEnvelopedData if v2 else rfc5652.id_data
+    outer = _check_outer(wire, content_type)
     if floor is not None and outer.rank < floor.rank:
         raise ProfileMismatch(f"Suite {outer.name} is below the required minimum {floor.name}")
     # Only the operator-supplied leaf is eligible. Embedded certificates confer no authority.
     encrypted = provider.run(["cms", "-verify", "-binary", "-inform", "DER", "-nointern",
                               "-certfile", sender_cert, "-noverify"], wire)
-    _same_suite(outer, _check_inner(encrypted))
+    encrypted = _inner_wire(encrypted, v2)
+    _same_suite(outer, _check_inner(encrypted)[0])
     return provider.run(["cms", "-decrypt", "-binary", "-inform", "DER", "-recip", recipient_cert,
                          "-inkey", recipient_key], encrypted)
 
 
-def identify(wire):
+def open_envelope(provider, wire, recipient_cert, sender_cert, recipient_key, min_suite=None):
+    return _open_cms(provider, wire, recipient_cert, sender_cert, recipient_key, v2=False,
+                     min_suite=min_suite)
+
+
+def identify(wire, *, v2=False):
     """Suite name of a signed envelope, from its structure alone. Performs no verification."""
-    outer = _check_outer(wire)
+    outer = _check_outer(wire, rfc5083.id_ct_authEnvelopedData if v2 else rfc5652.id_data)
     signed = _content(wire, rfc5652.id_signedData, rfc5652.SignedData())
-    return _same_suite(outer, _check_inner(signed["encapContentInfo"]["eContent"].asOctets())).name
+    content = signed["encapContentInfo"]["eContent"].asOctets()
+    return _same_suite(outer, _check_inner(_inner_wire(content, v2))[0]).name
 
 
-def _snapshot_cert(source, destination, expected):
+def _snapshot_cert(source, destination, expected, *, strict_der=False):
     with source.open("rb") as stream:
         data = stream.read(65537)
     if len(data) > 65536 or not re.fullmatch(
@@ -160,6 +218,8 @@ def _snapshot_cert(source, destination, expected):
         raise ValueError("Supply one authenticated PEM certificate per peer")
     if expected is not None:
         der = ssl.PEM_cert_to_DER_cert(data.strip().decode("ascii"))
+        if strict_der:
+            _der(der, rfc5280.Certificate())
         fingerprint = hashlib.sha256(der).hexdigest()
         if not re.fullmatch(r"[0-9A-Fa-f]{64}", expected) or not hmac.compare_digest(fingerprint, expected.lower()):
             raise ValueError("Peer certificate fingerprint mismatch")
@@ -168,24 +228,40 @@ def _snapshot_cert(source, destination, expected):
 
 
 def deliver_file(provider, action, source, output, recipient_cert, sender_cert, private_key,
-                 *, sender_sha256=None, recipient_sha256=None, suite="v1", min_suite=None):
+                 *, sender_sha256=None, recipient_sha256=None, profile="v1", suite="v1",
+                 min_suite=None):
+    """Seal or open one file. `profile` is the wire layout (v1 or v2); `suite` is the
+    algorithm set (v1 or cnsa2). Returns the suite name of the envelope handled."""
+    if profile not in ("v1", "v2") or action not in ("seal", "open"):
+        raise ValueError("Unknown delivery operation or profile")
+    v2 = profile == "v2"
+    if v2 and (sender_sha256 is None or recipient_sha256 is None):
+        raise ValueError("Protocol-Q v2 requires both peer certificate pins")
+
+    limit = V2_FILE_LIMIT if v2 and action == "seal" else ENVELOPE_LIMIT
     with source.open("rb") as stream:
-        data = stream.read(16 * 1024 * 1024 + 1)
-    if len(data) > 16 * 1024 * 1024:
+        data = stream.read(limit + 1)
+    if len(data) > limit:
+        if v2:
+            raise ValueError(f"Input exceeds the Protocol-Q v2 {limit}-byte limit")
         raise ValueError("Input exceeds the 16 MiB in-memory delivery limit")
     key = private_key.resolve(strict=True)
     with tempfile.TemporaryDirectory() as folder:
-        recipient = _snapshot_cert(recipient_cert, Path(folder) / "recipient.pem", recipient_sha256)
-        sender = _snapshot_cert(sender_cert, Path(folder) / "sender.pem", sender_sha256)
+        recipient = _snapshot_cert(recipient_cert, Path(folder) / "recipient.pem", recipient_sha256, strict_der=v2)
+        sender = _snapshot_cert(sender_cert, Path(folder) / "sender.pem", sender_sha256, strict_der=v2)
+        if v2:
+            sender_pin, recipient_pin = bytes.fromhex(sender_sha256), bytes.fromhex(recipient_sha256)
         if action == "seal":
-            result = seal(provider, data, recipient, sender, key, suite)
-            if len(result) > 16 * 1024 * 1024:
+            if v2:
+                data = _pack_frame(data, sender_pin, recipient_pin)
+            result = _seal_cms(provider, data, recipient, sender, key, v2=v2, suite=suite)
+            if len(result) > ENVELOPE_LIMIT:
                 raise ValueError("Result exceeds the 16 MiB envelope limit")
-        elif action == "open":
-            result = open_envelope(provider, data, recipient, sender, key, min_suite)
-            suite = identify(data)  # Same in-memory bytes that were just verified and opened.
         else:
-            raise ValueError("Unknown delivery operation")
+            result = _open_cms(provider, data, recipient, sender, key, v2=v2, min_suite=min_suite)
+            suite = identify(data, v2=v2)  # Same in-memory bytes that were just verified and opened.
+            if v2:
+                result = _unpack_frame(result, sender_pin, recipient_pin)
     # Stage only after every transport check succeeds. A link publishes without replacing an existing file.
     with tempfile.TemporaryDirectory(dir=output.parent) as td:
         staged = Path(td) / "result"

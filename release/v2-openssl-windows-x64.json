@@ -1,0 +1,10 @@
+{
+  "provider_package": "conda-forge/win-64/openssl-4.1.1-hcddeb53_0.conda",
+  "provider_package_sha256": "a862eae048594707fe783c50b22b22642bdb1986559a9b4beeced6890ba4a127",
+  "executable": "openssl.exe",
+  "provider_files_sha256": {
+    "openssl.exe": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+    "libcrypto-4-x64.dll": "32573425b5335201cae404263528e5b5de591c78582d5aac2ae3f7a4eb50f227",
+    "libssl-4-x64.dll": "e1d8bb68415204016f0732c1495f600facfb4ec12b305982df160673c9e6f356"
+  }
+}
