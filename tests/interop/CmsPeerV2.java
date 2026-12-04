@@ -155,7 +155,9 @@ public final class CmsPeerV2 {
 
     private static byte[] open(byte[] wire, X509Certificate recipient, X509Certificate sender, String keyPath,
                                byte[] senderPin, byte[] recipientPin) throws Exception {
-        CMSSignedData signed = new CMSSignedData(ContentInfo.getInstance(derValue(wire)));
+        ContentInfo outer = ContentInfo.getInstance(derValue(wire));
+        require(CMSObjectIdentifiers.signedData.equals(outer.getContentType()), "Expected CMS SignedData");
+        CMSSignedData signed = new CMSSignedData(outer);
         require(AUTH.getId().equals(signed.getSignedContentTypeOID()) && signed.getSignedContent() != null,
             "CMS message is outside the Protocol-Q v2 profile");
         require(signed.getVersion() == 3 && signed.getSignerInfos().size() == 1, "Expected one Protocol-Q v2 signer");
