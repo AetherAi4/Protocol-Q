@@ -25,6 +25,7 @@ ML_KEM_768 = "2.16.840.1.101.3.4.4.2"       # RFC 9936 §3, id-alg-ml-kem-768
 ML_KEM_1024 = "2.16.840.1.101.3.4.4.3"      # RFC 9936 §3, id-alg-ml-kem-1024
 ML_DSA_65 = "2.16.840.1.101.3.4.3.18"       # RFC 9882 §2, id-ml-dsa-65
 ML_DSA_87 = "2.16.840.1.101.3.4.3.19"       # RFC 9882 §2, id-ml-dsa-87
+SLH_DSA_SHA2_192S = "2.16.840.1.101.3.4.3.22"  # RFC 9814 §3, id-slh-dsa-sha2-192s
 HKDF_SHA256 = "1.2.840.113549.1.9.16.3.28"  # RFC 8619 §2, id-alg-hkdf-with-sha256
 HKDF_SHA384 = "1.2.840.113549.1.9.16.3.29"  # RFC 8619 §2, id-alg-hkdf-with-sha384
 AES256_WRAP = "2.16.840.1.101.3.4.1.45"     # RFC 3565 §2.3.2, id-aes256-wrap
@@ -33,7 +34,8 @@ SHA512 = "2.16.840.1.101.3.4.2.3"           # RFC 5754 §2.4, id-sha512
 ORI_KEM = "1.2.840.113549.1.9.16.13.3"      # RFC 9629 §3, id-ori-kem
 
 ALGORITHM_NAMES = {ML_KEM_768: "ML-KEM-768", ML_KEM_1024: "ML-KEM-1024",
-                   ML_DSA_65: "ML-DSA-65", ML_DSA_87: "ML-DSA-87"}
+                   ML_DSA_65: "ML-DSA-65", ML_DSA_87: "ML-DSA-87",
+                   SLH_DSA_SHA2_192S: "SLH-DSA-SHA2-192s"}
 
 
 @dataclass(frozen=True)
@@ -50,6 +52,8 @@ class Profile:
     digest_oid: str | None
     recipient_options: tuple[str, ...]
     signing_options: tuple[str, ...]
+    # Engines able to build and check this suite's signature.
+    engines: tuple[str, ...] = ("openssl", "native")
 
     @property
     def kem(self):
@@ -69,6 +73,14 @@ PROFILES = {
     # RFC 9936 §2.1 makes HKDF-SHA-256 the MUST and lets other KDFs be used.
     "cnsa2": Profile("cnsa2", 2, ML_KEM_1024, ML_DSA_87, HKDF_SHA384, AES256_WRAP, AES256_GCM, SHA512,
                      ("-recip_kdf", "HKDF-SHA384"), ("-md", "sha512")),
+    # Hash-based signature beside the v1 recipient half. The signature rests on SHA-2 alone, so
+    # authorship survives a break of the lattice signatures; confidentiality is still ML-KEM.
+    # RFC 9814 §4 pairs the 192-bit SHA-2 sets with SHA-512 for signed attributes. OpenSSL will
+    # also sign them with SHA-256 if asked, so the digest is pinned here and checked on open.
+    # Ranked level with v1: both are category 3 parameter sets.
+    "slh192": Profile("slh192", 1, ML_KEM_768, SLH_DSA_SHA2_192S, HKDF_SHA256, AES256_WRAP,
+                      AES256_GCM, SHA512, ("-recip_kdf", "HKDF-SHA256"), ("-md", "sha512"),
+                      ("openssl",)),
 }
 
 

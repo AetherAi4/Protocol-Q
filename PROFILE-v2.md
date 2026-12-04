@@ -26,6 +26,22 @@ Only those two fields in that order are permitted. The frame ends at offset `80 
 
 The file limit is **16,769,024 bytes** (16 MiB minus 8 KiB), inclusive. The complete envelope limit is **16,777,216 bytes**, inclusive. These checks are independent. Seal checks both the file and resulting envelope. Open bounds the envelope read and checks the recovered frame and declared file length. Certificate inputs are single PEM leaves up to 65,536 bytes each. A CLI pin is exactly 64 hexadecimal characters, with either case accepted.
 
+## Pre-shared key layer
+
+Optional. When used, the frame magic is `PQFILE\0\x03` in place of `PQFILE\0\x02`, and the bytes after the 80-byte header are a layer in place of the bare file:
+
+| Bytes | Contents |
+| --- | --- |
+| 32 | Salt, fresh for each envelope |
+| 12 | AES-GCM nonce, fresh for each envelope |
+| n + 16 | AES-256-GCM ciphertext of the file, then the tag |
+
+The AES key is HKDF-SHA-256 over the pre-shared key with that salt and `info = "protocol-q pre-shared key layer v1" || 0x00 || sender fingerprint || recipient fingerprint`. The same `info` bytes are the GCM associated data. The pre-shared key is 32 to 1,024 bytes, used exactly as stored.
+
+A reader given a key refuses a `\x02` frame. A reader given no key refuses a `\x03` frame. The magic is inside the AuthEnvelopedData, so the choice cannot be changed in transit. Readers from before this layer refuse `\x03` as a malformed frame. The largest file is 60 bytes smaller than without the layer.
+
+This layer protects confidentiality only, and only as far as the pre-shared key stays secret. It is not part of CMS key derivation.
+
 ## Acceptance and claims
 
 On seal, both supplied certificates must match the independently authenticated pins. The frame records both fingerprints. On open, validate both certificates against the expected pins, verify the signature, authenticate GCM, parse the whole frame, and compare each protected fingerprint to its corresponding pin. Publish only the file bytes after every check passes. Refusals publish zero new plaintext bytes and preserve a pre-existing destination. The CLI uses a hard link to publish a completed staging file without replacing a destination.

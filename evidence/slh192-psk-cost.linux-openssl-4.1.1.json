@@ -1,0 +1,71 @@
+{
+  "schema": "protocol-q.slh192-psk-cost/v1",
+  "provider": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "openssl_sha256": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da",
+  "platform": "linux x86_64 container",
+  "engine": "openssl",
+  "runs_per_row": 5,
+  "rows": [
+    {
+      "suite": "v1",
+      "layout": "v2",
+      "psk_layer": false,
+      "file_bytes": 1024,
+      "envelope_bytes": 5982,
+      "identity_pem_bytes": 13670,
+      "seal_seconds_median": 0.032,
+      "open_seconds_median": 0.018
+    },
+    {
+      "suite": "v1",
+      "layout": "v2",
+      "psk_layer": true,
+      "file_bytes": 1024,
+      "envelope_bytes": 6042,
+      "identity_pem_bytes": 13670,
+      "seal_seconds_median": 0.032,
+      "open_seconds_median": 0.019
+    },
+    {
+      "suite": "cnsa2",
+      "layout": "v2",
+      "psk_layer": false,
+      "file_bytes": 1024,
+      "envelope_bytes": 7780,
+      "identity_pem_bytes": 18626,
+      "seal_seconds_median": 0.033,
+      "open_seconds_median": 0.019
+    },
+    {
+      "suite": "cnsa2",
+      "layout": "v2",
+      "psk_layer": true,
+      "file_bytes": 1024,
+      "envelope_bytes": 7840,
+      "identity_pem_bytes": 18626,
+      "seal_seconds_median": 0.032,
+      "open_seconds_median": 0.017
+    },
+    {
+      "suite": "slh192",
+      "layout": "v2",
+      "psk_layer": false,
+      "file_bytes": 1024,
+      "envelope_bytes": 18897,
+      "identity_pem_bytes": 46064,
+      "seal_seconds_median": 0.6,
+      "open_seconds_median": 0.023
+    },
+    {
+      "suite": "slh192",
+      "layout": "v2",
+      "psk_layer": true,
+      "file_bytes": 1024,
+      "envelope_bytes": 18957,
+      "identity_pem_bytes": 46064,
+      "seal_seconds_median": 0.56,
+      "open_seconds_median": 0.021
+    }
+  ],
+  "note": "Measured in one Linux container. Times include starting the OpenSSL process for each step. Not run on macOS or Windows; no other CMS implementation has opened an slh192 envelope."
+}
