@@ -15,11 +15,11 @@ Download the wheel or source distribution and compare its SHA-256 before install
 
 ## Reproduce the source inventory
 
-From this development checkout, run the commands below with two new destination names. The first exports the CLI from the committed development revision. The following Git and tar commands retrieve and extract the published source. A clean diff confirms that names and file contents match for RC4.
+From this development checkout, fetch the RC4 tag and use two new destination names. The exporter reads the standalone source commit pinned in `release/cli/SOURCE_COMMIT` and prints the revision it exported. A clean diff confirms that all 17 filenames and their contents match the published source. For the opt-in v2 candidate, use the [v2 replay instructions](release/replay-v2.md).
 
 ```sh
-python tools/export_cli.py HEAD rc4-staged
 git fetch origin tag v0.1.0rc4
+python tools/export_cli.py HEAD rc4-staged
 git archive --format=tar --prefix=rc4-tagged/ --output=rc4-tagged.tar v0.1.0rc4
 tar -xf rc4-tagged.tar
 git diff --no-index --exit-code -- rc4-tagged rc4-staged
