@@ -1,0 +1,3 @@
+include PROFILE.md RIGHTS.md LICENSE
+include fixtures/protocol-q-v1/envelope.der fixtures/protocol-q-v1/sender.pem fixtures/protocol-q-v1/manifest.json
+include tests/CmsPeer.java tests/qualify.py

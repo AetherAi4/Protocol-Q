@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aether-protocol-q"
+version = "0.1.0rc4"
+description = "Single-recipient post-quantum CMS file delivery"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+
+
+requires-python = ">=3.10"
+dependencies = ["pyasn1>=0.6.5,<0.7", "pyasn1-alt-modules>=0.4.10,<0.5"]
+
+[project.scripts]
+protocol-q = "protocol_q.cli:main"
+
+[tool.setuptools]
+packages = ["protocol_q"]
+license-files = ["LICENSE", "RIGHTS.md"]
