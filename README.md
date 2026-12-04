@@ -2,7 +2,7 @@
 
 # Post-quantum file encryption
 
-Protocol-Q lets you send a signed, encrypted file to one recipient. You seal it with the recipient’s public key. They open it with their private key and verify that it came from you. Both commands run locally.
+Protocol-Q lets you send a signed, encrypted file to one recipient. They use their private key to open it and their pinned sender certificate to verify who signed the encrypted envelope. Both commands run locally.
 
 **[Send your first file](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)** · [Download the RC4 preview](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [See what passed testing](#what-we-tested)
 
@@ -35,7 +35,7 @@ CMS SignedData                         ML-DSA-65 sender signature
     └── Encrypted file + tag           AES-256-GCM
 ```
 
-Opening the envelope recovers the file bytes. Applications such as Atlas still check the intended audience, current authorization, approved plan, and inner release signature. [Wire profile and public fixture](PROFILE.md) · [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) · [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
+RC4 authenticates the envelope signer. When the identity of the original document author matters, verify a signature over the document itself against the expected author’s key. Applications such as Atlas also check the intended audience, current authorization, approved plan, and inner release signature. [Wire profile and public fixture](PROFILE.md) · [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) · [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
 
 </details>
 

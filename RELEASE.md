@@ -2,6 +2,8 @@
 
 AetherAi4 distributes the standalone CLI as a GitHub prerelease. The RC4 tag points to source commit `2279bb821f90bf6f1be2b934b71446f20eace61c`. Its 17-file tree defines the Apache-2.0 distribution, including the Protocol L-derived runtime and the generated public fixture. [Download RC4](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [Approved inventory](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/RIGHTS.md)
 
+RC4 verifies the pinned signer’s signature over the encrypted envelope. Workflows that need evidence of document authorship should separately verify a signature over the document bytes against the expected author’s key.
+
 ## Install and verify
 
 Download the wheel or source distribution and compare its SHA-256 before installation. Use Python 3.10+ and a trusted OpenSSL build in the qualified range. The quickstart covers provider verification, peer enrollment, sending and receiving a file, and checking refusal on tampering. [Two-person quickstart](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)
