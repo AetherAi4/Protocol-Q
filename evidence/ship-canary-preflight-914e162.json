@@ -1,0 +1,123 @@
+{
+  "decision": "HOLD_ENROLLMENT_UNVERIFIED",
+  "recipient_selection": "Frozen Aether-owned candidate referenced in Predator-M PR 545",
+  "enrollment_source": "https://github.com/AetherAi4/AETHER-PREDATOR-M/pull/545",
+  "observations": {
+    "selection_source_lists_independent_enrollment_as_open": true,
+    "local_release_directory_configured": {
+      "process": false,
+      "user": false,
+      "machine": false
+    },
+    "visible_predator_repository_runners": 0,
+    "visible_atlas_repository_runners": 0,
+    "predator_repository_environments": 0,
+    "enrolled_recipient_challenge_performed": false,
+    "trusted_ship_release_job_observed": false
+  },
+  "missing_evidence": [
+    "Independent admission binding the candidate recipient key, readiness signer, audience and current trust to the approved release",
+    "Fresh signed challenge recovery at that endpoint, verified on the trusted Ship release job"
+  ],
+  "fixture": {
+    "predator_revision": "914e1626cfc3faa02edcbf6819bd6e2e20c01543",
+    "predator_wheel_sha256": "708b605dae21097bc28178f02964fd02b3ed5fd2c4b9846f0cf21e99ef77e7f3",
+    "atlas_runtime_revision": "0b8db384adecae467f7e5561217a159e0feb8657",
+    "protocol_q_runtime_revision": "249ecd89f1b0725481179e54546244880f04478c",
+    "scoped_ship_tests_passed": 25,
+    "two_way_interop": {
+      "scope": "generated fixture; enrolled laptop and nominated historical ZIP untested",
+      "provider": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+      "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+      "classpath_sha256": {
+        "bcpkix-jdk18on-1.87.jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1",
+        "bcprov-jdk18on-1.87.jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+        "bcutil-jdk18on-1.87.jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0"
+      },
+      "bc_peer_source_sha256": "ee5443267d38ac0f37641597f03ab297f6422edebf66f6738aad34bce385d2e0",
+      "package": "sha256:64154794dd9d43b7c47b23505a7bf18fed6036f46b06e8bb2996c5ff9b046355",
+      "target": "sha256:2f973fd94f099ef107909ced7ebd737c804832dd3e9b1903c6978481b8d1197e",
+      "native_to_bc_exact": true,
+      "bc_to_atlas_exact": true,
+      "product_receipts": [
+        {
+          "operation": "deliver",
+          "package_digest": "sha256:64154794dd9d43b7c47b23505a7bf18fed6036f46b06e8bb2996c5ff9b046355",
+          "peer_policy_digest": "sha256:06c212b1b04e8c967ab580d492b72ffbf0abc2c1f78a24de6f4e40aba1c922c8",
+          "plan_digest": "sha256:79d6172109f11a25f3b927edcf4f7dfc6ea78d6a93495a7ca9a04efd7267688b",
+          "profile": "protocol-q",
+          "result_digest": "sha256:06bbd22bf7fbf9d559ab1fa345b6def148828749a567b9b05067826773839447",
+          "status": "MATCH",
+          "wire_digest": "sha256:51d23c59ce633f5451dbc87eb943eae620cf6041fea43ccaf218fcc9c309bb5e"
+        },
+        {
+          "operation": "receive",
+          "package_digest": "sha256:64154794dd9d43b7c47b23505a7bf18fed6036f46b06e8bb2996c5ff9b046355",
+          "peer_policy_digest": "sha256:06c212b1b04e8c967ab580d492b72ffbf0abc2c1f78a24de6f4e40aba1c922c8",
+          "plan_digest": "sha256:79d6172109f11a25f3b927edcf4f7dfc6ea78d6a93495a7ca9a04efd7267688b",
+          "profile": "protocol-q",
+          "result_digest": "sha256:06bbd22bf7fbf9d559ab1fa345b6def148828749a567b9b05067826773839447",
+          "status": "MATCH",
+          "wire_digest": "sha256:21f816148c4abb6bcfcc9e22e5e762cc0a462be5ebe05be1ce75b75039ceefb3"
+        },
+        {
+          "operation": "deliver",
+          "package_digest": "sha256:64154794dd9d43b7c47b23505a7bf18fed6036f46b06e8bb2996c5ff9b046355",
+          "peer_policy_digest": "sha256:06c212b1b04e8c967ab580d492b72ffbf0abc2c1f78a24de6f4e40aba1c922c8",
+          "plan_digest": "sha256:79d6172109f11a25f3b927edcf4f7dfc6ea78d6a93495a7ca9a04efd7267688b",
+          "profile": "protocol-q",
+          "result_digest": "sha256:06bbd22bf7fbf9d559ab1fa345b6def148828749a567b9b05067826773839447",
+          "status": "MATCH",
+          "wire_digest": "sha256:5c8cda86c37d9b235648e5feba65d8ba5301b58a3a12d534a1a77012943e7ed0"
+        },
+        {
+          "operation": "receive",
+          "package_digest": "sha256:64154794dd9d43b7c47b23505a7bf18fed6036f46b06e8bb2996c5ff9b046355",
+          "peer_policy_digest": "sha256:06c212b1b04e8c967ab580d492b72ffbf0abc2c1f78a24de6f4e40aba1c922c8",
+          "plan_digest": "sha256:79d6172109f11a25f3b927edcf4f7dfc6ea78d6a93495a7ca9a04efd7267688b",
+          "profile": "protocol-q",
+          "result_digest": "sha256:06bbd22bf7fbf9d559ab1fa345b6def148828749a567b9b05067826773839447",
+          "status": "MATCH",
+          "wire_digest": "sha256:5c8cda86c37d9b235648e5feba65d8ba5301b58a3a12d534a1a77012943e7ed0"
+        }
+      ],
+      "refusals_without_output": {
+        "native_to_bc_bad_signature": "BC refused",
+        "native_to_bc_resigned_bad_tag": "BC refused",
+        "bc_to_atlas_bad_signature": "PROTOCOL_Q_TRANSPORT_REFUSED",
+        "bc_to_atlas_resigned_bad_tag": "PROTOCOL_Q_TRANSPORT_REFUSED",
+        "revoked": "REVISION_REVOKED",
+        "expired": "STALE_LOCAL_POLICY",
+        "audience": "AUDIENCE_MISMATCH",
+        "peer_key_rotated": "PEER_CERTIFICATE_MISMATCH",
+        "peer_trust_expired": "STALE_PEER_POLICY",
+        "peer_audience": "PEER_POLICY_SCOPE_MISMATCH",
+        "stale_plan": "STALE_OR_UNAPPROVED_PLAN",
+        "wrong_package_authority": "INVALID_SIGNATURE"
+      },
+      "duplicate_preserved_existing_bytes": "DELIVERY_OUTPUT_EXISTS",
+      "zip_exchanges": {
+        "native": {
+          "wire": "sha256:201d5294e12b1126f9b25c6ac188f0fd7d12b70c7a0996de0f290eccd3932067",
+          "recovered": "sha256:2f973fd94f099ef107909ced7ebd737c804832dd3e9b1903c6978481b8d1197e"
+        },
+        "bc": {
+          "wire": "sha256:b47f88f70b4573ad7ab9349b4eb59fb8428dc30e71177764b01dafb49dc7cc99",
+          "recovered": "sha256:2f973fd94f099ef107909ced7ebd737c804832dd3e9b1903c6978481b8d1197e"
+        }
+      }
+    }
+  },
+  "hosted_runs": [
+    {
+      "url": "https://github.com/AetherAi4/AETHER-PREDATOR-M/actions/runs/47232980354",
+      "conclusion": "startup_failure",
+      "jobs": 0
+    },
+    {
+      "url": "https://github.com/AetherAi4/Protocol-Q/actions/runs/47232887924",
+      "conclusion": "startup_failure",
+      "jobs": 0
+    }
+  ]
+}
