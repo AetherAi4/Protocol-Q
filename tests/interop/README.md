@@ -31,3 +31,14 @@ The recorded build used the Eclipse 3.26.0 compiler with `java -jar ecj-3.26.0.j
 | Existing destination | Original contents survive the retry |
 
 This run covers two CMS engines on one host with public fixture inputs. The consumer commands deliver the signed manifest. The archive is supplied separately for product verification. An offline restore and a live enrollment challenge each require their own receipt.
+
+## Suite matrix (Lane 19)
+
+`suite_matrix.py` runs the transport-level matrix {v1, cnsa2} × {OpenSSL→OpenSSL, OpenSSL→BC, BC→OpenSSL} × {round trip, changed signature, re-signed damaged GCM tag, wrong recipient key}. On Protocol-Q receivers it adds the downgrade control (v1 envelope opened with `--min-suite cnsa2`) and the mixed-suite controls. It needs no Atlas or Predator install. Compile `CmsPeer.java` as above, then run:
+
+```sh
+python tests/interop/suite_matrix.py --require-all --openssl "$PROTOCOL_Q_OPENSSL" \
+    --sha256 "$PROTOCOL_Q_OPENSSL_SHA256" --classpath "$PEER_DIR:$BC_DIR/bcprov-jdk18on-1.87.jar:$BC_DIR/bcpkix-jdk18on-1.87.jar:$BC_DIR/bcutil-jdk18on-1.87.jar"
+```
+
+On Windows, join the classpath with `;`. The run exits zero only when every cell ran and passed. `CmsPeer` takes an optional seventh argument, `v1` or `cnsa2`. The product exchange in `qualify.py` stays on v1 until Atlas and Predator accept cnsa2.

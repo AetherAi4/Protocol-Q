@@ -1,0 +1,134 @@
+{
+  "reports": [
+    {
+      "measurements": [
+        {
+          "distinct_encryptions": 2,
+          "encrypted_der_bytes": 1385,
+          "exact_recovery": true,
+          "median_round_trip_ms": 13.62,
+          "payload_bytes": 43,
+          "profile": "protocol-q",
+          "recipient_algorithm": "ML-KEM-768",
+          "refused": {
+            "changed_gcm_tag_with_valid_signature": true,
+            "changed_sender_signature": true,
+            "wrong_recipient_key": true,
+            "wrong_trusted_sender": true
+          },
+          "round_trips": 2,
+          "sender_algorithm": "ML-DSA-65",
+          "signed_der_bytes": 4982
+        },
+        {
+          "distinct_encryptions": 2,
+          "encrypted_der_bytes": 1865,
+          "exact_recovery": true,
+          "median_round_trip_ms": 18.12,
+          "payload_bytes": 43,
+          "profile": "protocol-q-cnsa2",
+          "recipient_algorithm": "ML-KEM-1024",
+          "refused": {
+            "changed_gcm_tag_with_valid_signature": true,
+            "changed_sender_signature": true,
+            "wrong_recipient_key": true,
+            "wrong_trusted_sender": true
+          },
+          "round_trips": 2,
+          "sender_algorithm": "ML-DSA-87",
+          "signed_der_bytes": 6780
+        }
+      ],
+      "openssl_sha256": "2c92cf17d5b8580ddb030d8eddc4e0f7f9c9dda52681170a526efd72abc14ddb",
+      "openssl_version": "OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)",
+      "payload_sha256": "b6c6218c77a54fe12a4be1a30e0e5f73f0ea6ebb5e9392fad663a2c7fa29e505"
+    },
+    {
+      "measurements": [
+        {
+          "distinct_encryptions": 2,
+          "encrypted_der_bytes": 5442,
+          "exact_recovery": true,
+          "median_round_trip_ms": 18.12,
+          "payload_bytes": 4096,
+          "profile": "protocol-q",
+          "recipient_algorithm": "ML-KEM-768",
+          "refused": {
+            "changed_gcm_tag_with_valid_signature": true,
+            "changed_sender_signature": true,
+            "wrong_recipient_key": true,
+            "wrong_trusted_sender": true
+          },
+          "round_trips": 2,
+          "sender_algorithm": "ML-DSA-65",
+          "signed_der_bytes": 9039
+        },
+        {
+          "distinct_encryptions": 2,
+          "encrypted_der_bytes": 5922,
+          "exact_recovery": true,
+          "median_round_trip_ms": 14.48,
+          "payload_bytes": 4096,
+          "profile": "protocol-q-cnsa2",
+          "recipient_algorithm": "ML-KEM-1024",
+          "refused": {
+            "changed_gcm_tag_with_valid_signature": true,
+            "changed_sender_signature": true,
+            "wrong_recipient_key": true,
+            "wrong_trusted_sender": true
+          },
+          "round_trips": 2,
+          "sender_algorithm": "ML-DSA-87",
+          "signed_der_bytes": 10837
+        }
+      ],
+      "openssl_sha256": "2c92cf17d5b8580ddb030d8eddc4e0f7f9c9dda52681170a526efd72abc14ddb",
+      "openssl_version": "OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)",
+      "payload_sha256": "4fdb34615a6242712486412b1eaac1321655646d9ccc9a42509f36364e6a8d18"
+    },
+    {
+      "measurements": [
+        {
+          "distinct_encryptions": 2,
+          "encrypted_der_bytes": 1049927,
+          "exact_recovery": true,
+          "median_round_trip_ms": 36.01,
+          "payload_bytes": 1048576,
+          "profile": "protocol-q",
+          "recipient_algorithm": "ML-KEM-768",
+          "refused": {
+            "changed_gcm_tag_with_valid_signature": true,
+            "changed_sender_signature": true,
+            "wrong_recipient_key": true,
+            "wrong_trusted_sender": true
+          },
+          "round_trips": 2,
+          "sender_algorithm": "ML-DSA-65",
+          "signed_der_bytes": 1053530
+        },
+        {
+          "distinct_encryptions": 2,
+          "encrypted_der_bytes": 1050407,
+          "exact_recovery": true,
+          "median_round_trip_ms": 33.63,
+          "payload_bytes": 1048576,
+          "profile": "protocol-q-cnsa2",
+          "recipient_algorithm": "ML-KEM-1024",
+          "refused": {
+            "changed_gcm_tag_with_valid_signature": true,
+            "changed_sender_signature": true,
+            "wrong_recipient_key": true,
+            "wrong_trusted_sender": true
+          },
+          "round_trips": 2,
+          "sender_algorithm": "ML-DSA-87",
+          "signed_der_bytes": 1055328
+        }
+      ],
+      "openssl_sha256": "2c92cf17d5b8580ddb030d8eddc4e0f7f9c9dda52681170a526efd72abc14ddb",
+      "openssl_version": "OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)",
+      "payload_sha256": "8aaa8a1c588ac40e165ae11677ad803950d34f8d01edd97af4a09b5ee9b2ff4e"
+    }
+  ],
+  "status": "provisional: development OpenSSL 4.0.4 built from source in a cloud workspace, not the qualified host. Fold into wire-cost.json after the owner's qualified-host rerun."
+}

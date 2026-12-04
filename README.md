@@ -37,7 +37,15 @@ CMS SignedData                         ML-DSA-65 sender signature
 
 RC4 authenticates the envelope signer. When the identity of the original document author matters, verify a signature over the document itself against the expected author’s key. Applications such as Atlas also check the intended audience, current authorization, approved plan, and inner release signature. [Wire profile and public fixture](PROFILE.md) · [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) · [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
 
+For a second, stronger option, `--suite cnsa2` uses the CNSA 2.0 parameter sets (ML-KEM-1024, ML-DSA-87), with HKDF-SHA-384 and a SHA-512 signed-attribute digest. A receiver can insist on it with `--min-suite cnsa2`, which refuses a v1 envelope before decrypting and writes no output. v1 remains the default. Bouncy Castle has not been run against cnsa2 yet; on Linux with OpenSSL 4.1.1, all 14 OpenSSL-to-OpenSSL cells pass. [Linux matrix](evidence/suite-matrix.linux-openssl-4.1.1.json) · [Suite cnsa2 profile](PROFILE.md#suite-cnsa2) · [Downgrade and mixed-suite controls](tests/test_suites.py) · [Provisional matrix](evidence/suite-matrix.provisional.json)
+
 </details>
+
+## Two separate choices: suite and layout
+
+`--suite` picks the algorithms. The default suite, `v1`, uses ML-KEM-768 and ML-DSA-65, which are NIST security category 3. They are not the CNSA 2.0 parameter sets, and `protocol-q inventory` will say so if you run it on this repository's own v1 fixture. `--suite cnsa2` uses ML-KEM-1024 and ML-DSA-87, which are.
+
+`--profile` picks the wire layout. `v1` is the RC4 layout. `v2` seals the sender and recipient fingerprints inside the encryption, as described next. Any suite works with either layout, and [one test file](tests/test_profile_suite_matrix.py) runs all four combinations against a real provider, including the re-signing case that v1 accepts and v2 refuses.
 
 ## Profile v2: the sender is sealed inside
 
@@ -62,7 +70,7 @@ A certificate gets two answers, one for its public key and one for the signature
 
 This is a file inventory. It can't see TLS configuration, hardware security modules or cloud key services. Being outside a list says which list an algorithm is on, nothing more.
 
-The lists come from NSA's own documents, not summaries: advisory PP-22-1338 and the CNSA 2.0 FAQ (October 2026). Every entry in [`rules/cnsa.json`](rules/cnsa.json) cites its document and page. The rules file's version and SHA-256 appear in every report. [Ground truth and fixtures](fixtures/inventory/) · [Preregistration](PREREG.md)
+The lists come from NSA's own documents, not summaries: advisory PP-22-1338 and the CNSA 2.0 FAQ (October 2026). Every entry in [`rules/cnsa.json`](rules/cnsa.json) cites its document and page. The rules file's version and SHA-256 appear in every report. [Ground truth and fixtures](fixtures/inventory/) · [Preregistration](prereg/inventory.md)
 
 **In GitHub code scanning.** Add the action to a workflow and results appear under Security → Code scanning:
 

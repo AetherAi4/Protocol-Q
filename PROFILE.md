@@ -1,6 +1,8 @@
 # Aether Protocol-Q delivery profile
 
-Protocol-Q v1 adopts the Protocol L post-quantum transport suite for a single-recipient, binary CMS delivery. The public test payload is the UTF-8 string `Protocol-Q public qualification fixture v1` followed by one LF. It contains no customer data.
+Protocol-Q adopts the Protocol L post-quantum transport for a single-recipient, binary CMS delivery. It offers two named algorithm suites, `v1` and `cnsa2`. The sender chooses one with `--suite`. The receiver identifies it from the signed structure and refuses any envelope that mixes the two. `--min-suite` refuses anything weaker; the order is cnsa2 > v1. [Suite table and identifiers](protocol_q/provider.py) · [Refusal controls](tests/test_suites.py) The public test payload is the UTF-8 string `Protocol-Q public qualification fixture v1` followed by one LF. It contains no customer data.
+
+## Suite v1 (default)
 
 | Layer, outside to inside | Required for this profile |
 | --- | --- |
@@ -14,9 +16,25 @@ An authorized endpoint selects this profile explicitly by policy. A receiver wit
 
 The fixed vector consists of `fixtures/protocol-q-v1/envelope.der`, `sender.pem` and `manifest.json`. The manifest pins the wire digest, signed content digest and payload digest. The sender certificate verifies the public sample independently of a production CA. The generator discarded both private keys after checking recovery. Dynamic tests generate a new pair of fixture identities and exercise decryption and rejection cases.
 
+## Suite cnsa2
+
+This suite uses the CNSA 2.0 parameter sets (ML-KEM-1024, ML-DSA-87). Use of CNSA 2.0 in national security systems also depends on validated implementations and key custody. This tool makes no claim about either. [NSA CNSA 2.0 FAQ, U/OO/194427-22, PP-24-4014, Ver. 2.1, p. 3](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF)
+
+| Layer, outside to inside | Required for this suite |
+| --- | --- |
+| Transport authentication | DER CMS SignedData, attached binary content, one enrolled ML-DSA-87 signer. The signed-attribute digest is SHA-512 and nothing else. RFC 9882 also allows SHAKE256, OpenSSL's default for ML-DSA, but CNSA 2.0 lists only SHA-384 and SHA-512. [RFC 9882 §3.3](https://www.rfc-editor.org/rfc/rfc9882.html#section-3.3) |
+| Signed content | The exact DER ContentInfo containing AuthEnvelopedData. |
+| Recipient | One KEMRecipientInfo for ML-KEM-1024, HKDF-SHA-384, 32-byte wrapping key and AES-256 key wrap. RFC 9936 requires peers to support HKDF-SHA-256 and permits others. A peer that implements only the required set cannot open cnsa2. [RFC 9936 §2.1](https://www.rfc-editor.org/rfc/rfc9936.html#section-2.1) |
+| Content | AES-256-GCM with a fresh content key, a 12-byte nonce and a 16-byte authentication tag. Authenticate before releasing plaintext. |
+| Application authorization | As for v1. |
+
+Seal refuses a recipient certificate, sender certificate or sender key whose type does not match the chosen suite. The refusal names both types. [Key-type refusals](tests/test_suites.py)
+
+The cnsa2 vector is `fixtures/protocol-q-cnsa2-v1/`, generated the same way as v1 by [tools/generate_fixture.py](tools/generate_fixture.py). Its 6,780-byte envelope holds a 4,627-byte ML-DSA-87 signature, a 1,568-byte ML-KEM-1024 ciphertext, the 43-byte payload and the same 542 bytes of other material as v1. At 1 MiB the suite added 6,752 bytes, against 4,954 for v1. These figures come from a development OpenSSL 4.0.4 build. They become release evidence after the qualified-host rerun. [Fixture manifest](fixtures/protocol-q-cnsa2-v1/manifest.json) · [Provisional wire cost](evidence/wire-cost-cnsa2.provisional.json) · [FIPS 203, Table 3](https://doi.org/10.6028/NIST.FIPS.203) · [FIPS 204, Table 2](https://doi.org/10.6028/NIST.FIPS.204)
+
 ## Verify the public vector
 
-Use an OpenSSL build that supports ML-DSA-65 in CMS. From the directory containing this profile, run the following in a new working copy of the four-file kit. OpenSSL 4.1.1 was used for qualification.
+Use an OpenSSL build that supports ML-DSA-65 in CMS. For the cnsa2 vector, substitute `fixtures/protocol-q-cnsa2-v1` and use a build that supports ML-DSA-87. From the directory containing this profile, run the following in a new working copy of the four-file kit. OpenSSL 4.1.1 was used for qualification.
 
 ```sh
 openssl dgst -sha256 fixtures/protocol-q-v1/envelope.der
