@@ -35,4 +35,27 @@ RFC 9936 reference vector opens; full differential matrix green for both profile
 
 ## Amendments
 
-None yet.
+**2026-12-04, question 5 tightened.** The lane prompt says a mutated input must never produce output. The fuzz test now fails on any output from a changed input, even when that output equals the original plaintext. Inputs a mutation left unchanged may still open. This is stricter than the condition written above, never looser.
+
+## Results
+
+Full record: [evidence/native-lane20.json](evidence/native-lane20.json). Host for everything MEASURED: one Linux x86_64 container, Python 3.13, OpenSSL 4.1.1 from the pinned conda-forge package.
+
+| # | Question | Result | Label |
+| --- | --- | --- | --- |
+| 1 | Primitives | `cryptography` 47.0.0 added ML-KEM-768/1024 and ML-DSA. 47 cannot read an ML-KEM certificate; 48–49 interoperate but cannot issue one. 50.0.0 is the first release where the whole native suite passes, so the pin is `>=50.0.0,<52`. **ML-KEM-512 is in no release up to 51.0.1.** | MEASURED |
+| 2 | Reference vector | **Partial.** The vector is ML-KEM-512, which `cryptography` lacks. Every native layer after the KEM matches the RFC: KDF input, KEK, unwrapped CEK, and `Hello, world!` recovered from the published shared secret, with the modified tag refused. The pinned OpenSSL decapsulates the vector to that same published secret. | REFERENCE, MEASURED |
+| 3 | Differential matrix (v1) | 27 of 27 cells recovered exact bytes: Native→OpenSSL, OpenSSL→Native and Native→Native, over three payloads and three kinds of identity, including OpenSSL's seed-plus-expanded keys. Bouncy Castle cells are wired into CI but **not run**: this host can't reach Maven Central. | MEASURED, NOT RUN |
+| 4 | Refusal controls | All refused with no output, on envelopes made by either backend. | MEASURED |
+| 5 | Malformed input | 20,000 examples per property, three properties: 0 unhandled exceptions, 0 outputs from changed input. An exhaustive single-bit-flip scan (39,408 flips) found 0 openings after the fix below. | MEASURED |
+| 6 | Key commands | Mismatch writes nothing, keys are 0600, the peers folder holds no keys, and a peer file swapped after enrollment is refused. The Windows ACL path has not been run. | MEASURED, NOT RUN |
+
+**Command count.** Baseline 29 (Alice) and 23 (Bob). Now **5 and 5**, fingerprint check still mandatory. `tools/quickstart_replay.py` ran only the README's marked blocks from a locally built wheel and recovered exact bytes. That is a rehearsal: not a clean VM, not PyPI.
+
+**Findings along the way**
+
+- *Fixed, shared path.* pyasn1 raised `OverflowError` for an oversized DER length inside `delivery.py`'s strict DER check, so a crafted envelope crashed both backends with an unhandled exception instead of a refusal. It is now a `ProfileMismatch`.
+- *Fixed, native only.* `SignedData.version` and `SignerInfo.version` sit outside the signature. Changing either one still let the envelope open. NativeBackend now enforces the RFC 5652 version rules.
+- *Open, OpenSSL path.* The qualified OpenSSL path still opens envelopes with those version fields changed. The plaintext is still authentic, but the framing can be altered. Tightening `_check_outer` would change the qualified path, so that decision is left to the owner.
+
+**Acceptance status: not met.** Native stays "preview" and `--backend` still defaults to `openssl`. Still open: the reference vector's KEM step in native code (needs ML-KEM-512 in `cryptography`), the Bouncy Castle cells, macOS and Windows, cnsa2, a clean-VM quickstart, and the PyPI prerelease.

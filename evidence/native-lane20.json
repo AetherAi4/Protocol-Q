@@ -1,0 +1,129 @@
+{
+  "lane": "20 native backend (preview)",
+  "scope": "v1 profile only; cnsa2 waits for Lane 19's PROFILES table",
+  "code_commit": "4e2599e1ae8ecf9288ba97e34ec596e7db09572a",
+  "host": {
+    "label": "MEASURED",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "note": "One Linux x86_64 container. Not a clean VM, not macOS, not Windows."
+  },
+  "reference_openssl": {
+    "version": "OpenSSL 4.1.1 1 Dec 2026",
+    "package": "conda-forge linux-64/openssl-4.1.1-h781a0a9_0.conda",
+    "archive_sha256": "69445c8638b4934e4ab014d50883c048e941356d096fb1ef33f5e5d7adde5cda",
+    "executable_sha256": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da"
+  },
+  "python_packages": {
+    "cryptography": "51.0.1",
+    "pyasn1": "0.6.5",
+    "pyasn1-alt-modules": "0.4.10",
+    "hypothesis": "6.170.28"
+  },
+  "cryptography_minimum": {
+    "label": "MEASURED",
+    "pinned": ">=50.0.0,<52",
+    "by_version": {
+      "46.x and earlier": "no ML-KEM or ML-DSA classes",
+      "47.0.0": "ML-KEM-768/1024 and ML-DSA-44/65/87 classes exist, but an ML-KEM public key in an X.509 certificate is rejected (UnsupportedAlgorithm), so seal/open fail",
+      "48.0.1, 49.0.0": "seal/open interoperate with OpenSSL identities (9/9 cells); CertificateBuilder cannot issue a certificate for an ML-KEM key, so native keygen fails",
+      "50.0.0, 50.0.2, 51.0.1": "full native suite passes"
+    }
+  },
+  "missing_primitive": {
+    "label": "MEASURED",
+    "item": "ML-KEM-512",
+    "finding": "No cryptography release up to 51.0.1 exposes ML-KEM-512. RFC 9936 Appendix C uses ML-KEM-512, so NativeBackend cannot decapsulate the reference vector itself. Reported, not substituted."
+  },
+  "rfc9936_reference": {
+    "label": "REFERENCE+MEASURED",
+    "vector_sha256": "e514ca67fcf4cd89883fe6a7294e15c05baef6799d37ba900a92fbae7b4b21cf",
+    "same_bytes_as": "evidence/native-reference.json",
+    "native_layers_after_kem": "CMSORIforKEMOtherInfo, KEK and unwrapped CEK equal the published values; AES-GCM recovers 'Hello, world!' from the published shared secret",
+    "modified_tag_refused": true,
+    "kem_layer": "pinned OpenSSL 4.1.1 decapsulates the vector's kemct to the published shared secret (test_rfc9936_shared_secret_agrees_with_openssl)",
+    "milestone_status": "PARTIAL: every native layer except ML-KEM-512 decapsulation, which cryptography lacks"
+  },
+  "differential_matrix": {
+    "label": "MEASURED",
+    "profile": "v1",
+    "cells": "27/27 exact recovery: Native->OpenSSL, OpenSSL->Native, Native->Native x payloads (0 B, 22 B binary, 70,000 B random) x identities (OpenSSL seed+expanded keys, native keygen, openssl keygen)",
+    "strict_checks": "_check_outer, _check_inner and DER re-encode equality applied to both backends through delivery.py",
+    "bouncy_castle": "NOT RUN here: Maven Central and bouncycastle.org are not reachable from this host. Wired into .github/workflows/native-matrix.yml with the JAR digests from evidence/cms-interop.json."
+  },
+  "refusal_controls_on_native": {
+    "label": "MEASURED",
+    "all_refused_no_output": [
+      "changed_sender_signature",
+      "wrong_trusted_sender",
+      "changed_gcm_tag_with_valid_signature",
+      "wrong_recipient_key",
+      "existing_destination (original preserved)",
+      "signed_classical_inner (ProfileMismatch)",
+      "embedded or other signer",
+      "changed SignedData.version",
+      "changed SignerInfo.version"
+    ],
+    "both_directions": "controls run on native-made envelopes and on OpenSSL-made envelopes judged by Native"
+  },
+  "fuzz": {
+    "label": "MEASURED",
+    "tool": "hypothesis",
+    "examples_per_property": 20000,
+    "properties": 3,
+    "outcomes": {
+      "refused": 59207,
+      "unchanged_input_opened": 793,
+      "changed_input_opened": 0,
+      "unhandled_exceptions": 0
+    },
+    "wall_clock_s": 338,
+    "ci_default_examples": 300,
+    "finding_fixed": "pyasn1 raised OverflowError for an oversized DER length inside delivery.py's shared _der check, escaping as an unhandled exception on both backends. Now a ProfileMismatch."
+  },
+  "bitflip_scan": {
+    "label": "MEASURED",
+    "tool": "tools/native_bitflip_scan.py --inner",
+    "outer_outside_content": {
+      "bytes": 4926,
+      "flips_tried": 28616
+    },
+    "outer_opened": 0,
+    "inner_resigned": {
+      "bytes": 1349,
+      "flips_tried": 10792
+    },
+    "inner_opened": 0,
+    "finding": "Before the fix, flips in SignedData.version and SignerInfo.version still opened. NativeBackend now refuses them.",
+    "openssl_path_open_item": "The qualified OpenSSL path still opens envelopes with either version field changed (0, 3 or 9). The plaintext is still the authentic one, but the framing is malleable. Not changed in this lane; tightening _check_outer would change the qualified path and is the owner's call."
+  },
+  "quickstart": {
+    "label": "MEASURED (rehearsal)",
+    "baseline_rc4": {
+      "alice": 29,
+      "bob": 23
+    },
+    "now": {
+      "alice": 5,
+      "bob": 5
+    },
+    "floor": 5,
+    "fingerprint_check": "mandatory: --expect on first use or enroll",
+    "replay": "tools/quickstart_replay.py ran only the README's marked blocks, from a wheel built by tools/export_cli.py HEAD, in fresh venvs with separate peer homes",
+    "readme_sha256": "2dc1cb804ccc6381bf2c5dd4f6e40c1229c071cc8676a93ee0178e919656b70d",
+    "exact_recovery": true,
+    "not_yet": "Not a clean VM, and installed from a local wheel, not PyPI"
+  },
+  "not_run": {
+    "label": "NOT RUN",
+    "items": [
+      "macOS and Windows cells (CI workflow added; the RC4 notes record a GitHub billing lock that stopped hosted jobs)",
+      "Bouncy Castle both directions (no Maven access here)",
+      "cnsa2 profile (needs Lane 19)",
+      "Windows owner-only ACL on key files (icacls path untested)",
+      "PyPI prerelease publish and checksum match (workflow added; needs the trusted-publisher setup on PyPI and a tag)",
+      "Clean-VM quickstart"
+    ]
+  },
+  "qualified": false
+}
