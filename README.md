@@ -101,6 +101,10 @@ The default samples a public one-qubit circuit through Qiskit Runtime SamplerV2 
 
 </details>
 
+## Authorize an Aether engagement
+
+The same enrollment also lets you sign the scope Aether may work inside. Aether can't act outside a scope you signed, and you can verify every result against it offline. [Sign your first scope](docs/scope-quickstart.md)
+
 ## Source and license
 
 The profile descends from the Atlas Protocol L rehearsal. Nano's target inspection and canonical encoding come from MIT-licensed Nano at `a1884e4fbbcb5bf6f4345e5856d0ce1348d8764d`. [Nano compilation source](https://github.com/AetherAi4/Nano/blob/a1884e4fbbcb5bf6f4345e5856d0ce1348d8764d/nano_qsearch/compile.py) · [Nano notice](LICENSES/Nano-MIT.txt)

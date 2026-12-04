@@ -13,10 +13,13 @@ dependencies = ["pyasn1>=0.6.5,<0.7", "pyasn1-alt-modules>=0.4.10,<0.5"]
 [project.optional-dependencies]
 ibm = ["qiskit>=2.3.1,<3", "qiskit-ibm-runtime>=0.45,<1", "qiskit-aer>=0.17,<1"]
 test = ["pytest>=8"]
+scope = ["cryptography>=42", "PyYAML>=6", "tzdata; sys_platform == \"win32\""]
 
 [project.scripts]
 protocol-q = "protocol_q.__main__:main"
+predator-scope = "predator_scope.cli:scope_main"
+predator-verify = "predator_scope.cli:verify_main"
 
 [tool.setuptools]
-packages = ["protocol_q"]
+packages = ["protocol_q", "predator_scope"]
 license-files = ["LICENSES/*.txt"]
