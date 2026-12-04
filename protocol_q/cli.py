@@ -4,7 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from .delivery import deliver_file, identify
+from .delivery import deliver_file
 from .provider import PROFILES, Provider
 
 
@@ -30,14 +30,9 @@ def add_commands(commands, *, require_pins=True):
 
 def transfer(args):
     provider = Provider(args.openssl, args.sha256)
-    suite = getattr(args, "suite", None)
-    min_suite = getattr(args, "min_suite", None)
-    if args.command == "open":
-        with args.input.open("rb") as stream:
-            suite = identify(stream.read(16 * 1024 * 1024 + 1))
-    deliver_file(provider, args.command, args.input, args.output, args.recipient_cert,
+    suite = deliver_file(provider, args.command, args.input, args.output, args.recipient_cert,
                  args.sender_cert, args.key, sender_sha256=args.sender_sha256, recipient_sha256=args.recipient_sha256,
-                 suite=suite or "v1", min_suite=min_suite)
+                 suite=getattr(args, "suite", "v1"), min_suite=getattr(args, "min_suite", None))
     return {"operation": args.command, "output": str(args.output), "profile": "protocol-q", "suite": suite}
 
 

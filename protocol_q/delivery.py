@@ -183,6 +183,7 @@ def deliver_file(provider, action, source, output, recipient_cert, sender_cert, 
                 raise ValueError("Result exceeds the 16 MiB envelope limit")
         elif action == "open":
             result = open_envelope(provider, data, recipient, sender, key, min_suite)
+            suite = identify(data)  # Same in-memory bytes that were just verified and opened.
         else:
             raise ValueError("Unknown delivery operation")
     # Stage only after every transport check succeeds. A link publishes without replacing an existing file.
@@ -191,3 +192,4 @@ def deliver_file(provider, action, source, output, recipient_cert, sender_cert, 
         with os.fdopen(os.open(staged, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
             f.write(result)
         os.link(staged, output)
+    return suite
