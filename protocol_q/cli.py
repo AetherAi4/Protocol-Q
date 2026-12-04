@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 from .backend import OpenSSLBackend
+from . import identity, psk
 from .delivery import deliver_file
 from .identity import (enroll, fingerprint, format_fingerprint, keygen, operation_files,
                        peer_for_transfer, single_cert)
@@ -21,6 +22,12 @@ def _backend_options(command):
     command.add_argument("--backend", choices=BACKENDS, default=DEFAULT_BACKEND, help=BACKEND_HELP)
     command.add_argument("--openssl", type=Path, help="OpenSSL executable (openssl backend)")
     command.add_argument("--sha256", help="Approved OpenSSL executable SHA-256 (openssl backend)")
+
+
+def _openssl_for_checks(command):
+    note = " (only needed for slh192 identities)"
+    command.add_argument("--openssl", type=Path, help="OpenSSL executable" + note)
+    command.add_argument("--sha256", help="Approved OpenSSL executable SHA-256" + note)
 
 
 def add_commands(commands, *, require_pins=True):
@@ -44,8 +51,12 @@ def add_commands(commands, *, require_pins=True):
             command.add_argument("--suite", choices=tuple(PROFILES), default="v1",
                                  help="Algorithm suite to seal with (default: v1)")
         else:
-            command.add_argument("--min-suite", choices=tuple(PROFILES), default=None,
-                                 help="Refuse envelopes below this suite (order: cnsa2 > v1)")
+            command.add_argument("--min-suite", choices=("v1", "cnsa2"), default=None,
+                                 help="Refuse envelopes below this suite (order: cnsa2 > v1; "
+                                      "slh192 sits level with v1)")
+        command.add_argument("--psk-file", type=Path,
+                             help="Pre-shared key file (32 to 1024 bytes) for the extra layer; "
+                                  "needs --profile v2 and the same file on both sides")
         command.add_argument("input", type=Path)
         command.add_argument("output", type=Path)
         command.set_defaults(require_pins=require_pins)
@@ -53,17 +64,20 @@ def add_commands(commands, *, require_pins=True):
     gen = commands.add_parser("keygen", help="Create NAME.key (private, 0600) and NAME.pem (share this)")
     _backend_options(gen)
     gen.add_argument("--suite", choices=tuple(PROFILES), default="v1",
-                     help="v1: ML-KEM-768 + ML-DSA-65. cnsa2: ML-KEM-1024 + ML-DSA-87. Default: v1")
+                     help="v1: ML-KEM-768 + ML-DSA-65. cnsa2: ML-KEM-1024 + ML-DSA-87. "
+                          "slh192: ML-KEM-768 + SLH-DSA-SHA2-192s (openssl backend). Default: v1")
     gen.add_argument("--name", required=True)
     gen.add_argument("--dir", type=Path, default=Path("."))
 
     fp = commands.add_parser("fingerprint", help="Show the fingerprint to read aloud for an identity .pem")
     fp.add_argument("pem", type=Path)
+    _openssl_for_checks(fp)
 
     en = commands.add_parser("enroll", help="Trust a peer's .pem, only if its fingerprint matches")
     en.add_argument("pem", type=Path)
     en.add_argument("--expect", required=True, help="The fingerprint the peer read to you")
     en.add_argument("--name", help="Peer name (default: the file name without .pem)")
+    _openssl_for_checks(en)
 
 
 def _backend(args):
@@ -74,11 +88,15 @@ def _backend(args):
         return NativeBackend()
     if not args.openssl or not args.sha256:
         raise ValueError("--backend openssl needs --openssl and --sha256 (or use --backend native)")
-    return OpenSSLBackend(Provider(args.openssl, args.sha256))
+    backend = OpenSSLBackend(Provider(args.openssl, args.sha256))
+    identity.use_provider(backend.provider)
+    return backend
 
 
 def transfer(args):
     backend = _backend(args)
+    if args.psk_file and args.profile != "v2":
+        raise ValueError("--psk-file needs --profile v2")
     explicit = (args.sender_cert, args.recipient_cert, args.sender_sha256, args.recipient_sha256)
     if args.expect and not args.peer:
         raise ValueError("--expect goes with --to/--from")
@@ -101,12 +119,13 @@ def transfer(args):
                                  recipient_sha256=args.recipient_sha256, **_choices(args))
     profile = "protocol-q-v2" if args.profile == "v2" else PRIMARY.name
     return {"operation": args.command, "output": str(args.output), "profile": profile,
-            "suite": suite, "backend": backend.name}
+            "suite": suite, "backend": backend.name, "psk_layer": bool(args.psk_file)}
 
 
 def _choices(args):
     return {"profile": args.profile, "suite": getattr(args, "suite", "v1"),
-            "min_suite": getattr(args, "min_suite", None)}
+            "min_suite": getattr(args, "min_suite", None),
+            "psk": psk.load(args.psk_file) if args.psk_file else None}
 
 
 def _peer_transfer(args, backend):
@@ -141,6 +160,10 @@ def identity_command(args):
                 "private_key": str(key), "share_this": str(pem),
                 "fingerprint": format_fingerprint(digest),
                 "next": "Send the .pem to your peer and read this fingerprint to them by voice or in person."}
+    if bool(args.openssl) != bool(args.sha256):
+        raise ValueError("Pass --openssl and --sha256 together")
+    if args.openssl:
+        identity.use_provider(Provider(args.openssl, args.sha256))
     if args.command == "fingerprint":
         return {"operation": "fingerprint", "backend": "none", "file": str(args.pem),
                 "fingerprint": format_fingerprint(fingerprint(args.pem))}

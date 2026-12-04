@@ -56,7 +56,31 @@ For a second, stronger option, `--suite cnsa2` uses the CNSA 2.0 parameter sets 
 
 `--suite` picks the algorithms. The default suite, `v1`, uses ML-KEM-768 and ML-DSA-65, which are NIST security category 3. They are not the CNSA 2.0 parameter sets, and `protocol-q inventory` will say so if you run it on this repository's own v1 fixture. `--suite cnsa2` uses ML-KEM-1024 and ML-DSA-87, which are.
 
-`--profile` picks the wire layout. `v1` is the RC4 layout. `v2` seals the sender and recipient fingerprints inside the encryption, as described next. Any suite works with either layout, and [one test file](tests/test_profile_suite_matrix.py) runs all four combinations against a real provider, including the re-signing case that v1 accepts and v2 refuses.
+`--profile` picks the wire layout. `v1` is the RC4 layout. `v2` seals the sender and recipient fingerprints inside the encryption, as described next. Any suite works with either layout, and [one test file](tests/test_profile_suite_matrix.py) runs the four v1 and cnsa2 combinations against a real provider, including the re-signing case that v1 accepts and v2 refuses.
+
+## A hash-based signature option: suite slh192
+
+`--suite slh192` keeps the v1 recipient half (ML-KEM-768) and signs with SLH-DSA-SHA2-192s instead of ML-DSA. SLH-DSA rests on SHA-2 alone, so the signature does not depend on the lattice problems that ML-DSA does. That is the whole reason to pick it. Confidentiality still depends on ML-KEM, and SLH-DSA is not one of the CNSA 2.0 algorithms, so `--min-suite cnsa2` refuses it.
+
+What it costs, measured here with a 1 KiB file in the v2 layout: the envelope is 18,897 bytes against 5,982 for v1, the identity file is 46,064 bytes against 13,670, and sealing takes about 0.6 s against 0.03 s. Opening is about as fast as v1.
+
+It runs on the OpenSSL engine only. The Python library behind the native engine has no SLH-DSA yet, so `--backend native` refuses the suite by name, and `fingerprint` and `enroll` need `--openssl` and `--sha256` to check an slh192 identity. Signed attributes must use SHA-512. OpenSSL will produce a valid SHA-256 one if asked, and Protocol-Q refuses it.
+
+Status: built and tested on Linux against OpenSSL 4.1.1 only. No other CMS implementation has opened an slh192 envelope, and it has not run on macOS or Windows. [Tests](tests/test_slh192_psk.py) · [Measured cost](evidence/slh192-psk-cost.linux-openssl-4.1.1.json) · [Suite slh192 profile](PROFILE.md#suite-slh192)
+
+## A pre-shared key layer
+
+If you and the other person already share a secret, `--psk-file FILE` on both `seal` and `open` encrypts the file under a key derived from it before the envelope is built. Someone who later breaks or steals the recipient's ML-KEM key still needs that file to read anything. It needs `--profile v2`, works with every suite on both engines, and adds 60 bytes.
+
+```console
+head -c 32 /dev/urandom > shared.key      # once; get it to the other person some other way
+protocol-q seal --to bob --key alice.key --profile v2 --psk-file shared.key report.pdf report.pq
+protocol-q open --from alice --key bob.key --profile v2 --psk-file shared.key report.pq report.pdf
+```
+
+The key is the exact bytes of the file, 32 to 1024 of them. The layer is AES-256-GCM under HKDF-SHA-256 of the key, a fresh 32-byte salt and both fingerprints. Whether an envelope carries the layer is recorded inside the encryption, so it cannot be added or stripped in transit: opening a layered envelope without the key is refused, and so is opening an unlayered one with `--psk-file`.
+
+What it is not: it is a second layer under the CMS envelope, not a combiner inside CMS key derivation, so another CMS tool sees an ordinary envelope whose contents are ciphertext. It does nothing for authorship. And it is only as good as the way you shared and store that file. Status: built and tested on Linux, both engines. [Tests](tests/test_slh192_psk.py) · [Layer format](PROFILE-v2.md#pre-shared-key-layer)
 
 ## Profile v2: the sender is sealed inside
 
@@ -87,7 +111,7 @@ protocol-q mission send mission.json --index 0 --message 0123456789abcdef
 - **A 32-bit check is small.** It catches readout noise and casual tampering. A blind forgery succeeds about once in four billion tries, which is far weaker than a full message authentication code.
 - **It is a reference construction.** Predator's own deployed check lives in its private software and has not been shown to match this one.
 
-Measured on the local noise model only, ten random messages per row: with one shot, 2 of 10 briefings came back exact and were accepted; with a majority over 8 shots, 10 of 10. No IBM service or hardware was contacted. [Local baseline](evidence/commops-local-baseline.json) · [Tests and fixed vector](tests/test_commops.py) · [Construction](protocol_q/commops.py)
+Measured on the local noise model only, ten random messages per row: with one shot, 2 of 10 briefings came back exact and were accepted; with a majority over 8 shots, 10 of 10. A finer search with twenty messages per row found 18, 17, 19, 20 and 20 accepted at 3, 4, 5, 6 and 7 shots, so 6 was the smallest count that got every briefing through. Twenty messages cannot rule out a failure rate of a few percent, and a refused briefing is simply sent again, never accepted wrong. No IBM service or hardware was contacted. [Local baseline](evidence/commops-local-baseline.json) · [Shot search](evidence/commops-shot-search.json) · [Tests and fixed vector](tests/test_commops.py) · [Construction](protocol_q/commops.py)
 
 ## Inventory your keys and certificates
 

@@ -11,6 +11,7 @@ from pyasn1.codec.der import decoder, encoder
 from pyasn1.error import PyAsn1Error
 from pyasn1_alt_modules import rfc5083, rfc5084, rfc5280, rfc5652, rfc9629
 
+from . import psk as psk_layer
 from .backend import as_backend
 from .provider import ALGORITHM_NAMES, ORI_KEM, PROFILES, profile
 
@@ -18,6 +19,9 @@ from .provider import ALGORITHM_NAMES, ORI_KEM, PROFILES, profile
 ENVELOPE_LIMIT = 16 * 1024 * 1024
 V2_FILE_LIMIT = ENVELOPE_LIMIT - 8192
 _FRAME_MAGIC = b"PQFILE\x00\x02"
+# Same frame, carrying a pre-shared key layer instead of the bare file. The marker sits inside
+# the AEAD, so nobody in transit can add or remove it, and older readers refuse it.
+_FRAME_MAGIC_PSK = b"PQFILE\x00\x03"
 _SENDER_FIELD = b"\x01\x20"
 _RECIPIENT_FIELD = b"\x02\x20"
 _FRAME_HEADER_SIZE = 80
@@ -87,8 +91,9 @@ def _check_outer(wire, content_type=rfc5652.id_data):
     return entry
 
 
-def _check_inner(wire):
-    """Validate the AuthEnvelopedData layer against the suite its KEM names."""
+def _check_inner(wire, outer):
+    """Validate the AuthEnvelopedData layer against `outer`, the suite the signature names.
+    Suites may share a KEM, so the recipient half alone does not name a suite."""
     env = _content(wire, rfc5083.id_ct_authEnvelopedData, rfc5083.AuthEnvelopedData())
     recipients = env["recipientInfos"]
     _require(int(env["version"]) == 0 and len(recipients) == 1 and recipients[0].getName() == "ori")
@@ -96,7 +101,12 @@ def _check_inner(wire):
     _require(str(ori["oriType"]) == ORI_KEM)
     kem = _der(ori["oriValue"].asOctets(), rfc9629.KEMRecipientInfo())
     _require(int(kem["version"]) == 0 and int(kem["kekLength"]) == 32)
-    entry = _suite_by("kem_oid", str(kem["kem"]["algorithm"]))
+    found = str(kem["kem"]["algorithm"])
+    candidates = [entry for entry in PROFILES.values() if entry.kem_oid == found]
+    _require(candidates)
+    # Check against the signature's suite when its KEM matches. Otherwise check the recipient
+    # half on its own terms and let _same_suite refuse the pairing.
+    entry = outer if outer in candidates else candidates[0]
     _algorithm(kem["kem"], entry.kem_oid)
     _algorithm(kem["kdf"], entry.kdf_oid, f"{entry.name} key derivation")
     _algorithm(kem["wrap"], entry.wrap_oid, f"{entry.name} key wrap")
@@ -113,6 +123,12 @@ def _same_suite(outer, inner):
     if outer is not inner:
         raise ProfileMismatch(f"Mixed suite: {outer.signature} signature over {inner.kem} recipient")
     return outer
+
+
+def _engine_can(backend, entry):
+    if backend.name not in entry.engines:
+        raise ProfileMismatch(f"Suite {entry.name} needs --backend {entry.engines[0]}: the "
+                              f"{backend.name} engine cannot check {entry.signature} signatures yet")
 
 
 def _key_algorithm(backend, path, kind):
@@ -135,13 +151,14 @@ def _check_keys(backend, entry, recipient_cert, sender_cert, sender_key):
                 f"{label} is {name} but suite {entry.name} requires {ALGORITHM_NAMES[wanted]}")
 
 
-def _pack_frame(data, sender_pin, recipient_pin):
-    return b"".join((_FRAME_MAGIC, _SENDER_FIELD, sender_pin, _RECIPIENT_FIELD, recipient_pin,
+def _pack_frame(data, sender_pin, recipient_pin, magic=_FRAME_MAGIC):
+    return b"".join((magic, _SENDER_FIELD, sender_pin, _RECIPIENT_FIELD, recipient_pin,
                      len(data).to_bytes(4, "big"), data))
 
 
 def _unpack_frame(frame, sender_pin, recipient_pin):
-    if (len(frame) < _FRAME_HEADER_SIZE or frame[:8] != _FRAME_MAGIC
+    """Return (contents, layered). `layered` says the contents are a pre-shared key layer."""
+    if (len(frame) < _FRAME_HEADER_SIZE or frame[:8] not in (_FRAME_MAGIC, _FRAME_MAGIC_PSK)
             or frame[8:10] != _SENDER_FIELD or frame[42:44] != _RECIPIENT_FIELD):
         raise ProfileMismatch("Malformed Protocol-Q v2 identity frame")
     size = int.from_bytes(frame[76:80], "big")
@@ -151,7 +168,7 @@ def _unpack_frame(frame, sender_pin, recipient_pin):
         raise ProfileMismatch("Protected sender fingerprint mismatch")
     if not hmac.compare_digest(frame[44:76], recipient_pin):
         raise ProfileMismatch("Protected recipient fingerprint mismatch")
-    return frame[_FRAME_HEADER_SIZE:]
+    return frame[_FRAME_HEADER_SIZE:], frame[:8] == _FRAME_MAGIC_PSK
 
 
 def _inner_wire(content, v2):
@@ -167,9 +184,10 @@ def _inner_wire(content, v2):
 def _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, *, v2, suite="v1"):
     backend = as_backend(backend)
     entry = profile(suite)
+    _engine_can(backend, entry)
     _check_keys(backend, entry, recipient_cert, sender_cert, sender_key)
     encrypted = backend.encrypt_cms(data, recipient_cert, entry)
-    inner, envelope = _check_inner(encrypted)
+    inner, envelope = _check_inner(encrypted, entry)
     _require(inner is entry, "Backend produced a different suite")
     content_type = rfc5652.id_data
     econtent_type = None
@@ -193,9 +211,10 @@ def _open_cms(backend, wire, recipient_cert, sender_cert, recipient_key, *, v2, 
     outer = _check_outer(wire, content_type)
     if floor is not None and outer.rank < floor.rank:
         raise ProfileMismatch(f"Suite {outer.name} is below the required minimum {floor.name}")
+    _engine_can(backend, outer)
     encrypted = backend.verify_cms(wire, sender_cert)
     encrypted = _inner_wire(encrypted, v2)
-    _same_suite(outer, _check_inner(encrypted)[0])
+    _same_suite(outer, _check_inner(encrypted, outer)[0])
     return backend.decrypt_cms(encrypted, recipient_cert, recipient_key)
 
 
@@ -209,7 +228,7 @@ def identify(wire, *, v2=False):
     outer = _check_outer(wire, rfc5083.id_ct_authEnvelopedData if v2 else rfc5652.id_data)
     signed = _content(wire, rfc5652.id_signedData, rfc5652.SignedData())
     content = signed["encapContentInfo"]["eContent"].asOctets()
-    return _same_suite(outer, _check_inner(_inner_wire(content, v2))[0]).name
+    return _same_suite(outer, _check_inner(_inner_wire(content, v2), outer)[0]).name
 
 
 def _snapshot_cert(source, destination, expected, *, strict_der=False):
@@ -232,16 +251,21 @@ def _snapshot_cert(source, destination, expected, *, strict_der=False):
 
 def deliver_file(backend, action, source, output, recipient_cert, sender_cert, private_key,
                  *, sender_sha256=None, recipient_sha256=None, profile="v1", suite="v1",
-                 min_suite=None):
+                 min_suite=None, psk=None):
     """Seal or open one file. `profile` is the wire layout (v1 or v2); `suite` is the
-    algorithm set (v1 or cnsa2). Returns the suite name of the envelope handled."""
+    algorithm set. `psk` adds or requires the pre-shared key layer (v2 layout only).
+    Returns the suite name of the envelope handled."""
     if profile not in ("v1", "v2") or action not in ("seal", "open"):
         raise ValueError("Unknown delivery operation or profile")
     v2 = profile == "v2"
     if v2 and (sender_sha256 is None or recipient_sha256 is None):
         raise ValueError("Protocol-Q v2 requires both peer certificate pins")
 
+    if psk is not None and not v2:
+        raise ValueError("The pre-shared key layer needs the v2 layout (--profile v2)")
     limit = V2_FILE_LIMIT if v2 and action == "seal" else ENVELOPE_LIMIT
+    if psk is not None and action == "seal":
+        limit -= psk_layer.OVERHEAD
     with source.open("rb") as stream:
         data = stream.read(limit + 1)
     if len(data) > limit:
@@ -255,7 +279,10 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
         if v2:
             sender_pin, recipient_pin = bytes.fromhex(sender_sha256), bytes.fromhex(recipient_sha256)
         if action == "seal":
-            if v2:
+            if psk is not None:
+                data = _pack_frame(psk_layer.wrap(psk, data, sender_pin, recipient_pin),
+                                   sender_pin, recipient_pin, _FRAME_MAGIC_PSK)
+            elif v2:
                 data = _pack_frame(data, sender_pin, recipient_pin)
             result = _seal_cms(backend, data, recipient, sender, key, v2=v2, suite=suite)
             if len(result) > ENVELOPE_LIMIT:
@@ -264,7 +291,16 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
             result = _open_cms(backend, data, recipient, sender, key, v2=v2, min_suite=min_suite)
             suite = identify(data, v2=v2)  # Same in-memory bytes that were just verified and opened.
             if v2:
-                result = _unpack_frame(result, sender_pin, recipient_pin)
+                result, layered = _unpack_frame(result, sender_pin, recipient_pin)
+                # Both directions refuse: a missing key cannot open a layered file, and a file
+                # sealed without the layer is not passed off as one that had it.
+                if layered and psk is None:
+                    raise ProfileMismatch("This envelope has a pre-shared key layer; pass --psk-file")
+                if psk is not None and not layered:
+                    raise ProfileMismatch("This envelope has no pre-shared key layer; refusing to "
+                                          "open it as if it had one")
+                if layered:
+                    result = psk_layer.unwrap(psk, result, sender_pin, recipient_pin)
     # Stage only after every transport check succeeds. A link publishes without replacing an existing file.
     with tempfile.TemporaryDirectory(dir=output.parent) as td:
         staged = Path(td) / "result"

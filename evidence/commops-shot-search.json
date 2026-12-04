@@ -1,0 +1,47 @@
+{
+  "schema": "protocol-q.commops-shot-search/v1",
+  "mode": "local-simulation",
+  "model": "FakeFez noise model, matrix-product-state simulator",
+  "hardware_contacted": false,
+  "target_digest": "sha256:b35a99b6abb9a47909d1fe6301b642fedd223a7cf861a09c987a66d276674f9c",
+  "rows": [
+    {
+      "shots": 2,
+      "briefings": 20,
+      "accepted": 3,
+      "max_bit_errors_after_majority": 4
+    },
+    {
+      "shots": 3,
+      "briefings": 20,
+      "accepted": 18,
+      "max_bit_errors_after_majority": 1
+    },
+    {
+      "shots": 4,
+      "briefings": 20,
+      "accepted": 17,
+      "max_bit_errors_after_majority": 1
+    },
+    {
+      "shots": 5,
+      "briefings": 20,
+      "accepted": 19,
+      "max_bit_errors_after_majority": 1
+    },
+    {
+      "shots": 6,
+      "briefings": 20,
+      "accepted": 20,
+      "max_bit_errors_after_majority": 0
+    },
+    {
+      "shots": 7,
+      "briefings": 20,
+      "accepted": 20,
+      "max_bit_errors_after_majority": 0
+    }
+  ],
+  "smallest_shot_count_with_every_briefing_accepted": 6,
+  "note": "Twenty fixed messages per row, one simulator seed per message, same messages in every row. A refused briefing never yields a wrong message: the keyed check fails and the receiver asks again. Even shot counts read a tied bit as 0, which is why 4 does worse than 3. Twenty briefings cannot separate a failure rate of zero from a few percent, so 6 is the smallest count that passed this sample, not a guarantee. Local model only; no IBM service or hardware was contacted."
+}

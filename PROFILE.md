@@ -32,6 +32,19 @@ Seal refuses a recipient certificate, sender certificate or sender key whose typ
 
 The cnsa2 vector is `fixtures/protocol-q-cnsa2-v1/`, generated the same way as v1 by [tools/generate_fixture.py](tools/generate_fixture.py). Its 6,780-byte envelope holds a 4,627-byte ML-DSA-87 signature, a 1,568-byte ML-KEM-1024 ciphertext, the 43-byte payload and the same 542 bytes of other material as v1. At 1 MiB the suite added 6,752 bytes, against 4,954 for v1. These figures come from a development OpenSSL 4.0.4 build. They become release evidence after the qualified-host rerun. [Fixture manifest](fixtures/protocol-q-cnsa2-v1/manifest.json) · [Provisional wire cost](evidence/wire-cost-cnsa2.provisional.json) · [FIPS 203, Table 3](https://doi.org/10.6028/NIST.FIPS.203) · [FIPS 204, Table 2](https://doi.org/10.6028/NIST.FIPS.204)
 
+## Suite slh192
+
+This suite pairs the v1 recipient half with a stateless hash-based signature. The signature's security rests on SHA-2 and not on a lattice problem. Confidentiality is unchanged from v1 and still depends on ML-KEM-768. SLH-DSA is not in the CNSA 2.0 list. [RFC 9814](https://www.rfc-editor.org/rfc/rfc9814.html) · [FIPS 205](https://doi.org/10.6028/NIST.FIPS.205)
+
+| Layer, outside to inside | Required for this suite |
+| --- | --- |
+| Transport authentication | DER CMS SignedData, attached binary content, one enrolled SLH-DSA-SHA2-192s signer (`2.16.840.1.101.3.4.3.22`), no algorithm parameters. The signed-attribute digest is SHA-512 and nothing else. |
+| Signed content, recipient, content | As for v1: ML-KEM-768, HKDF-SHA-256, AES-256 key wrap, AES-256-GCM. |
+
+v1 and slh192 share a recipient key type, so the signature algorithm names the suite and the recipient half is checked against it. An identity is the SLH-DSA signing certificate followed by an ML-KEM-768 certificate it issued. Both certificate signatures are checked in the approved OpenSSL, because the Python library has no SLH-DSA.
+
+Measured on Linux with OpenSSL 4.1.1, a 1,024-byte file in the v2 layout gives an 18,897-byte envelope and takes about 0.6 s to seal. Only the OpenSSL engine runs this suite. No independent implementation has opened one of its envelopes. [Tests](tests/test_slh192_psk.py) · [Measured cost](evidence/slh192-psk-cost.linux-openssl-4.1.1.json)
+
 ## Verify the public vector
 
 Use an OpenSSL build that supports ML-DSA-65 in CMS. For the cnsa2 vector, substitute `fixtures/protocol-q-cnsa2-v1` and use a build that supports ML-DSA-87. From the directory containing this profile, run the following in a new working copy of the four-file kit. OpenSSL 4.1.1 was used for qualification.

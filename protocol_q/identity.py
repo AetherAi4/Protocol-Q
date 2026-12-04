@@ -28,9 +28,22 @@ ML_DSA_65 = "2.16.840.1.101.3.4.3.18"
 ML_KEM_768 = "2.16.840.1.101.3.4.4.2"
 ML_DSA_87 = "2.16.840.1.101.3.4.3.19"
 ML_KEM_1024 = "2.16.840.1.101.3.4.4.3"
+SLH_DSA_SHA2_192S = "2.16.840.1.101.3.4.3.22"
 # Suite name -> (signing key type, decryption key type). Same names as provider.PROFILES.
-PROFILES = {"v1": (ML_DSA_65, ML_KEM_768), "cnsa2": (ML_DSA_87, ML_KEM_1024)}
-_OPENSSL_NAMES = {"v1": ("ML-DSA-65", "ML-KEM-768"), "cnsa2": ("ML-DSA-87", "ML-KEM-1024")}
+PROFILES = {"v1": (ML_DSA_65, ML_KEM_768), "cnsa2": (ML_DSA_87, ML_KEM_1024),
+            "slh192": (SLH_DSA_SHA2_192S, ML_KEM_768)}
+_OPENSSL_NAMES = {"v1": ("ML-DSA-65", "ML-KEM-768"), "cnsa2": ("ML-DSA-87", "ML-KEM-1024"),
+                  "slh192": ("SLH-DSA-SHA2-192s", "ML-KEM-768")}
+# Signing key types the bundled Python library cannot check. Their issuance check runs in the
+# approved OpenSSL instead, which the command line hands over with use_provider().
+_OPENSSL_ONLY = (SLH_DSA_SHA2_192S,)
+_provider = None
+
+
+def use_provider(provider):
+    """Give identity checks an approved OpenSSL for key types the Python library lacks."""
+    global _provider
+    _provider = provider
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 VALID_DAYS = 365
 
@@ -96,7 +109,43 @@ def read_bundle(path: Path, *, max_bytes=262144):
     return signing, encryption
 
 
+def _check_issued_openssl(signing_der, encryption_der):
+    """The same two signature checks the Python path makes, run in the approved OpenSSL:
+    the signing certificate signed itself, and it signed the encryption certificate."""
+    from pyasn1.codec.der import decoder, encoder
+    from pyasn1_alt_modules import rfc5280
+    if _provider is None:
+        raise IdentityError("This identity uses a hash-based signing key; checking it needs "
+                            "--openssl and --sha256")
+    refused = IdentityError("The encryption certificate was not issued by the signing key")
+    signer = decoder.decode(signing_der, asn1Spec=rfc5280.Certificate())[0]
+    key_type = signer["tbsCertificate"]["subjectPublicKeyInfo"]["algorithm"]
+    with tempfile.TemporaryDirectory(prefix="protocol-q-issued-") as folder:
+        os.chmod(folder, 0o700)
+        folder = Path(folder)
+        (folder / "s.pem").write_bytes(_pem(signing_der))
+        pub = folder / "s.pub"
+        pub.write_bytes(_provider.run(["x509", "-in", folder / "s.pem", "-noout", "-pubkey"]))
+        for index, der in enumerate((signing_der, encryption_der)):
+            cert = decoder.decode(der, asn1Spec=rfc5280.Certificate())[0]
+            tbs = cert["tbsCertificate"]
+            named = cert["signatureAlgorithm"]
+            if (encoder.encode(tbs["issuer"]) != encoder.encode(signer["tbsCertificate"]["subject"])
+                    or named["algorithm"] != key_type["algorithm"] or named["parameters"].hasValue()
+                    or encoder.encode(tbs["signature"]) != encoder.encode(named)):
+                raise refused
+            body, sig = folder / f"{index}.tbs", folder / f"{index}.sig"
+            body.write_bytes(encoder.encode(tbs))
+            sig.write_bytes(cert["signature"].asOctets())
+            proc = _provider.invoke(["pkeyutl", "-verify", "-pubin", "-inkey", pub, "-rawin",
+                                     "-in", body, "-sigfile", sig])
+            if proc.returncode:
+                raise refused
+
+
 def _check_issued(signing_der, encryption_der):
+    if _spki_oid(signing_der) in _OPENSSL_ONLY:
+        return _check_issued_openssl(signing_der, encryption_der)
     from cryptography import x509
     from cryptography.exceptions import InvalidSignature
     signer = x509.load_der_x509_certificate(signing_der)
@@ -155,7 +204,8 @@ def _write_public(path: Path, data: bytes):
 def operation_files(cert_path: Path, key_path: Path, role: str):
     """Yield (single_cert_path, single_key_path) for one role ('sign' or 'decrypt') in a private
     temporary folder. Accepts either an identity bundle or the RC4 one-cert / one-key files."""
-    want_key = {"sign": (ML_DSA_65, ML_DSA_87), "decrypt": (ML_KEM_768, ML_KEM_1024)}[role]
+    want_key = {"sign": (ML_DSA_65, ML_DSA_87, SLH_DSA_SHA2_192S),
+                "decrypt": (ML_KEM_768, ML_KEM_1024)}[role]
     with tempfile.TemporaryDirectory(prefix="protocol-q-") as folder:
         os.chmod(folder, 0o700)
         folder = Path(folder)
@@ -197,10 +247,14 @@ def keygen(name: str, directory: Path, profile: str = "v1", backend: str = "nati
     for path in (key_path, pem_path):
         if path.exists():
             raise FileExistsError(f"{path.name} already exists")
+    if backend == "native" and PROFILES[profile][0] in _OPENSSL_ONLY:
+        raise IdentityError(f"Suite {profile} keys need --backend openssl: the native engine "
+                            "has no SLH-DSA yet")
     if backend == "native":
         key_pem, cert_pem = _keygen_native(name, profile)
     elif backend == "openssl":
         key_pem, cert_pem = _keygen_openssl(name, provider, profile)
+        use_provider(provider)
     else:
         raise IdentityError("Unknown backend")
     write_private(key_path, key_pem)
@@ -245,8 +299,9 @@ def _keygen_openssl(name, provider, suite="v1"):
         sk, kk, pub, sc, kc, cnf = (d / n for n in ("s.key", "k.key", "k.pub", "s.pem", "k.pem", "c.cnf"))
         cnf.write_text("[req]\ndistinguished_name=dn\n[dn]\n", encoding="ascii")
         dsa, kem = _OPENSSL_NAMES[suite]
-        provider.run(["genpkey", "-algorithm", dsa, "-provparam", "ml-dsa.output_formats=seed-only",
-                      "-out", sk])
+        seed_only = (["-provparam", "ml-dsa.output_formats=seed-only"]
+                     if dsa.startswith("ML-DSA") else [])
+        provider.run(["genpkey", "-algorithm", dsa, *seed_only, "-out", sk])
         provider.run(["genpkey", "-algorithm", kem, "-provparam", "ml-kem.output_formats=seed-only",
                       "-out", kk])
         provider.run(["req", "-new", "-x509", "-config", cnf, "-key", sk, "-days", str(VALID_DAYS),

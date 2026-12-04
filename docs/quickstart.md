@@ -68,6 +68,7 @@ Opening to a file that already exists is refused too, so an old file is never ov
 - **Fingerprints are the whole trust model.** There is no certificate authority and no online lookup. People you've confirmed live in `~/.protocol-q/peers` (or `$PROTOCOL_Q_HOME/peers`). To see a fingerprint again, run `protocol-q fingerprint alice.pem`. To confirm someone without sending anything yet, run `protocol-q enroll bob.pem --expect "<bob's fingerprint>"`.
 - **Add `--profile v2` to both commands to seal the sender inside.** In the default layout the signature covers the encrypted envelope, so it shows who sealed it for you. With `--profile v2` on `seal` and `open`, both fingerprints are sealed inside the encryption and a re-signed envelope is refused.
 - **Add `--suite cnsa2` to `keygen` and `seal` for the larger parameter sets** (ML-KEM-1024, ML-DSA-87). Both people need cnsa2 keys.
+- **Already share a secret with the other person?** Add `--profile v2 --psk-file shared.key` to `seal` and `open`. The file is then also encrypted under that secret, so the recipient key alone does not open it. Details are in the README.
 - **Limits.** The finished envelope must be 16 MiB or smaller. The output folder must support hard links.
 - **Every command prints JSON** that names the backend it used.
 
