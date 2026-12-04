@@ -109,4 +109,25 @@ correct classifications and zero misclassifications.
 
 ## Amendments
 
-None yet.
+Added after the first code commit. The ground truth in `expected.json` was not edited.
+
+1. **Order inside CMS bundles.** The ground truth listed the two CMS bundles'
+   certificates in the order they were added. CMS stores certificates as a DER
+   `SET OF`, which serializers sort, so the file order differs. The corpus check
+   now compares each file's records as a multiset. Every classification was
+   already correct; only the assumed order was wrong.
+2. **What counts as a candidate file.** The first dogfood run on this repo
+   counted Python files that quote `-----BEGIN` as unparseable. A file without a
+   key-file extension now counts only if it starts with a PEM, OpenSSH or JKS
+   marker. Key material quoted inside source code or prose is out of scope.
+3. **Wording test and file paths.** The corpus has a `broken/` folder for its
+   unparseable fixtures. File paths come from the scanned tree, not from the
+   tool, so the wording test removes them before it searches the rendered reports.
+   The test still searches `inventory.py` in full.
+4. **Minimum `cryptography` version [measured].** 47.0.0 has the ML-KEM and
+   ML-DSA classes but cannot load them from certificates or PKCS#8, so those
+   fixtures came out unparseable. 48.0.0 passes the corpus. The extra requires
+   `cryptography>=48` and the command refuses to run on anything older rather
+   than undercounting.
+5. **OpenSSL `TRUSTED CERTIFICATE` blocks** are counted as unparseable: the
+   `cryptography` package does not read that auxiliary form.
