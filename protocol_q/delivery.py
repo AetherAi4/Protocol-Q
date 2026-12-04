@@ -1,13 +1,14 @@
 """Pinned-peer, single-recipient Protocol L CMS transport for Protocol-Q."""
 from pathlib import Path
 import os
+import re
 import tempfile
 
 from pyasn1.codec.der import decoder, encoder
 from pyasn1.error import PyAsn1Error
 from pyasn1_alt_modules import rfc5083, rfc5084, rfc5652, rfc9629
 
-from .comparison import PRIMARY
+from .provider import PRIMARY
 
 
 class ProfileMismatch(ValueError):
@@ -85,21 +86,34 @@ def open_envelope(provider, wire, recipient_cert, sender_cert, recipient_key):
                          "-inkey", recipient_key], encrypted)
 
 
+def _snapshot_cert(source, destination):
+    with source.open("rb") as stream:
+        data = stream.read(65537)
+    if len(data) > 65536 or not re.fullmatch(
+        rb"\s*-----BEGIN CERTIFICATE-----\s+[A-Za-z0-9+/=\r\n]+-----END CERTIFICATE-----\s*", data
+    ):
+        raise ValueError("Supply one authenticated PEM certificate per peer")
+    destination.write_bytes(data)
+    return destination
+
+
 def deliver_file(provider, action, source, output, recipient_cert, sender_cert, private_key):
     with source.open("rb") as stream:
         data = stream.read(16 * 1024 * 1024 + 1)
     if len(data) > 16 * 1024 * 1024:
         raise ValueError("Input exceeds the 16 MiB in-memory delivery limit")
-    certs = (recipient_cert.resolve(strict=True), sender_cert.resolve(strict=True))
     key = private_key.resolve(strict=True)
-    if action == "seal":
-        result = seal(provider, data, *certs, key)
-        if len(result) > 16 * 1024 * 1024:
-            raise ValueError("Result exceeds the 16 MiB envelope limit")
-    elif action == "open":
-        result = open_envelope(provider, data, *certs, key)
-    else:
-        raise ValueError("Unknown delivery operation")
+    with tempfile.TemporaryDirectory() as folder:
+        recipient = _snapshot_cert(recipient_cert, Path(folder) / "recipient.pem")
+        sender = _snapshot_cert(sender_cert, Path(folder) / "sender.pem")
+        if action == "seal":
+            result = seal(provider, data, recipient, sender, key)
+            if len(result) > 16 * 1024 * 1024:
+                raise ValueError("Result exceeds the 16 MiB envelope limit")
+        elif action == "open":
+            result = open_envelope(provider, data, recipient, sender, key)
+        else:
+            raise ValueError("Unknown delivery operation")
     # Stage only after every transport check succeeds. A link publishes without replacing an existing file.
     with tempfile.TemporaryDirectory(dir=output.parent) as td:
         staged = Path(td) / "result"

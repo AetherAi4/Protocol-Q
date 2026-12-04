@@ -1,0 +1,42 @@
+"""Stage the reviewed CLI distribution inputs from an immutable Git revision."""
+import argparse
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+SHARED = (
+    "PROFILE.md", "fixtures/protocol-q-v1/envelope.der",
+    "fixtures/protocol-q-v1/manifest.json", "fixtures/protocol-q-v1/sender.pem",
+    "protocol_q/__init__.py", "protocol_q/provider.py", "protocol_q/cli.py", "protocol_q/delivery.py",
+)
+INPUTS = {name: name for name in SHARED}
+INPUTS.update({name: "release/cli/" + name for name in (
+    "README.md", "RIGHTS.md", "pyproject.toml", "MANIFEST.in")})
+INPUTS.update({
+    "protocol_q/comparison.py": "release/cli/comparison.py",
+    "protocol_q/__main__.py": "release/cli/module_main.py",
+    "tests/qualify.py": "release/cli/qualify.py",
+    "tests/CmsPeer.java": "tests/interop/CmsPeer.java",
+})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("revision")
+    parser.add_argument("destination", type=Path)
+    args = parser.parse_args()
+    git = ["git", "-C", str(ROOT)]
+    commit = subprocess.check_output([*git, "rev-parse", "--verify", "--end-of-options",
+                                      args.revision + "^{commit}"], text=True).strip()
+    blobs = {name: subprocess.check_output([*git, "cat-file", "blob", f"{commit}:{source}"])
+             for name, source in INPUTS.items()}
+    args.destination.mkdir()
+    for name, data in blobs.items():
+        target = args.destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    print(commit)
+
+
+if __name__ == "__main__":
+    main()
