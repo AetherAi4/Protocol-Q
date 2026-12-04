@@ -28,12 +28,18 @@ public final class CmsPeer {
 
     public static void main(String[] args) throws Exception {
         Security.addProvider(new BouncyCastleProvider());
+        // Optional seventh argument names the suite: v1 (default) or cnsa2.
+        boolean cnsa2 = args.length > 6 && "cnsa2".equals(args[6]);
+        if (args.length > 6 && !cnsa2 && !"v1".equals(args[6])) throw new IllegalArgumentException("Unknown suite");
+        // RFC 8619 §2: id-alg-hkdf-with-sha256 (.28) and id-alg-hkdf-with-sha384 (.29).
+        String kdf = cnsa2 ? "1.2.840.113549.1.9.16.3.29" : "1.2.840.113549.1.9.16.3.28";
+        String signatureName = cnsa2 ? "ML-DSA-87" : "ML-DSA-65";
         X509Certificate recipient = cert(args[1]), sender = cert(args[2]);
         byte[] input = Files.readAllBytes(Paths.get(args[4])), output;
         if ("seal".equals(args[0])) {
             CMSAuthEnvelopedDataGenerator env = new CMSAuthEnvelopedDataGenerator();
             env.addRecipientInfoGenerator(new JceKEMRecipientInfoGenerator(recipient, CMSAlgorithm.AES256_WRAP)
-                .setProvider("BC").setKDF(new AlgorithmIdentifier(new ASN1ObjectIdentifier("1.2.840.113549.1.9.16.3.28"))));
+                .setProvider("BC").setKDF(new AlgorithmIdentifier(new ASN1ObjectIdentifier(kdf))));
             byte[] nonce = new byte[12];
             new SecureRandom().nextBytes(nonce);
             AlgorithmParameters params = AlgorithmParameters.getInstance("GCM", "BC");
@@ -45,7 +51,7 @@ public final class CmsPeer {
             CMSSignedDataGenerator sig = new CMSSignedDataGenerator();
             sig.addSignerInfoGenerator(new JcaSignerInfoGeneratorBuilder(
                 new JcaDigestCalculatorProviderBuilder().setProvider("BC").build()).build(
-                new JcaContentSignerBuilder("ML-DSA-65").setProvider("BC").build(key("ML-DSA", args[3])), sender));
+                new JcaContentSignerBuilder(signatureName).setProvider("BC").build(key("ML-DSA", args[3])), sender));
             output = sig.generate(new CMSProcessableByteArray(encrypted), true).toASN1Structure().getEncoded(ASN1Encoding.DER);
         } else if ("open".equals(args[0])) {
             CMSSignedData signed = new CMSSignedData(input);

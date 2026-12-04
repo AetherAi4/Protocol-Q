@@ -37,6 +37,8 @@ CMS SignedData                         ML-DSA-65 sender signature
 
 RC4 authenticates the envelope signer. When the identity of the original document author matters, verify a signature over the document itself against the expected author’s key. Applications such as Atlas also check the intended audience, current authorization, approved plan, and inner release signature. [Wire profile and public fixture](PROFILE.md) · [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) · [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
 
+For a second, stronger option, `--suite cnsa2` uses the CNSA 2.0 parameter sets (ML-KEM-1024, ML-DSA-87), with HKDF-SHA-384 and a SHA-512 signed-attribute digest. A receiver can insist on it with `--min-suite cnsa2`, which refuses a v1 envelope before decrypting and writes no output. v1 remains the default. [Suite cnsa2 profile](PROFILE.md#suite-cnsa2) · [Downgrade and mixed-suite controls](tests/test_suites.py) · [Provisional matrix](evidence/suite-matrix.provisional.json)
+
 </details>
 
 ## What we tested
