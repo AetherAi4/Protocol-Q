@@ -19,6 +19,12 @@ The sender needs an authenticated recipient public key. The recipient needs a tr
 
 Install the release wheel on both endpoints. Bob creates his recipient key and authenticates his public-key fingerprint to Alice. Alice seals her file and gives Bob the envelope and authenticated sender and recipient pins. Bob opens the envelope and compares the recovered file hash. The quickstart includes a one-byte tampering test and the expected refusal. Use Python 3.10+, a qualified native OpenSSL build, and a new output filename on a filesystem supporting hard links. The complete envelope must fit within 16 MiB. [Commands, prerequisites and expected results](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)
 
+## Tested platforms
+
+The RC4 wheel and source distribution passed on Windows x64 and an offline Ubuntu 24.04.5 x86-64 guest with OpenSSL 4.1.1. On Ubuntu, each install pairing exchanged files with Bouncy Castle 1.87 in both directions and passed all 11 refusal controls. A separate Windows-to-Ubuntu and Ubuntu-to-Windows exchange recovered both binary files exactly. Each endpoint generated and retained its own private keys. Both operating systems ran on one physical workstation. [Platform receipt](evidence/rc4-platforms.json) · [Original Windows receipt](https://github.com/AetherAi4/Protocol-Q/releases/download/v0.1.0rc4/qualification.json)
+
+Native macOS and an independent two-person exchange on separate machines remain open. The replay guide gives the exact download hashes, commands and results to return. [Replay RC4 on another host](release/replay-rc4.md)
+
 ## Security and wire cost
 
 **Why choose this profile?** For a package that must stay confidential for years, both the recipient key exchange and the sender signature matter. ML-KEM-768 and ML-DSA-65 target NIST post-quantum security category 3. RSA-3072 and P-256 carry roughly 128 bits of estimated classical strength and are vulnerable to a sufficiently capable quantum computer. All three fixtures encrypt the file bytes with AES-256-GCM. NIST assigns the category to the public-key primitives. The full delivery also depends on enrollment, implementation and key custody. [NIST transition guidance, Tables 2â€“5](https://doi.org/10.6028/NIST.IR.8547) Â· [NIST key-management guidance, Table 2](https://doi.org/10.6028/NIST.SP.800-57pt1r5)

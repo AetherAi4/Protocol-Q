@@ -1,0 +1,241 @@
+{
+  "release": "https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4",
+  "source_commit": "2279bb821f90bf6f1be2b934b71446f20eace61c",
+  "linux_installed_cli": {
+    "scope": "Automated Ubuntu x86-64 guest on the Windows qualification workstation. No guest network interface. Installs used hash-checked read-only media.",
+    "distribution": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.8.0-151-generic",
+    "guest_logged_utc": "Fri Dec  4 01:24:59 UTC 2026",
+    "local_serial_capture_sha256": "938980854581b046d4e28db9c5a41b30fa5a61de725fc03908c4459d52c8e489",
+    "python": "Python 3.12.3",
+    "java": "Temurin 21.0.13.1+2",
+    "bouncy_castle": "1.87",
+    "ubuntu_image_sha256": "104057a8e744fa36b713544e6b8e73dc7af2ecbfd4fc24914b518b708906041d",
+    "provider_package": "conda-forge/linux-64/openssl-4.1.1-h781a0a9_0.conda",
+    "provider_package_sha256": "69445c8638b4934e4ab014d50883c048e941356d096fb1ef33f5e5d7adde5cda",
+    "provider_files_sha256": {
+      "bin/openssl": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da",
+      "lib/libcrypto.so.4": "e4ab7818e8d0b60a3bbf5fdc56cb1392c49b6445f7b18dbd7e0b3cf7272734a1",
+      "lib/libssl.so.4": "ed99d61e4cf898c98554e6637884d3e865b6b449981e4dcb6cf4de936aa15e91"
+    },
+    "unsupported_provider": "Ubuntu OpenSSL 3.0.13",
+    "input_files_sha256": {
+      "aether_protocol_q-0.1.0rc4-py3-none-any.whl": "8745df19d29459ab880a874a8c857d2dd8eada5cbe34331f91b0589b5eef0082",
+      "aether_protocol_q-0.1.0rc4.tar.gz": "8ce718ed2201a510bd8f433349307f19f33aacb5126d076177f90cb49efb8c79",
+      "bcpkix-jdk18on-1.87.jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1",
+      "bcprov-jdk18on-1.87.jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+      "bcutil-jdk18on-1.87.jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0",
+      "ecj-3.26.0.jar": "ac0ba5876eaf7ebb47749a0d1be179c51f194b9dd0b875d1c09e1b530f5a2db5",
+      "jre.tar.gz": "18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0",
+      "native.tgz": "2187eb1b6f1e5107dae2093521dca7dd538c4f13e2c53c68422b874869e84473",
+      "packaging-26.2-py3-none-any.whl": "5fc45236b9446107ff2415ce77c807cee2862cb6fac22b8a73826d0693b0980e",
+      "pyasn1-0.6.5-py3-none-any.whl": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587",
+      "pyasn1_alt_modules-0.4.10-py3-none-any.whl": "7bd3ff93bcf575fb66e69f4828df5d6d9586fdde4f77d7a991a0d52bc3709cf9",
+      "setuptools-70.2.0-py3-none-any.whl": "b8b8060bb426838fbe942479c90296ce976249451118ef566a5a0b7d8b78fb05",
+      "virtualenv.pyz": "e8da0c57cbfad27446e5f7b6c6304d2ca1612bd556a2cec4792881e3db00dbdd",
+      "wheel-0.47.0-py3-none-any.whl": "212281cab4dff978f6cedd499cd893e1f620791ca6ff7107cf270781e587eced"
+    },
+    "pip_check_passed": [
+      "wheel",
+      "sdist"
+    ],
+    "wheel_built_by_guest_pip_sha256": "68825679371705f5be7c7386e73d93ee58772632e5adde5437319919d6d884a9",
+    "qualification_exit": 0,
+    "runs": [
+      {
+        "sender": "wheel",
+        "recipient": "sdist",
+        "result": {
+          "scope": "automated two-directory fixture on one host",
+          "source_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+          "cli_to_java_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+          "java_to_cli_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+          "cli_to_cli_exact": true,
+          "cli_envelope_sha256": "1d413c052c5deb347a2d2113a881ce743dd263eccaf072a7683778222bb27ff7",
+          "near_limit_plaintext_bytes": 16769024,
+          "near_limit_envelope_bytes": 16773938,
+          "refusals": {
+            "changed_signature": {
+              "exit": 2,
+              "new_output": false
+            },
+            "wrong_trusted_sender": {
+              "exit": 2,
+              "new_output": false
+            },
+            "wrong_recipient_key": {
+              "exit": 2,
+              "new_output": false
+            },
+            "wrong_sender_pin": {
+              "exit": 2,
+              "new_output": false
+            },
+            "wrong_recipient_pin": {
+              "exit": 2,
+              "new_output": false
+            },
+            "multiple_trusted_senders": {
+              "exit": 2,
+              "new_output": false
+            },
+            "resigned_bad_tag": {
+              "exit": 2,
+              "new_output": false
+            },
+            "unsupported_provider": {
+              "exit": 2,
+              "new_output": false
+            },
+            "existing_destination": {
+              "exit": 2,
+              "new_output": false
+            },
+            "envelope_over_limit": {
+              "exit": 2,
+              "new_output": false
+            },
+            "input_over_limit": {
+              "exit": 2,
+              "new_output": false
+            }
+          },
+          "provider": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+          "openssl_sha256": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da",
+          "older_openssl_sha256": "5b85653f2ecdbec051d060903dc86557311f6ebe3f4c33afe57fbeef02f97bce",
+          "peer_classpath_sha256": {
+            "bcprov-jdk18on-1.87.jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+            "bcpkix-jdk18on-1.87.jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1",
+            "bcutil-jdk18on-1.87.jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0"
+          },
+          "peer_source_sha256": "ee5443267d38ac0f37641597f03ab297f6422edebf66f6738aad34bce385d2e0"
+        }
+      },
+      {
+        "sender": "sdist",
+        "recipient": "wheel",
+        "result": {
+          "scope": "automated two-directory fixture on one host",
+          "source_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+          "cli_to_java_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+          "java_to_cli_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+          "cli_to_cli_exact": true,
+          "cli_envelope_sha256": "2e5b377c5b4359c5837a35b65c3349ac28bfdbaa7b04dabdd07ff64e63ce7ac1",
+          "near_limit_plaintext_bytes": 16769024,
+          "near_limit_envelope_bytes": 16773938,
+          "refusals": {
+            "changed_signature": {
+              "exit": 2,
+              "new_output": false
+            },
+            "wrong_trusted_sender": {
+              "exit": 2,
+              "new_output": false
+            },
+            "wrong_recipient_key": {
+              "exit": 2,
+              "new_output": false
+            },
+            "wrong_sender_pin": {
+              "exit": 2,
+              "new_output": false
+            },
+            "wrong_recipient_pin": {
+              "exit": 2,
+              "new_output": false
+            },
+            "multiple_trusted_senders": {
+              "exit": 2,
+              "new_output": false
+            },
+            "resigned_bad_tag": {
+              "exit": 2,
+              "new_output": false
+            },
+            "unsupported_provider": {
+              "exit": 2,
+              "new_output": false
+            },
+            "existing_destination": {
+              "exit": 2,
+              "new_output": false
+            },
+            "envelope_over_limit": {
+              "exit": 2,
+              "new_output": false
+            },
+            "input_over_limit": {
+              "exit": 2,
+              "new_output": false
+            }
+          },
+          "provider": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+          "openssl_sha256": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da",
+          "older_openssl_sha256": "5b85653f2ecdbec051d060903dc86557311f6ebe3f4c33afe57fbeef02f97bce",
+          "peer_classpath_sha256": {
+            "bcprov-jdk18on-1.87.jar": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+            "bcpkix-jdk18on-1.87.jar": "a44be2660d72ed88673372b8cc2d53a25a5aaf27122fb803ed93f07147536aa1",
+            "bcutil-jdk18on-1.87.jar": "af46dd381553fdc466cd0c18f8bf2144c7dbcb7337eee3e16cab15e96613ddf0"
+          },
+          "peer_source_sha256": "ee5443267d38ac0f37641597f03ab297f6422edebf66f6738aad34bce385d2e0"
+        }
+      }
+    ],
+    "shutdown_note": "The disposable first guest logged virtual-disk write errors during forced poweroff after the harness emitted both successful receipts. This run did not test crash durability."
+  },
+  "cross_os": {
+    "scope": "Fresh wheel installs on Windows and a second Ubuntu guest on the same physical workstation. Both endpoints generated their own signing and recipient private keys. A fixture controller transported public certificates and signed envelopes over the virtual serial port. Enrollment was automated.",
+    "windows_version": "10.0.19045",
+    "linux_guest_nic_count": 0,
+    "endpoints": [
+      {
+        "endpoint": "windows",
+        "sent_plaintext_sha256": "c3c78c39473d6c543217a529e915d02e0e0f4078d1cd30b06ad42d19b30dc81d",
+        "sent_envelope_sha256": "7dea6072604b7c43269639bb4a2ecbab1abd866736a410c5c21ca2ef38157e73",
+        "received_plaintext_sha256": "34cf5e8a95fb2c8413fbb4d6418e165d0547e9287d5b53fe5a4f4773cab078dd",
+        "received_envelope_sha256": "01456c84caa1bd32c299391c5769b356f0c7d66741f2355aad792fae0e2caf7d",
+        "openssl_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+        "sender_der_sha256": "1b1f34dc6128d35432a06bd1c12f0612ed219158d8664f812c14c93fad152a78",
+        "recipient_der_sha256": "04797d7394964d5387db9ffd0adc50c36d0ddc785923246235e195049b60ee30",
+        "tamper_exit": 2,
+        "tamper_output_created": false,
+        "existing_output_preserved": true,
+        "effective_uid": null
+      },
+      {
+        "endpoint": "linux",
+        "sent_plaintext_sha256": "34cf5e8a95fb2c8413fbb4d6418e165d0547e9287d5b53fe5a4f4773cab078dd",
+        "sent_envelope_sha256": "01456c84caa1bd32c299391c5769b356f0c7d66741f2355aad792fae0e2caf7d",
+        "received_plaintext_sha256": "c3c78c39473d6c543217a529e915d02e0e0f4078d1cd30b06ad42d19b30dc81d",
+        "received_envelope_sha256": "7dea6072604b7c43269639bb4a2ecbab1abd866736a410c5c21ca2ef38157e73",
+        "openssl_sha256": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da",
+        "sender_der_sha256": "69a1bfff45964d323bc15edbc3eca5b69163e13c43c876471cc3970daae88f11",
+        "recipient_der_sha256": "04aff89bedcdc687413b34896fde96705cbd62c23396c4403c546f041b491196",
+        "tamper_exit": 2,
+        "tamper_output_created": false,
+        "existing_output_preserved": true,
+        "effective_uid": 65534
+      }
+    ]
+  },
+  "hosted_attempt": {
+    "url": "https://github.com/AetherAi4/Protocol-Q/actions/runs/47244703222",
+    "revision": "8e8918ed3bb68017e64d50878f88ac2f96a02204",
+    "jobs": [
+      "windows",
+      "unix (ubuntu-24.04)",
+      "unix (macos-15)"
+    ],
+    "executed_steps": [
+      0,
+      0,
+      0
+    ],
+    "reason": "GitHub Actions account billing lock"
+  },
+  "open_qualification": [
+    "Native macOS",
+    "Independent machine and operator trial",
+    "Hosted CI run that reaches the tests"
+  ]
+}
