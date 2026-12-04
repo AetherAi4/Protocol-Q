@@ -10,6 +10,8 @@ SHARED = (
     "protocol_q/__init__.py", "protocol_q/provider.py", "protocol_q/cli.py", "protocol_q/delivery.py",
 )
 INPUTS = {name: name for name in SHARED}
+# Lane 20 modules. Included only for revisions that contain them, so RC4 still exports unchanged.
+OPTIONAL = ("protocol_q/backend.py", "protocol_q/native.py", "protocol_q/identity.py")
 INPUTS.update({name: "release/cli/" + name for name in (
     "README.md", "RIGHTS.md", "pyproject.toml", "MANIFEST.in")})
 INPUTS.update({
@@ -33,6 +35,8 @@ def main():
     release_docs = {"LICENSE": "release/cli/LICENSE", "PROFILE.md": "release/cli/PROFILE.md"}
     if subprocess.check_output([*git, "ls-tree", "--name-only", commit, "--", *release_docs.values()]):
         inputs.update(release_docs)
+    present = subprocess.check_output([*git, "ls-tree", "--name-only", commit, "--", *OPTIONAL], text=True).split()
+    inputs.update({name: name for name in present})
     blobs = {name: subprocess.check_output([*git, "cat-file", "blob", f"{commit}:{source}"])
              for name, source in inputs.items()}
     args.destination.mkdir()

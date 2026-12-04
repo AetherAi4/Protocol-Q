@@ -1,0 +1,17 @@
+{
+  "evidence_label": "REFERENCE",
+  "source": "RFC 9936 Appendix C (CMS KEMRecipientInfo with ML-KEM-512)",
+  "url": "https://www.rfc-editor.org/rfc/rfc9936.html#appendix-C",
+  "envelope_der_sha256": "e514ca67fcf4cd89883fe6a7294e15c05baef6799d37ba900a92fbae7b4b21cf",
+  "envelope_matches": "evidence/native-reference.json vector_sha256",
+  "published_test_key": "Bob's ML-KEM-512 seed-only private key printed in the RFC (seed bytes 0x00..0x3f). Public test data, never a real key.",
+  "published_values_hex": {
+    "recipient_key_identifier": "599788c37aed400ee405d1b2a3366ab17d824a51",
+    "shared_secret": "7df12d412ae299a24fde6d7c3bb8e3194c80ad3c733dcf2775e09fe8bedb86d8",
+    "cms_ori_for_kem_other_info": "3010300b0609608648016503040105020110",
+    "kek": "cf453a3e2bae0a78701b8206c185a008",
+    "cek": "c5153005588269a0a59f3c01943fdd56",
+    "wrapped_cek": "c050e4392f9c14dd0ac2220203f317d701f94f9dd92778f5"
+  },
+  "plaintext": "Hello, world!"
+}

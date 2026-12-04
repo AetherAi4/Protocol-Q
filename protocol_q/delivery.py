@@ -11,6 +11,7 @@ from pyasn1.codec.der import decoder, encoder
 from pyasn1.error import PyAsn1Error
 from pyasn1_alt_modules import rfc5083, rfc5084, rfc5652, rfc9629
 
+from .backend import as_backend
 from .provider import PRIMARY
 
 
@@ -28,7 +29,8 @@ def _der(data, spec):
         value, trailing = decoder.decode(data, asn1Spec=spec)
         _require(not trailing and encoder.encode(value) == data)
         return value
-    except PyAsn1Error as exc:
+    except (PyAsn1Error, OverflowError) as exc:
+        # pyasn1 raises OverflowError for a DER length wider than the platform index (fuzz finding).
         raise ProfileMismatch("Invalid CMS DER") from exc
 
 
@@ -69,24 +71,21 @@ def _check_inner(wire):
     _require(len(params["aes-nonce"]) == 12 and int(params["aes-ICVlen"]) == 16 and len(env["mac"]) == 16)
 
 
-def seal(provider, data, recipient_cert, sender_cert, sender_key):
-    encrypted = provider.run(["cms", "-encrypt", "-binary", "-outform", "DER", "-aes-256-gcm",
-                              "-aes256-wrap", "-recip", recipient_cert, *PRIMARY.recipient_options], data)
+def seal(backend, data, recipient_cert, sender_cert, sender_key):
+    backend = as_backend(backend)
+    encrypted = backend.encrypt_cms(data, recipient_cert)
     _check_inner(encrypted)
-    signed = provider.run(["cms", "-sign", "-binary", "-nodetach", "-nocerts", "-nosmimecap",
-                           "-outform", "DER", "-signer", sender_cert, "-inkey", sender_key], encrypted)
+    signed = backend.sign_cms(encrypted, sender_cert, sender_key)
     _check_outer(signed)
     return signed
 
 
-def open_envelope(provider, wire, recipient_cert, sender_cert, recipient_key):
+def open_envelope(backend, wire, recipient_cert, sender_cert, recipient_key):
+    backend = as_backend(backend)
     _check_outer(wire)
-    # Only the operator-supplied leaf is eligible. Embedded certificates confer no authority.
-    encrypted = provider.run(["cms", "-verify", "-binary", "-inform", "DER", "-nointern",
-                              "-certfile", sender_cert, "-noverify"], wire)
+    encrypted = backend.verify_cms(wire, sender_cert)
     _check_inner(encrypted)
-    return provider.run(["cms", "-decrypt", "-binary", "-inform", "DER", "-recip", recipient_cert,
-                         "-inkey", recipient_key], encrypted)
+    return backend.decrypt_cms(encrypted, recipient_cert, recipient_key)
 
 
 def _snapshot_cert(source, destination, expected):
@@ -105,7 +104,7 @@ def _snapshot_cert(source, destination, expected):
     return destination
 
 
-def deliver_file(provider, action, source, output, recipient_cert, sender_cert, private_key,
+def deliver_file(backend, action, source, output, recipient_cert, sender_cert, private_key,
                  *, sender_sha256=None, recipient_sha256=None):
     with source.open("rb") as stream:
         data = stream.read(16 * 1024 * 1024 + 1)
@@ -116,11 +115,11 @@ def deliver_file(provider, action, source, output, recipient_cert, sender_cert, 
         recipient = _snapshot_cert(recipient_cert, Path(folder) / "recipient.pem", recipient_sha256)
         sender = _snapshot_cert(sender_cert, Path(folder) / "sender.pem", sender_sha256)
         if action == "seal":
-            result = seal(provider, data, recipient, sender, key)
+            result = seal(backend, data, recipient, sender, key)
             if len(result) > 16 * 1024 * 1024:
                 raise ValueError("Result exceeds the 16 MiB envelope limit")
         elif action == "open":
-            result = open_envelope(provider, data, recipient, sender, key)
+            result = open_envelope(backend, data, recipient, sender, key)
         else:
             raise ValueError("Unknown delivery operation")
     # Stage only after every transport check succeeds. A link publishes without replacing an existing file.
