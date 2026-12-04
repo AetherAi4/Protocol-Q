@@ -47,6 +47,36 @@ Select it with `--profile v2` on both `seal` and `open`. It is opt-in and RC4 st
 
 Status: qualified on one Windows host against the independent Bouncy Castle peer, with 16 exact recoveries and 116 refusals that wrote no output. The hosted run has not started yet, and no v2 release is published. [Wire profile](PROFILE-v2.md) · [Acceptance matrix](release/acceptance-v2.md) · [Receipts](evidence/protocol-q-v2-windows.json) · [Replay it](release/replay-v2.md)
 
+## Inventory your keys and certificates
+
+Before you can plan a move to post-quantum algorithms, you need to know what you have. `protocol-q inventory` walks a folder and lists every key and certificate it can read. For each one it shows the algorithm, its size or curve, and which NSA list names it: **in CNSA 2.0**, **in CNSA 1.0 interim list**, or **outside the NSA suites**. It only reads files. It never opens a network connection and never prints private key material.
+
+```sh
+python -m pip install ".[inventory]"
+protocol-q inventory path/to/repo                 # table
+protocol-q inventory path/to/repo --json          # for scripts
+protocol-q inventory path/to/repo --sarif --output inventory.sarif
+```
+
+A certificate gets two answers, one for its public key and one for the signature that issued it. A signature counts as on a list only when the scheme, the hash and the signer's key are all on that same list. If the issuing certificate isn't in the scanned folder and the answer depends on it, the tool says "not determined" rather than guessing. Encrypted keys and password-protected keystores are listed as `encrypted, not inspected`. Files that look like keys but don't parse are counted, not interpreted.
+
+This is a file inventory. It can't see TLS configuration, hardware security modules or cloud key services. Being outside a list says which list an algorithm is on, nothing more.
+
+The lists come from NSA's own documents, not summaries: advisory PP-22-1338 and the CNSA 2.0 FAQ (October 2026). Every entry in [`rules/cnsa.json`](rules/cnsa.json) cites its document and page. The rules file's version and SHA-256 appear in every report. [Ground truth and fixtures](fixtures/inventory/) · [Preregistration](PREREG.md)
+
+**In GitHub code scanning.** Add the action to a workflow and results appear under Security → Code scanning:
+
+```yaml
+permissions:
+  contents: read
+  security-events: write
+steps:
+  - uses: actions/checkout@v4
+  - uses: AetherAi4/Protocol-Q@main   # pin to a release tag once one ships
+```
+
+Exit code is 0 unless you pass `--fail-on outside` (action input `fail-on: outside`).
+
 ## What we tested
 
 | RC4 check | Observed result |

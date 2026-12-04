@@ -1,0 +1,380 @@
+{
+ "note": "Hand-written ground truth for fixtures/inventory, derived from rules/cnsa.json and PREREG.md before the fixtures or classifier existed. Records are in file order. A signature_bucket of null means not determined.",
+ "rules_version": "2026-12-04.1",
+ "not_candidates": [
+  "notes.txt",
+  "README.md",
+  "expected.json"
+ ],
+ "files": {
+  "certs/rsa3072-sha384-root.pem": [
+   {
+    "object": "certificate",
+    "key": "rsa-3072",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "rsa-pkcs1v15+sha384",
+    "signature_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "certs/rsa2048-sha256-root.der": [
+   {
+    "object": "certificate",
+    "key": "rsa-2048",
+    "key_bucket": "outside the NSA suites",
+    "signature": "rsa-pkcs1v15+sha256",
+    "signature_bucket": "outside the NSA suites"
+   }
+  ],
+  "certs/p384-sha384-root.pem": [
+   {
+    "object": "certificate",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "ecdsa+sha384",
+    "signature_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "certs/p256-sha256-root.pem": [
+   {
+    "object": "certificate",
+    "key": "ec-secp256r1",
+    "key_bucket": "outside the NSA suites",
+    "signature": "ecdsa+sha256",
+    "signature_bucket": "outside the NSA suites"
+   }
+  ],
+  "certs/ed25519-root.pem": [
+   {
+    "object": "certificate",
+    "key": "ed25519",
+    "key_bucket": "outside the NSA suites",
+    "signature": "ed25519",
+    "signature_bucket": "outside the NSA suites"
+   }
+  ],
+  "certs/mldsa87-root.pem": [
+   {
+    "object": "certificate",
+    "key": "ml-dsa-87",
+    "key_bucket": "in CNSA 2.0",
+    "signature": "ml-dsa-87",
+    "signature_bucket": "in CNSA 2.0"
+   }
+  ],
+  "certs/mldsa65-root.pem": [
+   {
+    "object": "certificate",
+    "key": "ml-dsa-65",
+    "key_bucket": "outside the NSA suites",
+    "signature": "ml-dsa-65",
+    "signature_bucket": "outside the NSA suites"
+   }
+  ],
+  "certs/mlkem1024-leaf.pem": [
+   {
+    "object": "certificate",
+    "key": "ml-kem-1024",
+    "key_bucket": "in CNSA 2.0",
+    "signature": "ml-dsa-87",
+    "signature_bucket": "in CNSA 2.0"
+   }
+  ],
+  "certs/mlkem768-leaf.pem": [
+   {
+    "object": "certificate",
+    "key": "ml-kem-768",
+    "key_bucket": "outside the NSA suites",
+    "signature": "ml-dsa-87",
+    "signature_bucket": "in CNSA 2.0"
+   }
+  ],
+  "certs/p384-leaf-by-rsa2048.pem": [
+   {
+    "object": "certificate",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "rsa-pkcs1v15+sha384",
+    "signature_bucket": "outside the NSA suites"
+   }
+  ],
+  "certs/p384-leaf-issuer-absent.pem": [
+   {
+    "object": "certificate",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "ecdsa+sha384",
+    "signature_bucket": null,
+    "signature_note": "signer key not in scanned set"
+   }
+  ],
+  "certs/p384-leaf-sha256-issuer-absent.pem": [
+   {
+    "object": "certificate",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "ecdsa+sha256",
+    "signature_bucket": "outside the NSA suites"
+   }
+  ],
+  "certs/rsa4096-pss-sha384-root.pem": [
+   {
+    "object": "certificate",
+    "key": "rsa-4096",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "rsa-pss+sha384",
+    "signature_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "certs/rsa3072-sha512-root.pem": [
+   {
+    "object": "certificate",
+    "key": "rsa-3072",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "rsa-pkcs1v15+sha512",
+    "signature_bucket": "outside the NSA suites"
+   }
+  ],
+  "keys/rsa3072.pkcs8.pem": [
+   {
+    "object": "private-key",
+    "key": "rsa-3072",
+    "key_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "keys/rsa2048.traditional.pem": [
+   {
+    "object": "private-key",
+    "key": "rsa-2048",
+    "key_bucket": "outside the NSA suites"
+   }
+  ],
+  "keys/p384.traditional.pem": [
+   {
+    "object": "private-key",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "keys/ed25519.pkcs8.der": [
+   {
+    "object": "private-key",
+    "key": "ed25519",
+    "key_bucket": "outside the NSA suites"
+   }
+  ],
+  "keys/x25519.pkcs8.pem": [
+   {
+    "object": "private-key",
+    "key": "x25519",
+    "key_bucket": "outside the NSA suites"
+   }
+  ],
+  "keys/mlkem1024.pkcs8.pem": [
+   {
+    "object": "private-key",
+    "key": "ml-kem-1024",
+    "key_bucket": "in CNSA 2.0"
+   }
+  ],
+  "keys/mldsa44.pkcs8.der": [
+   {
+    "object": "private-key",
+    "key": "ml-dsa-44",
+    "key_bucket": "outside the NSA suites"
+   }
+  ],
+  "keys/dsa2048.pkcs8.pem": [
+   {
+    "object": "private-key",
+    "key": "dsa-2048",
+    "key_bucket": "outside the NSA suites"
+   }
+  ],
+  "keys/dh3072-rfc3526.pkcs8.pem": [
+   {
+    "object": "private-key",
+    "key": "dh-3072",
+    "key_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "keys/p384.encrypted-pkcs8.pem": [
+   {
+    "object": "encrypted, not inspected"
+   }
+  ],
+  "keys/rsa3072.encrypted-traditional.pem": [
+   {
+    "object": "encrypted, not inspected"
+   }
+  ],
+  "public/rsa3072.spki.pem": [
+   {
+    "object": "public-key",
+    "key": "rsa-3072",
+    "key_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "public/rsa4096.pkcs1.pem": [
+   {
+    "object": "public-key",
+    "key": "rsa-4096",
+    "key_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "public/p521.spki.der": [
+   {
+    "object": "public-key",
+    "key": "ec-secp521r1",
+    "key_bucket": "outside the NSA suites"
+   }
+  ],
+  "public/mldsa87.spki.pem": [
+   {
+    "object": "public-key",
+    "key": "ml-dsa-87",
+    "key_bucket": "in CNSA 2.0"
+   }
+  ],
+  "public/ed448.spki.pem": [
+   {
+    "object": "public-key",
+    "key": "ed448",
+    "key_bucket": "outside the NSA suites"
+   }
+  ],
+  "ssh/id_ed25519": [
+   {
+    "object": "private-key",
+    "key": "ed25519",
+    "key_bucket": "outside the NSA suites"
+   }
+  ],
+  "ssh/id_ed25519.pub": [
+   {
+    "object": "public-key",
+    "key": "ed25519",
+    "key_bucket": "outside the NSA suites"
+   }
+  ],
+  "ssh/id_ecdsa_p384": [
+   {
+    "object": "private-key",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "ssh/id_ecdsa_p384.pub": [
+   {
+    "object": "public-key",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "ssh/id_rsa3072.pub": [
+   {
+    "object": "public-key",
+    "key": "rsa-3072",
+    "key_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "ssh/id_rsa_encrypted": [
+   {
+    "object": "encrypted, not inspected"
+   }
+  ],
+  "stores/p384-bundle.p12": [
+   {
+    "object": "private-key",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list"
+   },
+   {
+    "object": "certificate",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "ecdsa+sha384",
+    "signature_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "stores/protected.p12": [
+   {
+    "object": "encrypted, not inspected"
+   }
+  ],
+  "stores/java-truststore.jks": [
+   {
+    "object": "certificate",
+    "key": "rsa-3072",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "rsa-pkcs1v15+sha384",
+    "signature_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "stores/legacy.jks": [
+   {
+    "object": "not inspected: JKS/JCEKS format"
+   }
+  ],
+  "cms/mldsa-chain.p7b": [
+   {
+    "object": "certificate",
+    "key": "ml-dsa-87",
+    "key_bucket": "in CNSA 2.0",
+    "signature": "ml-dsa-87",
+    "signature_bucket": "in CNSA 2.0"
+   },
+   {
+    "object": "certificate",
+    "key": "ml-kem-1024",
+    "key_bucket": "in CNSA 2.0",
+    "signature": "ml-dsa-87",
+    "signature_bucket": "in CNSA 2.0"
+   }
+  ],
+  "cms/rsa-p384.p7b.der": [
+   {
+    "object": "certificate",
+    "key": "rsa-3072",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "rsa-pkcs1v15+sha384",
+    "signature_bucket": "in CNSA 1.0 interim list"
+   },
+   {
+    "object": "certificate",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "ecdsa+sha384",
+    "signature_bucket": "in CNSA 1.0 interim list"
+   }
+  ],
+  "mixed/bundle.pem": [
+   {
+    "object": "certificate",
+    "key": "ec-secp384r1",
+    "key_bucket": "in CNSA 1.0 interim list",
+    "signature": "ecdsa+sha384",
+    "signature_bucket": "in CNSA 1.0 interim list"
+   },
+   {
+    "object": "private-key",
+    "key": "ed25519",
+    "key_bucket": "outside the NSA suites"
+   },
+   {
+    "object": "public-key",
+    "key": "ml-kem-1024",
+    "key_bucket": "in CNSA 2.0"
+   }
+  ],
+  "broken/garbage-cert.pem": [
+   {
+    "object": "unparseable"
+   }
+  ],
+  "broken/truncated.der": [
+   {
+    "object": "unparseable"
+   }
+  ]
+ }
+}
