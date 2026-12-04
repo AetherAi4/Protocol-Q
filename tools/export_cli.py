@@ -28,8 +28,13 @@ def main():
     git = ["git", "-C", str(ROOT)]
     commit = subprocess.check_output([*git, "rev-parse", "--verify", "--end-of-options",
                                       args.revision + "^{commit}"], text=True).strip()
+    inputs = INPUTS.copy()
+    # The earlier owner-review layout used the shared profile and had no license file.
+    release_docs = {"LICENSE": "release/cli/LICENSE", "PROFILE.md": "release/cli/PROFILE.md"}
+    if subprocess.check_output([*git, "ls-tree", "--name-only", commit, "--", *release_docs.values()]):
+        inputs.update(release_docs)
     blobs = {name: subprocess.check_output([*git, "cat-file", "blob", f"{commit}:{source}"])
-             for name, source in INPUTS.items()}
+             for name, source in inputs.items()}
     args.destination.mkdir()
     for name, data in blobs.items():
         target = args.destination / name

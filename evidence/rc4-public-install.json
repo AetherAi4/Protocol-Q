@@ -1,0 +1,22 @@
+{
+  "url": "https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4",
+  "anonymous_assets_verified": [
+    "aether_protocol_q-0.1.0rc4-py3-none-any.whl",
+    "aether_protocol_q-0.1.0rc4.tar.gz",
+    "qualification.json",
+    "SHA256SUMS.txt"
+  ],
+  "github_source_archive_files": 17,
+  "scope": "Credential-free automated public download and PowerShell 7 quickstart, two fresh Windows Python environments on one machine",
+  "plaintext_sha256": "f82fb9ec5fa28166cfc8904bef0a7b9d6ccdb28505a4dbe12b1c4d60df127740",
+  "existing_destination_preserved": true,
+  "tamper_exit": 2,
+  "tamper_output_created": false,
+  "public_quickstart_seconds": 35.763,
+  "checked_links": [
+    "https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4",
+    "https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md",
+    "https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/LICENSE",
+    "https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/PROFILE.md"
+  ]
+}

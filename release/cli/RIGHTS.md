@@ -1,10 +1,10 @@
-# Protocol-Q CLI release candidate
+# Protocol-Q CLI distribution and notices
 
-Private owner-review artifact. Apache-2.0 is proposed for the implementation and accompanying Aether materials. Public redistribution awaits the rights holder's approval for these specific files.
+AetherAi4 distributes the Protocol-Q CLI source, release documentation, profile and generated vector in this release under the Apache License, Version 2.0. See LICENSE for the terms.
 
 | Included material | Origin and review scope |
 | --- | --- |
-| Python CLI, provider, CMS profile checks, delivery functions and compatibility imports | Aether's Protocol-Q implementation of the Protocol L profile. Confirm upstream Protocol L redistribution rights for the implementation. |
+| Python CLI, provider, CMS profile checks, delivery functions and compatibility imports | Aether's Protocol-Q implementation of the Protocol L profile. The approved scope includes the Protocol L-derived runtime. |
 | Quickstart, profile, packaging metadata and entry points | Aether project documentation and packaging |
 | Fixture envelope, sender certificate and digest manifest | Generated public test data. Private keys were discarded. |
 | Qualification driver and Java CMS peer in the source distribution | Aether test code. The peer calls Bouncy Castle APIs. |

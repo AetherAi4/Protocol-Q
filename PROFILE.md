@@ -28,4 +28,4 @@ Compare the first digest with `signed_sha256` in the manifest. After successful 
 
 The released profile and vector are available under [Apache-2.0 in the CLI release tag](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/LICENSE).
 
-[ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) Â· [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final) Â· [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) Â· [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
+[ML-KEM](https://csrc.nist.gov/pubs/fips/203/final) · [ML-DSA](https://csrc.nist.gov/pubs/fips/204/final) · [CMS ML-KEM](https://www.rfc-editor.org/rfc/rfc9936.html) · [CMS ML-DSA](https://www.rfc-editor.org/rfc/rfc9882.html)
