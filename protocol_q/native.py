@@ -358,6 +358,22 @@ def _single_attribute(attrs, oid):
     return bytes(found[0]["attrValues"][0])
 
 
+def _check_versions(signed, si):
+    """RFC 5652 sections 5.1 and 5.3. The version fields sit outside the signature, so without this
+    they could be changed in transit and the envelope would still open (found by exhaustive bit-flip
+    scan; the OpenSSL path accepts the same changes)."""
+    _need(not signed["crls"].hasValue(), "CRLs are not used by this profile")
+    if signed["certificates"].hasValue():
+        _need(all(c.getName() == "certificate" for c in signed["certificates"]),
+              "Only plain X.509 certificates may be embedded")
+    sid_kind = si["sid"].getName()
+    _need(int(si["version"]) == {"issuerAndSerialNumber": 1, "subjectKeyIdentifier": 3}[sid_kind],
+          "SignerInfo version does not match its signer identifier")
+    expected = 3 if (sid_kind == "subjectKeyIdentifier" or
+                     signed["encapContentInfo"]["eContentType"] != rfc5652.id_data) else 1
+    _need(int(signed["version"]) == expected, "SignedData version does not match its contents")
+
+
 def verify_signed_data(wire: bytes, signer: Certificate) -> bytes:
     dsa_name = _cert_algorithm(signer, ML_DSA)
     info = _decode(wire, rfc5652.ContentInfo())
@@ -365,6 +381,7 @@ def verify_signed_data(wire: bytes, signer: Certificate) -> bytes:
     signed = _decode(info["content"], rfc5652.SignedData())
     _need(len(signed["signerInfos"]) == 1, "Exactly one signer is required")
     si = signed["signerInfos"][0]
+    _check_versions(signed, si)
     # Embedded certificates confer no authority. Only the supplied signer certificate is eligible.
     _need(signer.matches(si["sid"]), "Signer is not the supplied certificate")
     _need(_no_parameters(si["signatureAlgorithm"]) == signer.algorithm, "Signature algorithm mismatch")

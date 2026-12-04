@@ -210,3 +210,16 @@ def test_pem_peer_needs_expect_and_enrolls_once(parties, tmp_path, monkeypatch):
     impostor.write_bytes(mallory.pem.read_bytes())
     with pytest.raises(IdentityError, match="already enrolled"):
         peer_for_transfer(str(impostor), mallory.fingerprint)
+
+
+@pytest.mark.parametrize("field", ["signed_data", "signer_info"])
+def test_unsigned_version_fields_cannot_be_changed(parties, tmp_path, field):
+    """Exhaustive bit-flip finding: the version integers sit outside the ML-DSA signature."""
+    alice, bob, _ = parties
+    _, wire = _seal(tmp_path, alice, bob)
+    data = bytearray(wire.read_bytes())
+    offset = 25 if field == "signed_data" else data.index(b"\x02\x01\x01\x30", 30) + 2
+    assert data[offset] == 1
+    data[offset] = 3
+    with pytest.raises(NativeRefusal, match="version"):
+        NATIVE.verify_cms(bytes(data), alice.sign_cert)

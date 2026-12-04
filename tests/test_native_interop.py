@@ -12,7 +12,6 @@ import pytest
 from protocol_q.backend import OpenSSLBackend
 from protocol_q.comparison import BASELINES, PRIMARY, _identities
 from protocol_q.delivery import ProfileMismatch, deliver_file
-from protocol_q.identity import single_cert
 from protocol_q.native import NativeBackend, NativeRefusal
 
 from native_helpers import FIXTURE, RFC9936_SHARED_SECRET, Party, damaged

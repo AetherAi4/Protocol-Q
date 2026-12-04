@@ -17,6 +17,10 @@ protocol-q --help
 
 For your first exchange, you’ll also need a qualified OpenSSL build and a way to confirm fingerprints with the other person. The Windows walkthrough takes you from generating disposable keys to opening a sample file. It ends by changing one byte so you can see what a refusal looks like. [Follow the walkthrough](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)
 
+## Coming next: no OpenSSL to install (preview)
+
+The 0.2 preview adds a second engine that needs nothing but `pip install`. Each person runs five commands: make a virtual environment, step into it, install, make keys, then seal or open. The fingerprint you read to each other is still required on the first send. It isn't on PyPI yet, and it isn't qualified until the full cross-platform and Bouncy Castle matrix is green, so the default engine stays OpenSSL. [Preview quickstart](release/cli/README.md) · [What's been tested so far](PREREG.md#results)
+
 ## How an exchange works
 
 1. **Enroll the recipient.** The recipient creates a key pair and shares the public key. The sender confirms its fingerprint over an independently trusted channel. Both parties keep their private keys locally.
