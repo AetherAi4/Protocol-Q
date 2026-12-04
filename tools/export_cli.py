@@ -29,10 +29,22 @@ def main():
     commit = subprocess.check_output([*git, "rev-parse", "--verify", "--end-of-options",
                                       args.revision + "^{commit}"], text=True).strip()
     inputs = INPUTS.copy()
+    # Current development revisions name the standalone, released source tree.
+    pin = "release/cli/SOURCE_COMMIT"
+    if subprocess.check_output([*git, "ls-tree", "--name-only", commit, "--", pin]):
+        commit = subprocess.check_output([*git, "cat-file", "blob", f"{commit}:{pin}"],
+                                         text=True).strip()
+        if len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
+            parser.error(f"invalid RC4 source commit in {pin}")
+        if subprocess.run([*git, "cat-file", "-e", f"{commit}^{{commit}}"],
+                          stderr=subprocess.DEVNULL).returncode:
+            parser.error("RC4 source commit unavailable; run git fetch origin tag v0.1.0rc4")
+        inputs = {name: name for name in (*INPUTS, "LICENSE")}
     # The earlier owner-review layout used the shared profile and had no license file.
-    release_docs = {"LICENSE": "release/cli/LICENSE", "PROFILE.md": "release/cli/PROFILE.md"}
-    if subprocess.check_output([*git, "ls-tree", "--name-only", commit, "--", *release_docs.values()]):
-        inputs.update(release_docs)
+    else:
+        release_docs = {"LICENSE": "release/cli/LICENSE", "PROFILE.md": "release/cli/PROFILE.md"}
+        if subprocess.check_output([*git, "ls-tree", "--name-only", commit, "--", *release_docs.values()]):
+            inputs.update(release_docs)
     blobs = {name: subprocess.check_output([*git, "cat-file", "blob", f"{commit}:{source}"])
              for name, source in inputs.items()}
     args.destination.mkdir()
