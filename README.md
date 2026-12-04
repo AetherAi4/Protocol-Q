@@ -39,6 +39,14 @@ RC4 authenticates the envelope signer. When the identity of the original documen
 
 </details>
 
+## Profile v2: the sender is sealed inside
+
+In RC4 the sender's signature sits outside the encryption. Anyone holding an envelope can remove that signature and add their own, so RC4 tells you who signed the envelope and not who wrote the file. Profile v2 puts both certificate fingerprints inside the encrypted file frame. The reader compares them with the pins you supplied before any file is written, and a re-signed envelope is refused.
+
+Select it with `--profile v2` on both `seal` and `open`. It is opt-in and RC4 stays the default. A v2 reader refuses RC4 envelopes and an RC4 reader refuses v2, with no fallback. It adds about 64 bytes.
+
+Status: qualified on one Windows host against the independent Bouncy Castle peer, with 16 exact recoveries and 116 refusals that wrote no output. The hosted run has not started yet, and no v2 release is published. [Wire profile](PROFILE-v2.md) · [Acceptance matrix](release/acceptance-v2.md) · [Receipts](evidence/protocol-q-v2-windows.json) · [Replay it](release/replay-v2.md)
+
 ## What we tested
 
 | RC4 check | Observed result |
