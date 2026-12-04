@@ -16,11 +16,79 @@ class Suite:
     signing_options: tuple[str, ...]
     recipient_oid: str
     signature_oid: str
+    # Further identifiers the comparison harness must find in the printed structures.
+    required_oids: tuple[str, ...] = ()
 
 
-PRIMARY = Suite("protocol-q", "ML-KEM-768", "ML-DSA-65",
-                ("-recip_kdf", "HKDF-SHA256"), (),
-                "2.16.840.1.101.3.4.4.2", "2.16.840.1.101.3.4.3.18")
+# Identifiers, each checked against the cited section before use.
+ML_KEM_768 = "2.16.840.1.101.3.4.4.2"       # RFC 9936 §3, id-alg-ml-kem-768
+ML_KEM_1024 = "2.16.840.1.101.3.4.4.3"      # RFC 9936 §3, id-alg-ml-kem-1024
+ML_DSA_65 = "2.16.840.1.101.3.4.3.18"       # RFC 9882 §2, id-ml-dsa-65
+ML_DSA_87 = "2.16.840.1.101.3.4.3.19"       # RFC 9882 §2, id-ml-dsa-87
+HKDF_SHA256 = "1.2.840.113549.1.9.16.3.28"  # RFC 8619 §2, id-alg-hkdf-with-sha256
+HKDF_SHA384 = "1.2.840.113549.1.9.16.3.29"  # RFC 8619 §2, id-alg-hkdf-with-sha384
+AES256_WRAP = "2.16.840.1.101.3.4.1.45"     # RFC 3565 §2.3.2, id-aes256-wrap
+AES256_GCM = "2.16.840.1.101.3.4.1.46"      # RFC 5084 §3.2, id-aes256-GCM
+SHA512 = "2.16.840.1.101.3.4.2.3"           # RFC 5754 §2.4, id-sha512
+ORI_KEM = "1.2.840.113549.1.9.16.13.3"      # RFC 9629 §3, id-ori-kem
+
+ALGORITHM_NAMES = {ML_KEM_768: "ML-KEM-768", ML_KEM_1024: "ML-KEM-1024",
+                   ML_DSA_65: "ML-DSA-65", ML_DSA_87: "ML-DSA-87"}
+
+
+@dataclass(frozen=True)
+class Profile:
+    """One named algorithm suite. Every field is matched exactly on seal and open."""
+    name: str
+    rank: int
+    kem_oid: str
+    signature_oid: str
+    kdf_oid: str
+    wrap_oid: str
+    content_oid: str
+    # None keeps v1 behaviour: v1 never constrained the signed-attribute digest.
+    digest_oid: str | None
+    recipient_options: tuple[str, ...]
+    signing_options: tuple[str, ...]
+
+    @property
+    def kem(self):
+        return ALGORITHM_NAMES[self.kem_oid]
+
+    @property
+    def signature(self):
+        return ALGORITHM_NAMES[self.signature_oid]
+
+
+PROFILES = {
+    "v1": Profile("v1", 1, ML_KEM_768, ML_DSA_65, HKDF_SHA256, AES256_WRAP, AES256_GCM, None,
+                  ("-recip_kdf", "HKDF-SHA256"), ()),
+    # CNSA 2.0 parameter sets: NSA U/OO/194427-22, PP-24-4014, Dec 2024 Ver. 2.1, p. 3
+    # (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384 or SHA-512). RFC 9882 §3.3 Table 1 allows
+    # SHA-512, SHA3-512 or SHAKE256 for ML-DSA-87; only SHA-512 is in both lists.
+    # RFC 9936 §2.1 makes HKDF-SHA-256 the MUST and lets other KDFs be used.
+    "cnsa2": Profile("cnsa2", 2, ML_KEM_1024, ML_DSA_87, HKDF_SHA384, AES256_WRAP, AES256_GCM, SHA512,
+                     ("-recip_kdf", "HKDF-SHA384"), ("-md", "sha512")),
+}
+
+
+def profile(name):
+    try:
+        return PROFILES[name]
+    except KeyError:
+        raise ValueError(f"Unknown suite {name!r}; expected one of {', '.join(PROFILES)}") from None
+
+
+def suite_for(entry):
+    """Comparison-harness view of a profile."""
+    required = (entry.kdf_oid, entry.wrap_oid) + ((entry.digest_oid,) if entry.digest_oid else ())
+    label = "protocol-q" if entry.name == "v1" else "protocol-q-" + entry.name
+    return Suite(label, entry.kem, entry.signature, entry.recipient_options, entry.signing_options,
+                 entry.kem_oid, entry.signature_oid, required)
+
+
+PRIMARY = suite_for(PROFILES["v1"])
+CNSA2 = suite_for(PROFILES["cnsa2"])
 
 
 class Provider:
