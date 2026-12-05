@@ -1,0 +1,35 @@
+name: Inventory action smoke test
+on:
+  push:
+    branches: [main]
+    paths:
+      - action.yml
+      - .github/workflows/inventory-action.yml
+      - pyproject.toml
+      - protocol_q/**
+      - fixtures/inventory/**
+  pull_request:
+    paths:
+      - action.yml
+      - .github/workflows/inventory-action.yml
+      - pyproject.toml
+      - protocol_q/**
+      - fixtures/inventory/**
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        id: inventory
+        with:
+          path: fixtures/inventory
+          sarif-file: fixture-inventory.sarif
+          upload: 'false'
+      - name: Check the SARIF report
+        env:
+          SARIF_FILE: ${{ steps.inventory.outputs.sarif-file }}
+        run: jq -e '.version == "2.1.0" and (.runs[0].results | length > 0)' "$SARIF_FILE"
