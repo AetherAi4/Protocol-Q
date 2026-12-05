@@ -1,5 +1,6 @@
 name: Publish to PyPI (trusted publishing)
-# Runs when a GitHub release is published from a tag. Publishing needs a one-time PyPI setup by
+# Runs for package releases. Marketplace releases use inventory-v* tags.
+# Publishing needs a one-time PyPI setup by
 # the project owner: add this repository and workflow as a trusted publisher for
 # aether-protocol-q, environment "pypi". No API token is stored here.
 on:
@@ -9,6 +10,7 @@ permissions:
   contents: read
 jobs:
   build:
+    if: ${{ !startsWith(github.ref_name, 'inventory-v') }}
     runs-on: ubuntu-24.04
     outputs:
       wheel_sha256: ${{ steps.digest.outputs.wheel }}

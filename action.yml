@@ -1,7 +1,5 @@
-name: Protocol-Q inventory
-description: >-
-  Read-only inventory of keys and certificates in the checked-out tree, with the NSA list
-  (CNSA 2.0, CNSA 1.0 interim, or outside) each algorithm is on. Uploads SARIF to code scanning.
+name: Protocol-Q Key and Certificate Inventory
+description: Inventory repository keys and certificates for CNSA 2.0 migration planning and export SARIF.
 branding:
   icon: list
   color: green

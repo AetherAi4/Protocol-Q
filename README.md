@@ -1,10 +1,10 @@
 ![Protocol-Q — a cream paper envelope closed with a teal glass seal](assets/protocol-q-banner.jpg)
 
-# Post-quantum file encryption
+# Protocol-Q · Post-quantum file encryption
 
 Protocol-Q lets you send a signed, encrypted file to one recipient. They use their private key to open it and their pinned sender certificate to verify who signed the encrypted envelope. Both commands run locally.
 
-**[Send your first file](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)** · [Download the RC4 preview](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [See what passed testing](#what-we-tested)
+**[Send your first file](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)** · [Download the RC4 preview](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [Scan your repository in GitHub Actions](#scan-your-repository-with-github-actions) · [Test results](#what-we-tested)
 
 ## Try the CLI
 
@@ -145,18 +145,33 @@ This is a file inventory. It can't see TLS configuration, hardware security modu
 
 The lists come from NSA's own documents, not summaries: advisory PP-22-1338 and the CNSA 2.0 FAQ (October 2026). Every entry in [`rules/cnsa.json`](rules/cnsa.json) cites its document and page. The rules file's version and SHA-256 appear in every report. [Ground truth and fixtures](fixtures/inventory/) · [Preregistration](prereg/inventory.md)
 
-**In GitHub code scanning.** Add the action to a workflow and results appear under Security → Code scanning:
+### Scan your repository with GitHub Actions
+
+Add this workflow as `.github/workflows/crypto-inventory.yml` and run **Key and certificate inventory** from the Actions tab. It shows algorithm classifications in the job summary and saves a SARIF report as a workflow artifact.
 
 ```yaml
+name: Key and certificate inventory
+on: workflow_dispatch
 permissions:
   contents: read
-  security-events: write
-steps:
-  - uses: actions/checkout@v4
-  - uses: AetherAi4/Protocol-Q@main   # pin to a release tag once one ships
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: AetherAi4/Protocol-Q@5e5dec9e087b144757068e1092e5ca58aaadd269
+        with:
+          upload: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crypto-inventory
+          path: protocol-q-inventory.sarif
+          if-no-files-found: error
 ```
 
-Exit code is 0 unless you pass `--fail-on outside` (action input `fail-on: outside`).
+On repositories with GitHub code scanning enabled, set `upload: 'true'` and grant the job `security-events: write` to see findings under **Security → Code scanning**. The report includes file paths and algorithm classifications. Set `path` to limit the scan to a folder. After reviewing the report, you can opt into `fail-on: outside` to fail the job on an algorithm outside both NSA lists.
+
+If Protocol-Q helps with your migration planning, star the repository to keep it handy. [Report an inventory gap or request support for a key format](https://github.com/AetherAi4/Protocol-Q/issues/new).
 
 ## What we tested
 
