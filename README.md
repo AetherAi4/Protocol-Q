@@ -111,6 +111,10 @@ Status: qualified on one Windows host against the independent Bouncy Castle peer
 
 This is the piece Predator's comm-ops work needed from Protocol-Q: a way for two people to share a mission key with post-quantum protection, and a small keyed check that ties each short message to that mission and to one quantum device.
 
+[![Predator Quantum Comm Ops animation showing 400 scripted recipients checking their briefings after one IBM hardware job](assets/quantum-comm-ops-delivery.gif)](https://github.com/AetherAi4/Predator/blob/0e5a4feb95e104fe077b6416082f8449955752e2/docs/research/quantum-comm-ops.md#ibm-hardware-missions)
+
+*In Predator’s Gen3 hardware study, 400 scripted recipients verified their briefings on the first try in each of five IBM missions. Each mission used one IBM job and billed 5.0 seconds of quantum-computer time. The Protocol-Q reference construction below was tested on the local FakeFez simulator.* [Predator hardware results](https://github.com/AetherAi4/Predator/blob/0e5a4feb95e104fe077b6416082f8449955752e2/docs/research/quantum-comm-ops.md#ibm-hardware-missions)
+
 A briefing is 96 bits: 64 message bits and a 32-bit check. The sender prepares those bits on 96 qubits and measures them. The receiver reads the bits back and accepts the message only if the check matches, the device is the one the mission names, and the mission has not expired.
 
 ```sh
