@@ -81,7 +81,7 @@ What it costs, measured here with a 1 KiB file in the v2 layout: the envelope is
 
 It runs on the OpenSSL engine only. The Python library behind the native engine has no SLH-DSA yet, so `--backend native` refuses the suite by name, and `fingerprint` and `enroll` need `--openssl` and `--sha256` to check an slh192 identity. Signed attributes must use SHA-512. OpenSSL will produce a valid SHA-256 one if asked, and Protocol-Q refuses it.
 
-Status: built and tested on Linux against OpenSSL 4.1.1 only. No other CMS implementation has opened an slh192 envelope, and it has not run on macOS or Windows. [Tests](tests/test_slh192_psk.py) · [Measured cost](evidence/slh192-psk-cost.linux-openssl-4.1.1.json) · [Suite slh192 profile](PROFILE.md#suite-slh192)
+Status: built and tested on Linux against OpenSSL 4.1.1 only. No other CMS implementation has opened an slh192 envelope, and it has not run on macOS or Windows. The SHA-512 pin follows the digest table in RFC 9814 §4, and the suite is stricter than the RFC in refusing SHA-384 and digest parameters. [Tests](tests/test_slh192_psk.py) · [Measured cost](evidence/slh192-psk-cost.linux-openssl-4.1.1.json) · [Suite slh192 profile](PROFILE.md#suite-slh192)
 
 ## A pre-shared key layer
 
@@ -165,6 +165,8 @@ Exit code is 0 unless you pass `--fail-on outside` (action input `fail-on: outsi
 | Windows ↔ Ubuntu | Both endpoints recovered the other’s binary file exactly. The Ubuntu guest and Windows host shared one physical workstation. [Platform receipt](evidence/rc4-platforms.json) |
 | Independent implementation | Bouncy Castle 1.87 opened Protocol-Q envelopes, and Protocol-Q opened Bouncy Castle envelopes. Each Ubuntu wheel/source pairing passed 11 refusal checks. [Interop results](evidence/rc4-platforms.json) |
 | Public installation | Two fresh Windows environments followed the quickstart. A changed envelope produced no plaintext, and retrying preserved the existing destination. [Install receipt](evidence/rc4-public-install.json) |
+
+**This week's suites, layouts and engines.** One script, [tools/qualify_lane32.py](tools/qualify_lane32.py), runs every suite, layout, engine pairing and refusal control and writes a signed evidence file. On Linux with OpenSSL 4.1.1, 174 of 357 cells pass: every Protocol-Q to Protocol-Q cell, on both engines. The other 183 are Bouncy Castle cells and have not run, because the peer for cnsa2 and slh192 has been written and never compiled. macOS and Windows have not run either. Public fixed vectors for slh192 and the pre-shared key layer ship with a published test key, so anyone can open them. [Linux evidence](evidence/lane32.linux-x86_64.json) · [Vectors](fixtures/) · [Plan](prereg/lane32.md) · [Run it on another host](tests/interop/README.md)
 
 Native macOS qualification and an independent two-person exchange on separate machines remain open. [Replay RC4 on another host](release/replay-rc4.md) · [Release status and checksums](RELEASE.md)
 
