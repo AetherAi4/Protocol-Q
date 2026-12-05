@@ -42,3 +42,13 @@ python tests/interop/suite_matrix.py --require-all --openssl "$PROTOCOL_Q_OPENSS
 ```
 
 On Windows, join the classpath with `;`. The run exits zero only when every cell ran and passed. `CmsPeer` takes an optional seventh argument, `v1` or `cnsa2`. The product exchange in `qualify.py` stays on v1 until Atlas and Predator accept cnsa2.
+
+## Lane 32 qualification
+
+`tools/qualify_lane32.py` is the one script for this lane. It runs the whole test suite, then the matrix in [prereg/lane32.md](../../prereg/lane32.md): suites v1, cnsa2 and slh192; layouts v1, v2 and v2-psk; Protocol-Q on both engines and the Bouncy Castle peer `CmsPeerSuites.java`, as sealer and as opener. Then it opens the public fixed vectors and checks the RFC 9814 digest pin. It compiles the peer itself and refuses JARs whose SHA-256 differs from `evidence/cms-interop.json`.
+
+```sh
+python tools/qualify_lane32.py --openssl "$PROTOCOL_Q_OPENSSL" --sha256 "$PROTOCOL_Q_OPENSSL_SHA256" --bc-dir "$BC_DIR"
+```
+
+PowerShell takes the same arguments: `python tools\qualify_lane32.py --openssl $env:PROTOCOL_Q_OPENSSL --sha256 $env:PROTOCOL_Q_OPENSSL_SHA256 --bc-dir $env:BC_DIR`. It needs Python with this package's test extras, a JDK (`javac` and `java` on PATH) and OpenSSL 4.1.1. The result is `evidence/lane32.<os>-<arch>.json` and a detached Ed25519 + ML-DSA-65 signature. Check it with `python tools/evidence_sig.py verify FILE`.

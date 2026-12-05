@@ -1,0 +1,26 @@
+{
+  "kind": "envelope",
+  "profile": "protocol-q",
+  "suite": "slh192",
+  "layout": "v2",
+  "warning": "PUBLISHED TEST KEYS. Every private key and pre-shared key in this folder is public. Never use them for anything but this vector.",
+  "payload_hex": "50726f746f636f6c2d51207075626c696320666978656420766563746f722c204c616e652033322e0a416e796f6e65206d6179206f70656e2074686973207769746820746865207075626c69736865642074657374206b65792e0a",
+  "payload_sha256": "24f8581795e5b7d616933b8710a6ec34f731fc00e2a1de07c14c45f6fd8f4e7b",
+  "sender_pin": "edd870780a015a03db61eae9ffa3216bdce9ba1c48d919f6e7899b8869c18564",
+  "recipient_pin": "cb18ecab82d5b945d2c5b579d270fce0ff9e91e06941437e6a2bd48654be1045",
+  "files": {
+    "envelope": "envelope.der",
+    "sender_cert": "sender-cert.pem",
+    "recipient_cert": "recipient-cert.pem",
+    "recipient_key": "recipient-key.TEST-ONLY.pem"
+  },
+  "sha256": {
+    "envelope": "5aae6a6b388eba4ca4db7a8eaa953493ecc9bf752dea29cb00981b6db6f7c76a",
+    "sender_cert": "7119796eef5a2bd86ce4a7ff29e1921a344da5eb1af578120548ed993a3d5e52",
+    "recipient_cert": "de3d60e8f053ffa9303885724caf08c966f3050b548b62905d65a81b3f6a2fff",
+    "recipient_key": "884fb23eaf21364451a3f900b782db18e0f49ff23692f12c0496f8196d3389fd"
+  },
+  "generator_openssl": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "generator_openssl_sha256": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da",
+  "scope": "Generated public fixture (Lane 32). Open it with the published recipient key and compare the recovered bytes to payload_hex. The sender's private key was discarded."
+}

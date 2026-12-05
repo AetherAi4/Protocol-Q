@@ -5,3 +5,4 @@
 *.md text eol=lf
 *.json text eol=lf
 protocol_q/bip39-english.txt text eol=lf
+*.bin binary
