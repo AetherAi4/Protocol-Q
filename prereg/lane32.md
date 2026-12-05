@@ -84,3 +84,37 @@ Out of scope: making the native engine the default. That waits for a green matri
 ## Amendments
 
 (none)
+
+## Results so far (2026-12-05)
+
+Full record: [evidence/lane32.linux-x86_64.json](../evidence/lane32.linux-x86_64.json), with its signature. Every Linux figure below is MEASURED on one Linux x86_64 cloud workspace: Python 3.13.18, `cryptography` 50.0.1, OpenSSL 4.1.1 from the pinned conda-forge package (executable SHA-256 `f0f44552…09da`, the same binary as `evidence/suite-matrix.linux-openssl-4.1.1.json`), commit `3abe385`.
+
+| Item | Linux | macOS | Windows | Label |
+| --- | --- | --- | --- | --- |
+| Matrix cells passing | 174 / 357 | not run | not run | MEASURED / BUILT, NOT RUN |
+| Protocol-Q openers (`pq-openssl` 96/153, `pq-native` 78/117) | every Protocol-Q↔Protocol-Q cell passes | | | MEASURED |
+| Bouncy Castle cells (183) | 0, not run | | | BUILT, NOT RUN |
+| Public fixed vectors, Protocol-Q openers | 9 / 9 | | | MEASURED |
+| Fixed vectors and key-layer answers, Bouncy Castle | not run | | | BUILT, NOT RUN |
+| RFC 9814 digest check | pass | | | REFERENCE + MEASURED |
+| Full test suite | 210 passed, 6 skipped, 0 failed | | | MEASURED |
+
+**Why the Bouncy Castle cells did not run.** This workspace's network policy refuses Maven Central and bouncycastle.org, so the three 1.87 JARs whose digests are recorded in `evidence/cms-interop.json` could not be fetched. Lane 20 hit the same wall. `tests/interop/CmsPeerSuites.java` is written and wired into the script, but it has not been compiled against 1.87. Its first compile on a host that has the JARs is part of the next run. Until then it is BUILT, NOT RUN, and every cell it owns counts as not passing.
+
+**Same suite on a CRLF checkout.** A clone made with `core.autocrlf=true` (Git for Windows' default), on the same Linux host, gave the same full-suite result: 210 passed, 6 skipped. `.gitattributes` already pins `*.pem`, `*.json` and `*.py` to LF. This lane adds `*.bin binary` for the published pre-shared key. MEASURED (simulation, not Windows).
+
+### RFC 9814 digest table
+
+REFERENCE: RFC 9814 (July 2025), section 4, "Signed-Data Conventions", under `digestAlgorithm`. The table lists `id-slh-dsa-sha2-192s` with SHA-512. `id-slh-dsa-sha2-192s` is 2.16.840.1.101.3.4.3.22 (RFC 9814 §3). SHA-512 is 2.16.840.1.101.3.4.2.3 (RFC 5754 §2.4). The `slh192` entry in `protocol_q/provider.py` pins exactly that pair, and both OpenSSL-sealed layouts were measured carrying SHA-512.
+
+Where the suite differs from the RFC:
+
+- **Stricter.** With signed attributes present, the RFC requires a hash that produces at least twice the size of the SLH-DSA tree hash. The table lists the hash every implementation MUST support for each set. For the 192-bit sets, SHA-384 also meets the twice-the-size rule. `slh192` accepts SHA-512 only, so an envelope another implementation signs with SHA-384 is refused even though the RFC allows it.
+- **Stricter.** The RFC says the digest AlgorithmIdentifier SHOULD NOT carry parameters. Protocol-Q refuses parameters outright.
+- **Not applicable.** The RFC lets signers use SHA-256 when signed attributes are absent. Protocol-Q always signs attributes, and the v2 layout requires them.
+
+The code comment in `provider.py` ("RFC 9814 §4 pairs the 192-bit SHA-2 sets with SHA-512") is accurate to the table. No mismatch.
+
+### Findings
+
+None yet on the Protocol-Q side of the matrix. Bouncy Castle findings, if any, will be filed after the first run that has the JARs.

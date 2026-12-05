@@ -1,0 +1,4956 @@
+{
+ "schema": "aether.lane32-qualification/v1",
+ "repository": "AetherAi4/Protocol-Q",
+ "subject": "protocol-q",
+ "label": "MEASURED",
+ "commit": "3abe385467715032288c293e3129340abf9b9e8d",
+ "worktree_clean": true,
+ "started_utc": "2026-12-05T00:21:54Z",
+ "seconds": 40.9,
+ "host": {
+  "os": "linux",
+  "arch": "x86_64",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "cryptography": "50.0.1"
+ },
+ "openssl": {
+  "version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
+  "sha256": "f0f4455234f31bafcd8403268be265004859d2aa3ac9795d886680d6811809da"
+ },
+ "java": "not used",
+ "bouncy_castle": "not run: no --bc-dir",
+ "signer": {
+  "key_kind": "ephemeral",
+  "key_set_sha256": "bb9b9d9f471526def48e486c409bb8b5239fe64832d8ab28cbca87535f0faf1a"
+ },
+ "pytest": {
+  "exit": 0,
+  "seconds": 29.9,
+  "tail": [
+   "",
+   "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+   "210 passed, 6 skipped, 1 warning in 29.49s"
+  ],
+  "tests": 216,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 6,
+  "failed": []
+ },
+ "metric": {
+  "os": "linux",
+  "cells_defined": 357,
+  "cells_passed": 174,
+  "by_opener": {
+   "pq-openssl": [
+    96,
+    153
+   ],
+   "pq-native": [
+    78,
+    117
+   ],
+   "bc": [
+    0,
+    87
+   ]
+  }
+ },
+ "rfc9814": {
+  "reference": "RFC 9814 section 4 (Signed-Data Conventions), digestAlgorithm: the table lists id-slh-dsa-sha2-192s with SHA-512; with signed attributes present the hash MUST produce at least twice the SLH-DSA tree hash size. OID for SHA-512: RFC 5754 section 2.4.",
+  "suite_signature_oid": "2.16.840.1.101.3.4.3.22",
+  "suite_digest_oid": "2.16.840.1.101.3.4.2.3",
+  "pin_matches_table": true,
+  "measured_digest_by_sealer": {
+   "pq-openssl/v1": "2.16.840.1.101.3.4.2.3",
+   "pq-openssl/v2": "2.16.840.1.101.3.4.2.3"
+  },
+  "bc_default_digest_by_suite": {},
+  "status": "pass"
+ },
+ "vectors": [
+  {
+   "vector": "protocol-q-slh192-v1",
+   "opener": "pq-openssl",
+   "status": "pass"
+  },
+  {
+   "vector": "protocol-q-slh192-v2",
+   "opener": "pq-openssl",
+   "status": "pass"
+  },
+  {
+   "vector": "protocol-q-psk-v2",
+   "opener": "pq-openssl",
+   "status": "pass"
+  },
+  {
+   "vector": "protocol-q-psk-v2",
+   "opener": "pq-native",
+   "status": "pass"
+  },
+  {
+   "vector": "psk-layer-kat.json/empty-file",
+   "opener": "pq",
+   "status": "pass"
+  },
+  {
+   "vector": "psk-layer-kat.json/short",
+   "opener": "pq",
+   "status": "pass"
+  },
+  {
+   "vector": "psk-layer-kat.json/max-key-1024",
+   "opener": "pq",
+   "status": "pass"
+  },
+  {
+   "vector": "psk-layer-kat.json/binary-4096",
+   "opener": "pq",
+   "status": "pass"
+  },
+  {
+   "vector": "psk-layer-kat.json/pins-swapped",
+   "opener": "pq",
+   "status": "pass"
+  }
+ ],
+ "failures": [
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  }
+ ],
+ "cells": [
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n4067B40EDB7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-65 digest_verify:\n4067B40EDB7F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n4067B40EDB7F0000:er"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n400739CF2E7F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n402754C3DF7F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n4097207D5F7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-65 digest_verify:\n4097207D5F7F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n4097207D5F7F0000:er"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n4087EB65AC7F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n4057D299117F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n40A71250887F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-65 digest_verify:\n40A71250887F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n40A71250887F0000:er"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n40A7F6B2897F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n409779C5437F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n4027A605357F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-65 digest_verify:\n4027A605357F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n4027A605357F0000:er"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n40471AB8807F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n406720330E7F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n40579E390C7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-65 digest_verify:\n40579E390C7F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n40579E390C7F0000:er"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n40D7CC7FDA7F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n40A77D08617F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "pass",
+   "detail": "PskError: Pre-shared key does not open this envelope"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has a pre-shared key layer; pass --psk-file"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has no pre-shared key layer; refusing to open it as if it had one"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_psk",
+   "status": "pass",
+   "detail": "PskError: Pre-shared key does not open this envelope"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "missing_psk",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has a pre-shared key layer; pass --psk-file"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "psk_on_plain",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has no pre-shared key layer; refusing to open it as if it had one"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n40F78C1C4E7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-65 digest_verify:\n40F78C1C4E7F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n40F78C1C4E7F0000:er"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n40F71ACE5C7F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n4077E30D0F7F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "pass",
+   "detail": "PskError: Pre-shared key does not open this envelope"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has a pre-shared key layer; pass --psk-file"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has no pre-shared key layer; refusing to open it as if it had one"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite v1 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_psk",
+   "status": "pass",
+   "detail": "PskError: Pre-shared key does not open this envelope"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "missing_psk",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has a pre-shared key layer; pass --psk-file"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "psk_on_plain",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has no pre-shared key layer; refusing to open it as if it had one"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "v1",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n40C77EEECE7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-87 digest_verify:\n40C77EEECE7F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n40C77EEECE7F0000:er"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n40A7F30F797F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n40978B1CC87F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n40B7402EE07F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-87 digest_verify:\n40B7402EE07F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n40B7402EE07F0000:er"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n4077DDC58E7F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n40E7B19AB17F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n4067D655317F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-87 digest_verify:\n4067D655317F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n4067D655317F0000:er"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n4077C6EC627F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n408774B0427F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n40B759A5A47F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-87 digest_verify:\n40B759A5A47F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n40B759A5A47F0000:er"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n40E74EC57B7F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n400765ED277F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n40F71710437F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-87 digest_verify:\n40F71710437F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n40F71710437F0000:er"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n40E708F8F67F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n40C7EF54287F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "pass",
+   "detail": "PskError: Pre-shared key does not open this envelope"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has a pre-shared key layer; pass --psk-file"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has no pre-shared key layer; refusing to open it as if it had one"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "wrong_psk",
+   "status": "pass",
+   "detail": "PskError: Pre-shared key does not open this envelope"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "missing_psk",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has a pre-shared key layer; pass --psk-file"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "psk_on_plain",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has no pre-shared key layer; refusing to open it as if it had one"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n4047BA65727F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-87 digest_verify:\n4047BA65727F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib:crypto/asn1/a_verify.c:204:\n4047BA65727F0000:er"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n40A79EA3D67F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n404713AAA67F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "pass",
+   "detail": "PskError: Pre-shared key does not open this envelope"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has a pre-shared key layer; pass --psk-file"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has no pre-shared key layer; refusing to open it as if it had one"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidSignature)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "NativeRefusal: Native backend refused the input (InvalidTag)"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "NativeRefusal: Recipient key does not match the recipient certificate"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: cnsa2 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "wrong_psk",
+   "status": "pass",
+   "detail": "PskError: Pre-shared key does not open this envelope"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "missing_psk",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has a pre-shared key layer; pass --psk-file"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "psk_on_plain",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has no pre-shared key layer; refusing to open it as if it had one"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "cnsa2",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n40572E53F57F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:SLH-DSA-SHA2-192s digest_verify:OpenSSL SLH-DSA-SHA2-192s implementation\n40572E53F57F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n40D7F0A4C57F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n40D7AD653F7F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: slh192 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 needs --backend openssl: the native engine cannot check SLH-DSA-SHA2-192s signatures yet"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "refused_by_name",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 needs --backend openssl: the native engine cannot check SLH-DSA-SHA2-192s signatures yet"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 needs --backend openssl: the native engine cannot check SLH-DSA-SHA2-192s signatures yet"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v1",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n4047A0BFE67F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:SLH-DSA-SHA2-192s digest_verify:OpenSSL SLH-DSA-SHA2-192s implementation\n4047A0BFE67F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n405744606E7F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n4087CE359D7F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: slh192 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 needs --backend openssl: the native engine cannot check SLH-DSA-SHA2-192s signatures yet"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "refused_by_name",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 needs --backend openssl: the native engine cannot check SLH-DSA-SHA2-192s signatures yet"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 needs --backend openssl: the native engine cannot check SLH-DSA-SHA2-192s signatures yet"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "pass"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "pass",
+   "detail": "RuntimeError: CMS Verification failure\n4037E94D0E7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:SLH-DSA-SHA2-192s digest_verify:OpenSSL SLH-DSA-SHA2-192s implementation\n4037E94D0E7F0000:error:06880006:asn1 encoding routines:item_verify:EVP lib"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS structure\n4027F619C47F0000:error:1C800064:Provider routines:gcm_cipher_internal:bad decrypt:providers/implementations/ciphers/ciphercommon_gcm.c:503:"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "pass",
+   "detail": "RuntimeError: Error decrypting CMS using private key\n40D753C6DD7F0000:error:1C800066:Provider routines:aes_wrap_cipher_internal:cipher operation failed:providers/implementations/ciphers/cipher_aes_wrp.c:226:"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "pass",
+   "detail": "ProfileMismatch: slh192 signed-attribute digest does not match the suite"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 is below the required minimum cnsa2"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "pass",
+   "detail": "PskError: Pre-shared key does not open this envelope"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has a pre-shared key layer; pass --psk-file"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "pass",
+   "detail": "ProfileMismatch: This envelope has no pre-shared key layer; refusing to open it as if it had one"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 needs --backend openssl: the native engine cannot check SLH-DSA-SHA2-192s signatures yet"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-openssl",
+   "opener": "bc",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-openssl",
+   "control": "refused_by_name",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 needs --backend openssl: the native engine cannot check SLH-DSA-SHA2-192s signatures yet"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "pass",
+   "detail": "ProfileMismatch: Suite slh192 needs --backend openssl: the native engine cannot check SLH-DSA-SHA2-192s signatures yet"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "pq-native",
+   "opener": "bc",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "round_trip",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "changed_signature",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "resigned_damaged_tag",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_recipient_key",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_digest",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "below_floor",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "wrong_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "missing_psk",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-openssl",
+   "control": "psk_on_plain",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  },
+  {
+   "suite": "slh192",
+   "layout": "v2-psk",
+   "sealer": "bc",
+   "opener": "pq-native",
+   "control": "refused_by_name",
+   "status": "FAIL",
+   "detail": "not run: no Bouncy Castle classpath on this host"
+  }
+ ]
+}
