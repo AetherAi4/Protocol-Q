@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 from .backend import OpenSSLBackend
-from . import identity, psk
+from . import fpwords, identity, psk
 from .delivery import deliver_file
 from .identity import (enroll, fingerprint, format_fingerprint, keygen, operation_files,
                        peer_for_transfer, single_cert)
@@ -38,7 +38,8 @@ def add_commands(commands, *, require_pins=True):
         peer = "--to" if action == "seal" else "--from"
         command.add_argument(peer, dest="peer", metavar="NAME|FILE.pem",
                              help="Enrolled peer name, or their .pem together with --expect")
-        command.add_argument("--expect", help="Peer fingerprint, confirmed with them (required with a .pem)")
+        command.add_argument("--expect", help="Peer fingerprint, confirmed with them (required with a .pem): "
+                                                "64 hex digits, the 25 words, or the QR payload")
         command.add_argument("--cert", type=Path, help="Your identity .pem (default: the --key path with .pem)")
         command.add_argument("--sender-cert", type=Path)
         command.add_argument("--recipient-cert", type=Path)
@@ -71,11 +72,16 @@ def add_commands(commands, *, require_pins=True):
 
     fp = commands.add_parser("fingerprint", help="Show the fingerprint to read aloud for an identity .pem")
     fp.add_argument("pem", type=Path)
+    fp.add_argument("--words", action="store_true",
+                    help="Also show the fingerprint as 25 words (the last word is a checksum)")
+    fp.add_argument("--qr", action="store_true",
+                    help='Print a QR code of the fingerprint first (needs: pip install "aether-protocol-q[qr]")')
     _openssl_for_checks(fp)
 
     en = commands.add_parser("enroll", help="Trust a peer's .pem, only if its fingerprint matches")
     en.add_argument("pem", type=Path)
-    en.add_argument("--expect", required=True, help="The fingerprint the peer read to you")
+    en.add_argument("--expect", required=True,
+                    help="The fingerprint the peer read to you: 64 hex digits, the 25 words, or the QR payload")
     en.add_argument("--name", help="Peer name (default: the file name without .pem)")
     _openssl_for_checks(en)
 
@@ -165,8 +171,15 @@ def identity_command(args):
     if args.openssl:
         identity.use_provider(Provider(args.openssl, args.sha256))
     if args.command == "fingerprint":
-        return {"operation": "fingerprint", "backend": "none", "file": str(args.pem),
-                "fingerprint": format_fingerprint(fingerprint(args.pem))}
+        digest = fingerprint(args.pem)
+        result = {"operation": "fingerprint", "backend": "none", "file": str(args.pem),
+                  "fingerprint": format_fingerprint(digest)}
+        if args.words:
+            result["words"] = fpwords.format_words(fpwords.to_words(digest))
+        if args.qr:
+            print(fpwords.terminal_qr(digest))
+            result["qr_payload"] = fpwords.qr_payload(digest)
+        return result
     name, target = enroll(args.pem, args.expect, args.name)
     return {"operation": "enroll", "backend": "none", "peer": name, "stored": str(target),
             "fingerprint": format_fingerprint(fingerprint(target))}

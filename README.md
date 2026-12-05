@@ -52,6 +52,21 @@ For a second, stronger option, `--suite cnsa2` uses the CNSA 2.0 parameter sets 
 
 </details>
 
+## Fingerprints as words or a QR code
+
+Reading the fingerprint to the other person is the one step only people can do, so it should be hard to get wrong. Two other ways to show the same fingerprint:
+
+```sh
+protocol-q fingerprint bob.pem --words   # 25 words, read in five groups of five
+protocol-q fingerprint bob.pem --qr      # a QR code in the terminal (pip install "aether-protocol-q[qr]")
+```
+
+The words come from the published [BIP-39 English list](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt) (2048 words, MIT), unchanged. Twenty-four words carry the 256-bit fingerprint and the 25th is a checksum. The checksum is built so that one wrong word anywhere, or two different words trading places, is always refused, and nothing is enrolled. This is a property of the construction, and the tests try every single-word change and every swap for sample fingerprints (MEASURED). There is no guessing at a misheard word. The words are not a wallet seed.
+
+`--expect` on `seal`, `open` and `enroll` takes the hex, the words or the scanned QR text. Every form decodes to the full 32 bytes before it is compared, and the stored value is still the 64-digit hex. Nothing shorter than the whole fingerprint is ever compared.
+
+Whether people make fewer mistakes reading words than hex is NOT RUN: it needs two people. [`tools/readaloud_trial.py`](tools/readaloud_trial.py) runs the 20-trial test. [What was tested, and how](prereg/fingerprint-words.md)
+
 ## Two separate choices: suite and layout
 
 `--suite` picks the algorithms. The default suite, `v1`, uses ML-KEM-768 and ML-DSA-65, which are NIST security category 3. They are not the CNSA 2.0 parameter sets, and `protocol-q inventory` will say so if you run it on this repository's own v1 fixture. `--suite cnsa2` uses ML-KEM-1024 and ML-DSA-87, which are.
