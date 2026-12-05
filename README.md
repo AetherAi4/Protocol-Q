@@ -4,7 +4,9 @@
 
 Protocol-Q lets you send a signed, encrypted file to one recipient. They use their private key to open it and their pinned sender certificate to verify who signed the encrypted envelope. Both commands run locally.
 
-**[Send your first file](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)** · [Download the RC4 preview](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [GitHub Marketplace](https://github.com/marketplace/actions/protocol-q-key-and-certificate-inventory) · [Test results](#what-we-tested)
+**[Scan repository keys and certificates](#scan-your-repository-with-github-actions)** · **[Send your first encrypted file](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)** · [GitHub Marketplace](https://github.com/marketplace/actions/protocol-q-key-and-certificate-inventory) · [Test results](#what-we-tested)
+
+Protocol-Q also inventories checked-in keys and certificates for post-quantum migration planning. Run it in GitHub Actions to review the algorithms it finds and download a SARIF report.
 
 ## Try the CLI
 
@@ -145,6 +147,21 @@ This is a file inventory. It can't see TLS configuration, hardware security modu
 
 The lists come from NSA's own documents, not summaries: advisory PP-22-1338 and the CNSA 2.0 FAQ (October 2026). Every entry in [`rules/cnsa.json`](rules/cnsa.json) cites its document and page. The rules file's version and SHA-256 appear in every report. [Ground truth and fixtures](fixtures/inventory/) · [Preregistration](prereg/inventory.md)
 
+### Try a scan on public fixtures
+
+Run these commands from a checkout in an activated virtual environment.
+
+```sh
+python -m pip install ".[inventory]"
+protocol-q inventory fixtures/inventory
+```
+
+| Public fixture | Example result |
+| --- | --- |
+| `certs/mldsa87-root.pem` | ML-DSA-87 public key in CNSA 2.0 |
+| `certs/mlkem1024-leaf.pem` | ML-KEM-1024 public key in CNSA 2.0 |
+| `keys/p384.encrypted-pkcs8.pem` | Encrypted, not inspected |
+
 ### Scan your repository with GitHub Actions
 
 Get [Protocol-Q Key and Certificate Inventory on GitHub Marketplace](https://github.com/marketplace/actions/protocol-q-key-and-certificate-inventory). Add this workflow as `.github/workflows/crypto-inventory.yml` and run **Key and certificate inventory** from the Actions tab. It shows algorithm classifications in the job summary and saves a SARIF report as a workflow artifact.
@@ -171,7 +188,7 @@ jobs:
 
 On repositories with GitHub code scanning enabled, set `upload: 'true'` and grant the job `security-events: write` to see findings under **Security → Code scanning**. The report includes file paths and algorithm classifications. Set `path` to limit the scan to a folder. After reviewing the report, you can opt into `fail-on: outside` to fail the job on an algorithm outside both NSA lists.
 
-If Protocol-Q helps with your migration planning, star the repository to keep it handy. [Report an inventory gap or request support for a key format in Discussions](https://github.com/AetherAi4/Protocol-Q/discussions/12).
+If Protocol-Q helps with your migration planning, star the repository to keep it handy. [Report an inventory gap or request support for a key format in Discussions](https://github.com/AetherAi4/Protocol-Q/discussions/18).
 
 ## What we tested
 
