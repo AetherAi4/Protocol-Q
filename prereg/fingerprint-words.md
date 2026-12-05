@@ -68,4 +68,21 @@ Shorter "safety numbers", partial comparison, or any comparison of fewer than 25
 
 ## Results
 
-(not yet run)
+Host for everything MEASURED: one Linux x86_64 container, Python 3.13, `cryptography` 50.0.1, OpenSSL 4.1.1 from the pinned conda-forge package (`tests/posix_providers.py`). Tests: [tests/test_fingerprint_words.py](../tests/test_fingerprint_words.py).
+
+| # | Condition | Result | Label |
+| --- | --- | --- | --- |
+| 1 | Round trip | Words, QR payload and hex all decode to the original 32 bytes for 20,000 random digests and four edge cases, in every accepted spelling (spaces, `/` groups, hyphens, commas, upper case). The printed terminal QR, rebuilt into pixels from the characters themselves, scans with ZXing (`zxing-cpp` 3.2.1) to the exact payload for 202 of 202 digests. Not yet scanned with a phone camera off a real screen. | MEASURED, NOT RUN (phone) |
+| 2 | Wrong word refused | Every single-word substitution, 25 × 2047 = 51,175 per digest, refused by the words decoder for five sample digests: 0 passed. Through `enroll`, three substitutions at each of the 25 positions and every swap were refused with "Nothing was enrolled", and the peers folder stayed empty. | MEASURED |
+| 3 | Swap refused | Every swap of two positions holding different words refused for five sample digests (300 pairs each for the random samples). Control: with every checksum weight set to 1 the swap and CLI tests fail (7 failures), so the tests do detect a checksum that misses swaps. | MEASURED |
+| 4 | Distinct digests, distinct words | 20,000 random pairs, no collision. The mapping is one-to-one because decode inverts encode exactly. | MEASURED |
+| 5 | No truncation | `from_words`, `from_qr_payload` and `parse` each check for exactly 32 bytes; `normalize_fingerprint` checks again before returning hex; a test asserts the stored peer value is 32 bytes for every form. The digest is never sliced. The only slicing in the change is display grouping, the QR prefix, and the 24 data words ahead of the checksum. | MEASURED |
+| 6 | Nothing else moves | Full suite with the pinned OpenSSL: 233 passed, 6 skipped (the Bouncy Castle cells: this host can't reach Maven Central). Default `fingerprint` output has the same four fields and hex as before. | MEASURED, NOT RUN (BC) |
+
+**Metric: read-aloud errors, hex against words. NOT RUN.** This needs two people. `tools/readaloud_trial.py` is ready, and a scripted session in the tests checks that it scores correctly. Until it runs, the quickstart keeps hex as the main path and only mentions words.
+
+**Choices made along the way**
+
+- *QR is an optional extra.* `segno` installs only with `[qr]`, so the core dependency set is unchanged. A plain install still accepts the QR payload in `--expect`; only drawing the code needs the extra. `segno` and `zxing-cpp` were added to the `test` extra.
+- *`--qr` output.* The code goes to stdout first, then the usual JSON line, which also carries `qr_payload`. The rest of the CLI prints JSON only, so scripts should read the last line.
+- *Keygen is unchanged.* It still prints hex only. The quickstart points to `fingerprint --words`.
