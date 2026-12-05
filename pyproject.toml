@@ -13,13 +13,15 @@ dependencies = ["pyasn1>=0.6.5,<0.7", "pyasn1-alt-modules>=0.4.10,<0.5", "crypto
 
 [project.optional-dependencies]
 ibm = ["qiskit>=2.3.1,<3", "qiskit-ibm-runtime>=0.45,<1", "qiskit-aer>=0.17,<1"]
-test = ["pytest>=8", "hypothesis>=6.100"]
+test = ["pytest>=8", "hypothesis>=6.100", "segno>=1.6,<2", "zxing-cpp>=2.2"]
 inventory = ["cryptography>=50.0.0,<52"]
+# Only for printing `fingerprint --qr`. Reading a QR payload in --expect needs nothing extra.
+qr = ["segno>=1.6,<2"]
 
 [project.scripts]
 protocol-q = "protocol_q.__main__:main"
 
 [tool.setuptools]
 packages = ["protocol_q"]
-package-data = {protocol_q = ["cnsa.json"]}
+package-data = {protocol_q = ["cnsa.json", "bip39-english.txt"]}
 license-files = ["LICENSES/*.txt"]

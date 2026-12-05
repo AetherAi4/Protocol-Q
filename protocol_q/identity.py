@@ -67,10 +67,16 @@ def _check_name(name):
 
 
 def normalize_fingerprint(text: str) -> str:
-    cleaned = re.sub(r"[\s:]", "", text).lower()
-    if not re.fullmatch(r"[0-9a-f]{64}", cleaned):
-        raise IdentityError("A fingerprint is 64 hex digits (spaces and colons are ignored)")
-    return cleaned
+    """The 64 lowercase hex digits for a fingerprint given as hex, 25 words or a QR payload.
+    Every form decodes to the full 32-byte digest; nothing shorter is ever compared."""
+    from .fpwords import DIGEST_BYTES, FingerprintFormError, parse
+    try:
+        digest = parse(text)
+    except FingerprintFormError as exc:
+        raise IdentityError(str(exc)) from exc
+    if len(digest) != DIGEST_BYTES:
+        raise IdentityError("A fingerprint must decode to exactly 32 bytes")
+    return digest.hex()
 
 
 def format_fingerprint(hexdigest: str) -> str:
@@ -316,7 +322,10 @@ def _keygen_openssl(name, provider, suite="v1"):
 
 def enroll(bundle: Path, expected: str, name: str | None = None) -> tuple[str, Path]:
     """Store a peer only if its fingerprint matches what the person read aloud. No other path in."""
-    expected = normalize_fingerprint(expected)
+    try:
+        expected = normalize_fingerprint(expected)
+    except IdentityError as exc:
+        raise IdentityError(f"{exc} Nothing was enrolled.") from exc
     actual = fingerprint(bundle)
     if not hmac.compare_digest(actual, expected):
         raise IdentityError("Fingerprint mismatch: nothing was enrolled. Re-check it with the other person.")
