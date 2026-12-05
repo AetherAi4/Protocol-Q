@@ -4,7 +4,7 @@
 
 Protocol-Q lets you send a signed, encrypted file to one recipient. They use their private key to open it and their pinned sender certificate to verify who signed the encrypted envelope. Both commands run locally.
 
-**[Send your first file](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)** · [Download the RC4 preview](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [Scan your repository in GitHub Actions](#scan-your-repository-with-github-actions) · [Test results](#what-we-tested)
+**[Send your first file](https://github.com/AetherAi4/Protocol-Q/blob/v0.1.0rc4/README.md)** · [Download the RC4 preview](https://github.com/AetherAi4/Protocol-Q/releases/tag/v0.1.0rc4) · [GitHub Marketplace](https://github.com/marketplace/actions/protocol-q-key-and-certificate-inventory) · [Test results](#what-we-tested)
 
 ## Try the CLI
 
@@ -147,7 +147,7 @@ The lists come from NSA's own documents, not summaries: advisory PP-22-1338 and 
 
 ### Scan your repository with GitHub Actions
 
-Add this workflow as `.github/workflows/crypto-inventory.yml` and run **Key and certificate inventory** from the Actions tab. It shows algorithm classifications in the job summary and saves a SARIF report as a workflow artifact.
+Get [Protocol-Q Key and Certificate Inventory on GitHub Marketplace](https://github.com/marketplace/actions/protocol-q-key-and-certificate-inventory). Add this workflow as `.github/workflows/crypto-inventory.yml` and run **Key and certificate inventory** from the Actions tab. It shows algorithm classifications in the job summary and saves a SARIF report as a workflow artifact.
 
 ```yaml
 name: Key and certificate inventory
@@ -159,7 +159,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: AetherAi4/Protocol-Q@5e5dec9e087b144757068e1092e5ca58aaadd269
+      - uses: AetherAi4/Protocol-Q@d6b1e57e53ef7a9943c8720297fed7294defc063 # inventory-v0.1.0
         with:
           upload: 'false'
       - uses: actions/upload-artifact@v4
@@ -171,7 +171,7 @@ jobs:
 
 On repositories with GitHub code scanning enabled, set `upload: 'true'` and grant the job `security-events: write` to see findings under **Security → Code scanning**. The report includes file paths and algorithm classifications. Set `path` to limit the scan to a folder. After reviewing the report, you can opt into `fail-on: outside` to fail the job on an algorithm outside both NSA lists.
 
-If Protocol-Q helps with your migration planning, star the repository to keep it handy. [Report an inventory gap or request support for a key format](https://github.com/AetherAi4/Protocol-Q/issues/new).
+If Protocol-Q helps with your migration planning, star the repository to keep it handy. [Report an inventory gap or request support for a key format in Discussions](https://github.com/AetherAi4/Protocol-Q/discussions/12).
 
 ## What we tested
 
