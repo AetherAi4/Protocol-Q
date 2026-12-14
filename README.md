@@ -147,6 +147,8 @@ protocol-q inventory path/to/repo --sarif --output inventory.sarif
 
 A certificate gets two answers, one for its public key and one for the signature that issued it. A signature counts as on a list only when the scheme, the hash and the signer's key are all on that same list. If the issuing certificate isn't in the scanned folder and the answer depends on it, the tool says "not determined" rather than guessing. Encrypted keys and password-protected keystores are listed as `encrypted, not inspected`. Files that look like keys but don't parse are counted, not interpreted.
 
+[designed] Use [the optional migration report](docs/legacy-inventory.md) to locate classical keys and certificate signatures, including algorithms on the interim list. Run `protocol-q inventory path/to/repo --legacy-sarif` to write SARIF to stdout.
+
 This is a file inventory. It can't see TLS configuration, hardware security modules or cloud key services. Being outside a list says which list an algorithm is on, nothing more.
 
 The lists come from NSA's own documents, not summaries: advisory PP-22-1338 and the CNSA 2.0 FAQ (October 2026). Every entry in [`rules/cnsa.json`](rules/cnsa.json) cites its document and page. The rules file's version and SHA-256 appear in every report. [Ground truth and fixtures](fixtures/inventory/) · [Preregistration](prereg/inventory.md)

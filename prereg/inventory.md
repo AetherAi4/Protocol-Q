@@ -131,3 +131,12 @@ Added after the first code commit. The ground truth in `expected.json` was not e
    than undercounting.
 5. **OpenSSL `TRUSTED CERTIFICATE` blocks** are counted as unparseable: the
    `cryptography` package does not read that auxiliary form.
+6. **Opt-in Q06 migration report [designed].** The original CNSA floor and
+   ground truth remain in place. For migration planning, report classical
+   public keys and certificate signatures separately, regardless of suite
+   membership. Report inspection gaps without counting them as classical
+   matches. Add line locations for bundles and OpenSSH records, read public
+   entries in OpenSSH key lists and recognize protected record headers without
+   recovery. Bound the read and refuse I/O failures so an incomplete traversal
+   cannot silently produce a migration report. The additional tests were
+   written during development. They are not a new blind evaluation.

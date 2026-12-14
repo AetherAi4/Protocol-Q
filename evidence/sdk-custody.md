@@ -243,3 +243,41 @@ or independent release result is claimed.
 Final Linux regression with the provider environment above and PROTOCOL_Q_DOTNET=1,
 python -m pytest -q -rs, passed 327 with 12 skips and 2 warnings in 132.85 seconds.
 Skips were 6 live Windows DPAPI, 3 IBM/Qiskit, 2 Bouncy Castle and 1 SARIF schema.
+
+## Q06 — Legacy crypto inventory and SARIF, 2026-12-14
+
+[designed] Based on 63132f4. The [opt-in migration report](../docs/legacy-inventory.md)
+uses separate rules for classical subject keys, certificate signatures and
+inspection gaps. It preserves the existing CNSA classifier, profiles and
+Action defaults. Public OpenSSH entries are located by line. Protocol-Q
+password and DPAPI markers are reported without attempting recovery.
+The legacy gate returns 1 after a completed report with classical matches.
+A read error or destination collision refuses the report with status 2.
+
+[measured] [Local receipt](legacy-inventory.json) on Linux x86-64 with Python
+3.12.16, cryptography 50.0.0 and jsonschema 4.26.0. The local SARIF 2.1.0
+schema matched SchemaStore blob a84f8ed002a68052d25256f35a157ee944cc4e6a.
+The migration report passed Draft 7 validation with format checking.
+
+- python -m protocol_q inventory fixtures/inventory --legacy-sarif produced
+  33 classical key occurrences (24 distinct public keys), 15 certificate
+  signatures and 7 inspection gaps. Checkout and installed wheel output matched.
+- Built with pip wheel --no-deps --no-build-isolation --no-index, installed to
+  a separate directory with --no-index --no-deps, copied the two inventory test
+  files, synthetic corpus and rules, then unset PYTHONPATH. With the schema
+  configured, python -m pytest -q -rs tests passed 27 with 2 warnings.
+- python tools/score_inventory.py with a temporary receipt scored 50 correct,
+  0 misclassified. Compared stdout on the corpus against inventory.py from
+  63132f4 with the same rules. Table, --json and --sarif were byte identical.
+
+[open] Hosted SARIF display remains unverified. No results were uploaded.
+The [qualification](https://github.com/AetherAi4/Protocol-Q/actions/runs/49354568327)
+and [matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49354568322)
+for 63132f4 failed. The Q03 Windows rehearsal and non-Linux .NET checks
+remain open. Q09 hardware and cross-platform custody is next, followed by
+Q08 and Q10. No hardware or independent qualification claim.
+
+[measured] Final python -m pytest -q -rs with the pinned Q01 providers, the
+Q07 .NET SDK, PROTOCOL_Q_DOTNET=1 and PROTOCOL_Q_SARIF_SCHEMA set passed
+339 with 11 skips and 2 warnings in 102.33 seconds. Skips covered 6 Windows
+DPAPI, 3 IBM/Qiskit and 2 Bouncy Castle cases.
