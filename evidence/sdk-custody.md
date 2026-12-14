@@ -21,3 +21,28 @@ Export the script's provider variables and set PYTHONPATH to the checkout root f
 
 Next is Q03 Windows custody, followed by Q02, Q05, Q04, Q07, Q06, Q09, Q08 and Q10.
 Windows, hardware and independent offline qualification remain unverified.
+
+## Q03 — Windows custody preview, 2026-12-14
+
+[Migration and recovery instructions](../docs/windows-custody.md). Added opt-in
+CurrentUser protection for identities and PSKs, explicit LocalMachine scope, record
+pins, purpose binding and readback before publication. Recovery yields bytes.
+The existing CLI and SDK still use private key paths.
+
+Linux custody tests (python -m pytest -q -rs tests/test_custody.py) passed 8 and
+skipped 3 Windows-only cases. Policy tests used a process-local substitute. The
+ctypes contract test inspected buffer handling and flags with simulated calls.
+None of these establishes DPAPI operation or isolation between Windows accounts.
+
+GitHub reported failures for Q01 commit a387520 in [Windows qualification](https://github.com/AetherAi4/Protocol-Q/actions/runs/49290060310)
+and [native matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49290060542).
+Job steps were unavailable and the qualification log returned HTTP 404. Cause unknown.
+
+Remaining Q03 work includes live Windows PSK and identity recovery, a second-account
+CurrentUser refusal and approved machine-scope test, and integration of protected
+identities into delivery without persistent plaintext export. Keep slh192 custody
+unsupported until the provider-specific key checks are implemented and exercised.
+
+Combined Linux regression with the Q01 environment above, python -m pytest -q -rs,
+passed 269 with 9 skips (the same 6 optional cases plus 3 live Windows tests)
+and 2 warnings in 75.79 seconds.
