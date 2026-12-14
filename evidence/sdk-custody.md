@@ -329,3 +329,53 @@ Final python -m pytest -q -rs -W error::pytest.PytestUnraisableExceptionWarning
 with Q01 providers, Q07 .NET, the Q06 schema and SoftHSM enabled passed 352
 with 11 skips and 2 warnings in 117.84 seconds. Skips covered 6 live Windows
 DPAPI, 3 optional IBM/Qiskit and 2 Bouncy Castle cases.
+
+## Q08 — RFC 6238 operator authentication, 2026-12-14
+
+Based on 15c0c3c. [Opt-in Python gate and recovery model](../docs/operator-auth.md).
+Use one owner-controlled local SQLite authority per verifier. The gate consumes
+the step before the protected callback and refuses missing or mismatched state.
+The local policy defaults to eight digits, SHA-256, 30 seconds, current step only.
+It permits an explicit one-step delay and limits an operator to five failed
+code comparisons per server step. Enrollment consumes its proof. Revocation
+retires the seed. Password and token records bind a separate operator purpose.
+No delivery profiles, pins, CLI flags or authentication defaults changed.
+
+The database ID and authenticated operator rows do not prevent replay after
+restoring an older intact database or creating independent copies. Protect and
+serialize access to a single current database. On loss, retire the affected
+factors and provision fresh seeds. The application owns authorization and
+must route every protected call through the gate.
+
+Local Linux x86-64, CPython 3.12.16, SQLite 3.55.0, cryptography 50.0.0 and
+Q09's disposable SoftHSM configuration. Only public test vectors and transient
+fixture material were used.
+
+- python -m pytest -q tests/test_operator_auth.py tests/test_token_custody.py
+  passed 47 with one anyio warning. Included all 18 [RFC 6238 Appendix B](https://www.rfc-editor.org/rfc/rfc6238.html#appendix-B)
+  rows, rollover and rollback, counters past 32 bits, malformed digits, rate
+  limits, policy changes, tampered state, key rewrap, revocation during a prompt,
+  simulated commit failure and no signing output on refusal.
+- Built with pip wheel --no-deps --no-build-isolation --no-index and installed
+  separately using --no-index --no-deps. With PYTHONPATH unset the module
+  imported before adding the optional token dependencies. With them installed,
+  the same 47 tests passed against the installed wheel in 3.17 seconds.
+- Ten additional installed runs of test_concurrent_processes_and_restart each
+  started eight ready workers on one code. One callback wrote a marker and
+  exited immediately, seven attempts were denied, and a fresh process was denied.
+- The installed counter calculation matched cryptography HOTP on 6,000 cases.
+  Each hash and digit combination used steps 0, 1, 2^31-1, 2^31, 2^32-1, 2^32,
+  2^63-1 and 993 counters from Random(6238).randrange(2**63). This is a local
+  component comparison, not independent qualification.
+
+The prior [qualification](https://github.com/AetherAi4/Protocol-Q/actions/runs/49378825591)
+and [matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49378825669)
+for 15c0c3c failed. Live Windows DPAPI, physical token and second-OS checks
+remain open. Q10 is next. Build the offline candidate, SBOM and benchmarks
+separately from the pinned RC4 export. Independent Windows and Linux runs
+on the exact candidate artifacts are still required.
+
+Final python -m pytest -q -rs -W error::pytest.PytestUnraisableExceptionWarning
+with Q01 providers, Q07 .NET, the Q06 schema and Q09 SoftHSM enabled passed
+386 with 11 skips and 2 warnings in 103.51 seconds. Skips covered 6 live
+Windows DPAPI, 3 optional IBM/Qiskit and 2 Bouncy Castle cases.

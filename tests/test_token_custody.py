@@ -367,3 +367,25 @@ def test_rehearsal_same_host_only(tmp_path, tokens, monkeypatch, capsys):
     with pytest.raises(tc.TokenRefused):
         check.verify(tokens[1], path, digest)
     assert path.read_bytes().find(b"PRIVATE KEY") == -1
+
+
+def test_operator_seed_separate_from_psk(tmp_path, tokens, monkeypatch):
+    from protocol_q import operator_auth as auth
+
+    seed = (b"1234567890"*4)[:32]
+    path = tmp_path / "seed"
+    pin = auth.store_token_seed(seed, path, tokens[0])
+    ref = auth.TokenSeed(path, pin, tokens[0])
+    assert seed not in path.read_bytes()
+    with pytest.raises(tc.TokenRefused):
+        tc.TokenPSK(path, pin, replace(tokens[0], get_pin=never))._load()
+    store = auth.ReplayStore.create(tmp_path / "state")
+    operator = auth.Operator("alice", ref)
+    monkeypatch.setattr(auth, "_step", lambda: 1)
+    store.enroll(operator, "46119246")
+    new = tmp_path / "new"
+    replacement = auth.TokenSeed(new, ref.rewrap(new, tokens[1]), tokens[1])
+    with pytest.raises(auth.OperatorRefused):
+        store.run(replace(operator, get_seed=replacement), "46119246", never)
+    monkeypatch.setattr(auth, "_step", lambda: 1111111109 // 30)
+    assert store.run(replace(operator, get_seed=replacement), "68084774", lambda: True)
