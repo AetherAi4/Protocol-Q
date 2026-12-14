@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-14",
+  "scope": "Two local processes on one Linux x86-64 host using a disposable SoftHSM file store",
+  "hardware_attested": false,
+  "cross_platform_verified": false,
+  "provider": "SoftHSM 2.6.1-3",
+  "binding": "python-pkcs11 0.10.1",
+  "receipts": [
+    {
+      "fixture_sha256": "f235963f5b0bc3a1ad4cbb9ea2bec3c9ca8e6934f7066226339840184d873c91",
+      "hardware_attested": false,
+      "module_sha256": "f2c19104e9b4b52681f224e07ff35b02982cde2ddac5c5afc851e37262f753fd",
+      "phase": "prepare",
+      "platform": "Linux",
+      "python": "3.12.16",
+      "slot_policy": "SOFTWARE_TEST"
+    },
+    {
+      "fixture_sha256": "f235963f5b0bc3a1ad4cbb9ea2bec3c9ca8e6934f7066226339840184d873c91",
+      "hardware_attested": false,
+      "module_sha256": "f2c19104e9b4b52681f224e07ff35b02982cde2ddac5c5afc851e37262f753fd",
+      "phase": "verify",
+      "platform": "Linux",
+      "python": "3.12.16",
+      "slot_policy": "SOFTWARE_TEST"
+    }
+  ]
+}

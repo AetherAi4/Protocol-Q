@@ -12,7 +12,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
-from . import custody, identity, passwords, psk
+from . import custody, identity, passwords, psk, token_custody
 
 
 class KeyRefused(custody.CustodyRefused):
@@ -142,5 +142,5 @@ class PasswordPSK(_PasswordRecord):
 
 
 # Keep the allowlist shared by the SDK and low-level pin checks.
-IdentityRef = custody.ProtectedIdentity | PasswordIdentity
-PSKRef = custody.ProtectedPSK | PasswordPSK
+IdentityRef = custody.ProtectedIdentity | PasswordIdentity | token_custody.TokenIdentity
+PSKRef = custody.ProtectedPSK | PasswordPSK | token_custody.TokenPSK

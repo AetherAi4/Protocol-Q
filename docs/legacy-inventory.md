@@ -52,7 +52,7 @@ the same relative path. Paths remain visible, so review reports before sharing.
 It also reads OpenSSH public entries in authorized_keys, authorized_keys2,
 known_hosts and known_hosts2, including quoted authorized-key options and
 host markers. It discards host, option and comment text. An entry's presence
-does not imply authorization or active use. Protocol-Q v1 password and DPAPI
+does not imply authorization or active use. Protocol-Q v1 password, PKCS#11 and DPAPI
 header markers produce an inspection gap without attempting to unlock the
 record or asserting that its contents are valid.
 

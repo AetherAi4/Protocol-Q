@@ -30,7 +30,7 @@ policy.sign_file(source, receipt, signing_key)
 verified = policy.verify_file(source, receipt)
 ```
 
-Use one PKCS#8 signing key path or a [password](password-keys.md) or
+Use one PKCS#8 signing key path or a [password](password-keys.md), [PKCS#11](token-custody.md) or
 [Windows DPAPI](windows-custody.md) identity reference. A public certificate
 alone suffices for verification. The bytes API uses
 `wire = policy.sign_bytes(data, signing_key)` and

@@ -29,7 +29,7 @@ POLICY = {
     "signatureSchemes": sorted(SIGNATURES),
 }
 # Header recognition only. Never authenticate, unlock or infer an algorithm from these.
-PROTECTED_PREFIXES = (b"Protocol-Q/password/v1\0", b"Protocol-Q/DPAPI/v1\0")
+PROTECTED_PREFIXES = (b"Protocol-Q/password/v1\0", b"Protocol-Q/DPAPI/v1\0", b"Protocol-Q/PKCS11/v1\0")
 SSH_LISTS = {"authorized_keys", "authorized_keys2", "known_hosts", "known_hosts2"}
 
 

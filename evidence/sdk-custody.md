@@ -281,3 +281,51 @@ Q08 and Q10. No hardware or independent qualification claim.
 Q07 .NET SDK, PROTOCOL_Q_DOTNET=1 and PROTOCOL_Q_SARIF_SCHEMA set passed
 339 with 11 skips and 2 warnings in 102.33 seconds. Skips covered 6 Windows
 DPAPI, 3 IBM/Qiskit and 2 Bouncy Castle cases.
+
+## Q09 — PKCS#11 custody preview, 2026-12-14
+
+Based on a056532. [Configuration and portable rehearsal](../docs/token-custody.md).
+An opt-in token module protects each record's random data key using a dedicated
+AES-256 key. The native Python backend still handles identity and PSK plaintext
+in host memory. No device-resident PQ operation is claimed. The default policy
+requires a reported hardware slot. Software tests require an explicit separate
+policy. The slot flag does not attest hardware. No wire profile, CLI delivery
+default, peer pin or installed dependency requirement changed for existing users.
+
+Local Linux x86-64, CPython 3.12.16, cryptography 50.0.0, python-pkcs11 0.10.1
+and asn1crypto 1.5.1. Verified Debian trixie InRelease with sqv and the Debian
+archive keyring, checked the Packages.xz digest, then checked and extracted
+the two 2.6.1-3 amd64 packages to a temporary tool directory.
+
+- libsofthsm2 package SHA-256 4931f3edf4d41da0938d24db121a9e4be4be1dbc3cd475b45a86a65c6a9f8af3
+- softhsm2 package SHA-256 a70c3f46f4ab7b4ed7857217c8f429f1665e2f133d113c41d3994ab2662c3d6c
+- python -m pytest -q -W error::pytest.PytestUnraisableExceptionWarning tests/test_token_custody.py
+  passed 13 with the two pinned binary paths configured. An earlier duplicate-ID
+  case exposed an unfinished search during logout. Explicit search closure removed
+  that warning. The final focused run had only the existing anyio plugin warning.
+- Built with pip wheel --no-deps --no-build-isolation --no-index and installed
+  separately using --no-index --no-deps. The SDK imported without pkcs11.
+  After adding the two optional dependencies, the 13 tests passed again with
+  PYTHONPATH unset using the installed modules and copied fixture helpers.
+- Tests covered both suites and layouts, PSK and plain delivery, detached content
+  and manifests, migration, rewrap, cross-process recovery, empty store, slot
+  mismatch, wrong pins, duplicate and unsuitable token keys, changed authenticated
+  layers, no output on refusal and no automatic fallback.
+- [Two local CLI processes](token-rehearsal.json) prepared and verified the same
+  disposable cnsa2 v2 package on one Linux host with SoftHSM. The lab token,
+  credentials and encrypted exchange were ephemeral. Only receipts were retained.
+
+Physical and cross-platform evidence remains open. Use a dedicated disposable
+token with a qualifying AES key, trusted platform module digests and independently
+verified device provenance. Run prepare on one OS and verify on another with the
+same device, compare pinned fixture digests and retain missing-token and altered-pin
+controls. The Q03 Windows account rehearsal, non-Linux .NET checks and hosted SARIF
+display also remain open. The [qualification](https://github.com/AetherAi4/Protocol-Q/actions/runs/49366502259)
+and [matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49366502516)
+for a056532 failed. Q08 replay-safe operator authentication is the next
+implementation lane, followed by Q10 independent offline qualification.
+
+Final python -m pytest -q -rs -W error::pytest.PytestUnraisableExceptionWarning
+with Q01 providers, Q07 .NET, the Q06 schema and SoftHSM enabled passed 352
+with 11 skips and 2 warnings in 117.84 seconds. Skips covered 6 live Windows
+DPAPI, 3 optional IBM/Qiskit and 2 Bouncy Castle cases.

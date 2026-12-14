@@ -16,7 +16,7 @@ payload = channel.open_bytes(backend, wire, Path("bob-decrypt.key"), min_suite="
 ```
 
 Pass a configured Provider or backend and one operation-specific key path.
-The native backend also accepts [Windows DPAPI](windows-custody.md) and
+The native backend also accepts [Windows DPAPI](windows-custody.md), [PKCS#11](token-custody.md) and
 [password-protected](password-keys.md) identity references for either role. Both file and byte methods accept a protected PSK reference for v2. The byte
 methods take immutable bytes and return bytes. They keep payloads in memory, snapshot
 public certificates in a temporary directory and resolve the supplied key source. The file methods

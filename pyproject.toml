@@ -15,6 +15,7 @@ dependencies = ["pyasn1>=0.6.5,<0.7", "pyasn1-alt-modules>=0.4.10,<0.5", "crypto
 ibm = ["qiskit>=2.3.1,<3", "qiskit-ibm-runtime>=0.45,<1", "qiskit-aer>=0.17,<1"]
 test = ["pytest>=8", "hypothesis>=6.100", "segno>=1.6,<2", "zxing-cpp>=2.2"]
 inventory = ["cryptography>=50.0.0,<52"]
+token = ["python-pkcs11==0.10.1"]
 # Only for printing `fingerprint --qr`. Reading a QR payload in --expect needs nothing extra.
 qr = ["segno>=1.6,<2"]
 
