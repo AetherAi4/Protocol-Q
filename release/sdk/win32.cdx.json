@@ -1,0 +1,336 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "aether-protocol-q",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d47afb8f9fe9c36357b8c8fe1f70fa74a7ac7c0cfc6fbc9443af00aafa1b9159"
+        }
+      ],
+      "name": "aether-protocol-q",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "aether_protocol_q-0.2.0a1-py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/aether-protocol-q@0.2.0a1",
+      "type": "library",
+      "version": "0.2.0a1"
+    },
+    {
+      "bom-ref": "cffi",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a"
+        }
+      ],
+      "name": "cffi",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "cffi-2.1.1-cp312-cp312-win_amd64.whl"
+        }
+      ],
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "type": "library",
+      "version": "2.1.1"
+    },
+    {
+      "bom-ref": "colorama",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+        }
+      ],
+      "name": "colorama",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "colorama-0.4.6-py2.py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "type": "library",
+      "version": "0.4.6"
+    },
+    {
+      "bom-ref": "cryptography",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd1c592e4d5974f0d08d4888e432157adba757c66da0246918e43677fafa2d30"
+        }
+      ],
+      "name": "cryptography",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "cryptography-50.0.0-cp311-abi3-win_amd64.whl"
+        }
+      ],
+      "purl": "pkg:pypi/cryptography@50.0.0",
+      "type": "library",
+      "version": "50.0.0"
+    },
+    {
+      "bom-ref": "iniconfig",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+        }
+      ],
+      "name": "iniconfig",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "iniconfig-2.3.1-py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "type": "library",
+      "version": "2.3.1"
+    },
+    {
+      "bom-ref": "packaging",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+        }
+      ],
+      "name": "packaging",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "packaging-26.4-py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/packaging@26.4",
+      "type": "library",
+      "version": "26.4"
+    },
+    {
+      "bom-ref": "pluggy",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+        }
+      ],
+      "name": "pluggy",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "pluggy-1.7.0-py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "type": "library",
+      "version": "1.7.0"
+    },
+    {
+      "bom-ref": "pyasn1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587"
+        }
+      ],
+      "name": "pyasn1",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "pyasn1-0.6.5-py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/pyasn1@0.6.5",
+      "type": "library",
+      "version": "0.6.5"
+    },
+    {
+      "bom-ref": "pyasn1-alt-modules",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7bd3ff93bcf575fb66e69f4828df5d6d9586fdde4f77d7a991a0d52bc3709cf9"
+        }
+      ],
+      "name": "pyasn1-alt-modules",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "pyasn1_alt_modules-0.4.10-py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/pyasn1-alt-modules@0.4.10",
+      "type": "library",
+      "version": "0.4.10"
+    },
+    {
+      "bom-ref": "pycparser",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+        }
+      ],
+      "name": "pycparser",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "pycparser-3.0-py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/pycparser@3.0",
+      "type": "library",
+      "version": "3.0"
+    },
+    {
+      "bom-ref": "pygments",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+        }
+      ],
+      "name": "pygments",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "pygments-2.21.0-py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "type": "library",
+      "version": "2.21.0"
+    },
+    {
+      "bom-ref": "pytest",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"
+        }
+      ],
+      "name": "pytest",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "pytest-9.2.0-py3-none-any.whl"
+        }
+      ],
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "type": "library",
+      "version": "9.2.0"
+    },
+    {
+      "bom-ref": "Aether.ProtocolQ",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "01d3c1e490bbce9a523a700da6f0cb66a61ade6dd8e623224936d6bb7e9e6c4a"
+        }
+      ],
+      "name": "Aether.ProtocolQ",
+      "properties": [
+        {
+          "name": "protocol-q:artifact",
+          "value": "Aether.ProtocolQ.0.2.0-preview.1.nupkg"
+        }
+      ],
+      "purl": "pkg:nuget/Aether.ProtocolQ@0.2.0-preview.1",
+      "type": "library",
+      "version": "0.2.0-preview.1"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "cryptography",
+        "pyasn1",
+        "pyasn1-alt-modules"
+      ],
+      "ref": "aether-protocol-q"
+    },
+    {
+      "dependsOn": [
+        "pycparser"
+      ],
+      "ref": "cffi"
+    },
+    {
+      "dependsOn": [],
+      "ref": "colorama"
+    },
+    {
+      "dependsOn": [
+        "cffi"
+      ],
+      "ref": "cryptography"
+    },
+    {
+      "dependsOn": [],
+      "ref": "iniconfig"
+    },
+    {
+      "dependsOn": [],
+      "ref": "packaging"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pluggy"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pyasn1"
+    },
+    {
+      "dependsOn": [
+        "pyasn1"
+      ],
+      "ref": "pyasn1-alt-modules"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pycparser"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pygments"
+    },
+    {
+      "dependsOn": [
+        "colorama",
+        "iniconfig",
+        "packaging",
+        "pluggy",
+        "pygments"
+      ],
+      "ref": "pytest"
+    },
+    {
+      "dependsOn": [],
+      "ref": "Aether.ProtocolQ"
+    }
+  ],
+  "metadata": {
+    "properties": [
+      {
+        "name": "protocol-q:source",
+        "value": "d06b0ecb63787011def715eb016f33270a50bd67"
+      },
+      {
+        "name": "protocol-q:target",
+        "value": "win32-x64-cp312"
+      }
+    ]
+  },
+  "specVersion": "1.6",
+  "version": 1
+}

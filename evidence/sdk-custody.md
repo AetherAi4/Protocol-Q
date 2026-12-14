@@ -379,3 +379,71 @@ Final python -m pytest -q -rs -W error::pytest.PytestUnraisableExceptionWarning
 with Q01 providers, Q07 .NET, the Q06 schema and Q09 SoftHSM enabled passed
 386 with 11 skips and 2 warnings in 103.51 seconds. Skips covered 6 live
 Windows DPAPI, 3 optional IBM/Qiskit and 2 Bouncy Castle cases.
+
+## Q10 — Local SDK rehearsal, 2026-12-14
+
+[Offline handoff and review procedure](../release/sdk/README.md) for SDK source
+`d06b0ecb63787011def715eb016f33270a50bd67`. This is a local preview.
+Independent qualification and release approval remain open. No CLI release
+export, provider pin, wire profile or runtime default changed.
+
+- Rebuilt the 19-file [candidate](../release/sdk/candidate.json) on Linux x64
+  with CPython 3.12.16 and .NET SDK 10.0.405. The cached UTC and Los Angeles
+  builds matched byte for byte after normalizing the two ZIP containers.
+  A third build fetched the locked wheels directly and reproduced the same
+  inventory. A fourth build with cached wheels and the socket restrictions
+  described below also matched. Candidate SHA-256
+  `eaa5e7128cc4526dc83c7426ea1dbfdb1c22eba8d48c238afe44c515a5f7979b`.
+  No wheel, NuGet package or key material was committed or published.
+- Both package SBOMs passed jsonschema Draft7Validator with the CycloneDX
+  [1.6 schema](https://cyclonedx.org/schema/bom-1.6.schema.json), SHA-256
+  `1ebcb88a2c845ecb6ff7bee7aeabdff9422cb0347f3d6875b241bd444b7e098f`.
+  Linux has 12 components and Windows has 13 including colorama. See the
+  handoff for the package inventory boundary.
+- [Local Linux results](sdk-linux-local.json) came from a fresh venv and
+  empty NuGet cache, pip hash checking, no index, one local feed and the
+  packaged DLL comparison. The host denied unshare -n. A local libseccomp
+  wrapper denied socket creation for AF_INET, AF_INET6 and AF_PACKET with
+  EPERM before replay, checked IPv4 and IPv6 denial and inherited the filter
+  into subprocesses. This is process-level restriction on the build host.
+  It does not demonstrate independent or physically disconnected execution.
+- 102 installed tests passed with no skips in the documented selection.
+  All six combinations passed file exchange in both directions and rejected
+  modified envelopes with no .NET output. The 18 Python memory cases each
+  passed 11 measured round trips after one warm-up. For 1 MiB the six
+  median seal times ranged from 20.36 to 29.78 ms and median opens from
+  23.66 to 32.52 ms. These measurements have no release threshold.
+- Nine CLI controls produced nonzero exit and zero stdout. They used a
+  wrong candidate pin, changed wheel, NuGet, exercise, test ZIP and Windows
+  SBOM, plus an extra file, a missing file and a symlink. Review also
+  rejected the local Linux report in both host slots with zero stdout.
+  python -m pytest -q tests/test_sdk_release.py passed all 12 tests.
+
+The prior [qualification](https://github.com/AetherAi4/Protocol-Q/actions/runs/49391241230)
+and [matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49391241245)
+for d06b0ec failed. The queried native and Ubuntu job logs returned 404.
+There is no hosted qualification result to rely on.
+
+Remaining requirements before claiming support or independent qualification
+
+1. Independent operators on separate disconnected Windows x64 and Linux x64
+   hosts must run the identical pinned kit. Retain both reports and authenticated
+   records of participants, host builds, isolation and artifact verification.
+   The expected 106 Windows tests were counted by collection only.
+2. Run the [DPAPI drill](../docs/windows-custody.md) on one Windows host with
+   two disposable accounts. Retain prepare, owner and other-account results
+   proving CurrentUser refusal and explicitly allowed machine recovery.
+3. Run the [token drill](../docs/token-custody.md) with a disposable physical
+   token key and pinned modules across two OSes. Retain matching exchange
+   digests, missing-device and wrong-digest results and independent provenance.
+   SoftHSM remains the only exercised token backend.
+
+Final checkout regression with the Q01 providers, Q07 .NET, Q06 SARIF schema,
+Q09 SoftHSM and both Java peer directions enabled ran
+`python -m pytest -q -rs -W error::pytest.PytestUnraisableExceptionWarning`.
+400 passed, 9 skipped and 2 warnings in 97.49 seconds. Skips were 6 live
+Windows tests and 3 optional IBM/Qiskit tests. Warnings were anyio's pytest
+plugin and the existing FFDH fixture. The Java peer used OpenJDK 21.0.13.1
+and the three Bouncy Castle 1.87 JARs checked against cms-interop.json.
+The separate wheel build warned about the existing setuptools license-files
+setting. No change to the pinned source was made.

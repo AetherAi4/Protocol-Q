@@ -1,0 +1,24 @@
+{
+  "files": {
+    "Aether.ProtocolQ.0.2.0-preview.1.nupkg": "01d3c1e490bbce9a523a700da6f0cb66a61ade6dd8e623224936d6bb7e9e6c4a",
+    "aether_protocol_q-0.2.0a1-py3-none-any.whl": "d47afb8f9fe9c36357b8c8fe1f70fa74a7ac7c0cfc6fbc9443af00aafa1b9159",
+    "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+    "cffi-2.1.1-cp312-cp312-win_amd64.whl": "f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a",
+    "checks.zip": "99ad7d7f539af8878a1922f4699006f645e97aa7df88568bf33bd8ef5d238abb",
+    "colorama-0.4.6-py2.py3-none-any.whl": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "cryptography-50.0.0-cp311-abi3-manylinux_2_28_x86_64.whl": "b42a28c1844fd9de8f3f7d540e36b66f3a9c83fceac7170ebc7a6a19edd9dcae",
+    "cryptography-50.0.0-cp311-abi3-win_amd64.whl": "bd1c592e4d5974f0d08d4888e432157adba757c66da0246918e43677fafa2d30",
+    "exercise.py": "3e342e158c0ed5e5bc12eb99bc22b186fd95a58e5d707614abbeb7e316717a5d",
+    "iniconfig-2.3.1-py3-none-any.whl": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "linux.cdx.json": "c20855a1240cdaa278729f7398753adbab40ef6ace3f0615ebf57a3a403db1d2",
+    "packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "pluggy-1.7.0-py3-none-any.whl": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "pyasn1-0.6.5-py3-none-any.whl": "4017b0fce125096b8573b39c989fdb1a4b19cf761e683398184550fea0e66587",
+    "pyasn1_alt_modules-0.4.10-py3-none-any.whl": "7bd3ff93bcf575fb66e69f4828df5d6d9586fdde4f77d7a991a0d52bc3709cf9",
+    "pycparser-3.0-py3-none-any.whl": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+    "pygments-2.21.0-py3-none-any.whl": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "pytest-9.2.0-py3-none-any.whl": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "win32.cdx.json": "02385992d2d25084d3ad42b6d487b31d0be91336d674b9b23a100cceb7bf6419"
+  },
+  "source": "d06b0ecb63787011def715eb016f33270a50bd67"
+}
