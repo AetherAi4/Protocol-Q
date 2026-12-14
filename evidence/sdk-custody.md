@@ -195,3 +195,51 @@ The full python -m pytest -q -rs run collected before adding the final sequence
 test passed 314 with 12 skips and 2 warnings in 110.26 seconds. Skips covered
 6 Windows DPAPI, 3 IBM/Qiskit, 2 Bouncy Castle and 1 SARIF schema case. Both
 focused runs above included the final sequence test.
+
+## Q07 — .NET SDK and installed NuGet interop, 2026-12-14
+
+Based on c86a0e8. [Aether.ProtocolQ](../dotnet/README.md) is a .NET 10 preview
+for pinned CMS file and memory delivery. The library uses .NET primitives,
+including experimental PQ key import/export APIs, and a four-block RFC 3394
+wrap implementation. There is no Python subprocess in the library. The Python
+implementation, suite defaults, CMS profiles and existing pins are unchanged.
+
+Local Debian 13 x86-64 with system OpenSSL 3.5.10, .NET runtime 10.0.16,
+Python 3.12.16, cryptography 50.0.0 and the Q01 OpenSSL 4.1.1 executable for
+the explicit Python provider checks. Downloaded the linux-x64 SDK 10.0.405
+from builds.dotnet.microsoft.com and checked its archive against the SHA-512
+in Microsoft's dotnet/release-metadata/10.0/releases.json before extraction.
+
+- dotnet pack dotnet/Aether.ProtocolQ -c Release -o build/local-feed --no-restore
+  after restore produced Aether.ProtocolQ.0.2.0-preview.1.nupkg. Local package
+  SHA-256 ac9d0f7ea1d68c636d204790c760863ff12316af4553854dfd6cbeaf442f921a.
+  The archive held the DLL, README and NuGet metadata only. This digest identifies
+  one build. No reproducibility claim or package upload.
+- PROTOCOL_Q_DOTNET=1 python -m pytest -q tests/test_dotnet.py -rs passed 12.
+  The test packs in a separate directory, restores the exact version from a
+  temporary feed with a fresh cache and checks the loaded project's DLL against
+  the archive. Disposable Python native identities exercised both directions
+  over v1 and cnsa2, each with layout v1, v2 and v2 with a PSK. Python's
+  pinned OpenSSL provider also opened .NET v2 output for both suites.
+- Refusals exercised both pins, floor, layout, wrong keys, missing, extra or wrong
+  PSK, malformed and truncated DER, invalid signature before key access, signed
+  bad frame fields, damaged wrapped key and GCM tag, oversized inputs, multiple
+  PEM blocks and collisions. The v2 PSK limit case accepted 16,768,964 bytes
+  and refused 16,768,965 with a 1,024-byte PSK.
+- A separate temporary C# consumer of the package above verified two fresh
+  Python v2 messages containing the five bytes "check". It flipped bit 0 at
+  each envelope byte in turn, restoring the byte before the next call.
+  OpenBytes returned an Input refusal for 4,960/4,960 v1 changes and
+  6,758/6,758 cnsa2 changes. This samples one bit per byte.
+
+The .NET reader targets the native Python DER subset described in the README.
+Other CMS variants, slh192, protected private key records, Windows and non-Linux
+.NET operation remain unverified or unsupported. The [public qualification](https://github.com/AetherAi4/Protocol-Q/actions/runs/49341522603)
+and [native matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49341522667)
+for c86a0e8 failed. Live two-account Q03 Windows evidence is still needed.
+Q06 legacy inventory and SARIF is next, then Q09, Q08 and Q10. No hardware
+or independent release result is claimed.
+
+Final Linux regression with the provider environment above and PROTOCOL_Q_DOTNET=1,
+python -m pytest -q -rs, passed 327 with 12 skips and 2 warnings in 132.85 seconds.
+Skips were 6 live Windows DPAPI, 3 IBM/Qiskit, 2 Bouncy Castle and 1 SARIF schema.

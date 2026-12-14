@@ -38,3 +38,5 @@ Avoid exposing chained diagnostic exceptions to untrusted callers.
 
 See [detached signatures and manifest receipts](detached-signatures.md) for
 signing content independently of delivery and verifying named artifact sets.
+
+For a .NET consumer, see the [NuGet build and Python interoperability scope](../dotnet/README.md).
