@@ -156,3 +156,42 @@ schema case. A separate mutation check verified both original vectors and then
 XORed one byte at a time with 0x01, restoring each byte before the next trial.
 SignatureRefused was raised for 4761/4761 content and 6526/6526 manifest receipt
 changes. This checks one bit per byte, not every possible mutation.
+
+## Q04 — Signer rotation and historical verification, 2026-12-14
+
+Based on 35517d4. [SignerHistory](../docs/signer-history.md) adds an opt-in
+authority check for Q05 content, files and manifests. Rotation rejects key
+reuse across reissued certificates. Revocation never restores a retired signer.
+A historical result requires a prior verified observation of the exact receipt
+under the then-active pin, fresh cryptographic verification and matching inputs.
+The result preserves today's signer status. There is no trusted time claim.
+
+The application must protect and advance the latest snapshot SHA-256 separately,
+serialize updates and check current authority at each decision. A previously
+trusted prefix can also be required at reload. This scope does not rotate
+delivery channels, encryption keys or PSKs. Wire profiles and defaults are unchanged.
+
+Local Linux with the Q01 pinned OpenSSL 4.1.1, Python 3.12.16 and cryptography
+50.0.0, using disposable native v1 and cnsa2 identities:
+
+- python -m pytest -q tests/test_history.py tests/test_signatures.py — 23 passed.
+- Local wheel built with pip wheel --no-deps --no-build-isolation --no-index,
+  installed using --no-index --no-deps in a separate directory. With PYTHONPATH
+  unset, 9 history tests passed there using test_history.py and native_helpers.py.
+- The last test enumerates 37,448 sequences of one through five events against
+  a local set model with two leaf pins, two keys and one receipt. All decisions
+  matched and all 108 accepted histories round-tripped. This is bounded local
+  testing. Other cases cover fork and rollback checks, reissued keys, changed
+  artifacts, new signatures on old data, output refusal and revocation capacity.
+
+The [public qualification](https://github.com/AetherAi4/Protocol-Q/actions/runs/49328495301)
+and [native matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49328495323)
+for 35517d4 failed. All three failed job log requests returned HTTP 404.
+Q03 still requires the live Windows tests and two-account evidence above.
+Q07 is next. No dotnet executable was found locally. NuGet build and Python
+interop, Q06, Q09, Q08 and independent Q10 qualification remain outstanding.
+
+The full python -m pytest -q -rs run collected before adding the final sequence
+test passed 314 with 12 skips and 2 warnings in 110.26 seconds. Skips covered
+6 Windows DPAPI, 3 IBM/Qiskit, 2 Bouncy Castle and 1 SARIF schema case. Both
+focused runs above included the final sequence test.

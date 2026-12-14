@@ -95,3 +95,6 @@ disposable public material. Decode payload_base64 and, where present, each value
 of artifacts_base64. Use receipt_ascii as exact ASCII bytes. The vector file
 digests are pinned in [the tests](../tests/test_signatures.py). Trusting a pin
 packaged with an arbitrary incoming certificate would defeat the policy.
+
+For applications that need signer rotation, revocation and evidence of prior
+observation, see [signer history](signer-history.md).
