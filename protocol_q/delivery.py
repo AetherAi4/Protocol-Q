@@ -255,6 +255,23 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
     """Seal or open one file. `profile` is the wire layout (v1 or v2); `suite` is the
     algorithm set. `psk` adds or requires the pre-shared key layer (v2 layout only).
     Returns the suite name of the envelope handled."""
+    result, suite = _deliver_payload(
+        backend, action, source, recipient_cert, sender_cert, private_key,
+        sender_sha256=sender_sha256, recipient_sha256=recipient_sha256,
+        profile=profile, suite=suite, min_suite=min_suite, psk=psk)
+    # Stage only after every transport check succeeds. A link publishes without replacing an existing file.
+    with tempfile.TemporaryDirectory(dir=output.parent) as td:
+        staged = Path(td) / "result"
+        with os.fdopen(os.open(staged, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
+            f.write(result)
+        os.link(staged, output)
+    return suite
+
+
+def _deliver_payload(backend, action, source: Path | bytes, recipient_cert, sender_cert,
+                     private_key, *, sender_sha256, recipient_sha256, profile,
+                     suite="v1", min_suite=None, psk=None) -> tuple[bytes, str]:
+    """Apply identical limits, pin checks and CMS policy before either form of publication."""
     if profile not in ("v1", "v2") or action not in ("seal", "open"):
         raise ValueError("Unknown delivery operation or profile")
     v2 = profile == "v2"
@@ -266,8 +283,11 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
     limit = V2_FILE_LIMIT if v2 and action == "seal" else ENVELOPE_LIMIT
     if psk is not None and action == "seal":
         limit -= psk_layer.OVERHEAD
-    with source.open("rb") as stream:
-        data = stream.read(limit + 1)
+    if isinstance(source, bytes):
+        data = source
+    else:
+        with source.open("rb") as stream:
+            data = stream.read(limit + 1)
     if len(data) > limit:
         if v2:
             raise ValueError(f"Input exceeds the Protocol-Q v2 {limit}-byte limit")
@@ -301,10 +321,4 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
                                           "open it as if it had one")
                 if layered:
                     result = psk_layer.unwrap(psk, result, sender_pin, recipient_pin)
-    # Stage only after every transport check succeeds. A link publishes without replacing an existing file.
-    with tempfile.TemporaryDirectory(dir=output.parent) as td:
-        staged = Path(td) / "result"
-        with os.fdopen(os.open(staged, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
-            f.write(result)
-        os.link(staged, output)
-    return suite
+    return result, suite
