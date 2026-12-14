@@ -96,6 +96,11 @@ def _store(secret, output, scope, kind):
     if len(record) > _LIMIT or not hmac.compare_digest(
             secret, _dpapi(protected, context, scope, protect=False)):
         raise CustodyRefused("Protection readback failed")
+    return _publish(record, output)
+
+
+def _publish(record, output):
+    """Publish a verified protected record without replacing an existing file."""
     with tempfile.TemporaryDirectory(dir=output.parent) as folder:
         stage = Path(folder) / "protected"
         identity.write_private(stage, record)
@@ -120,7 +125,8 @@ def _check_identity(data, bundle):
     if len(blocks) != 2 or identity.PEM_KEY.sub(b"", data).strip():
         raise CustodyRefused("Expected two PKCS#8 keys")
     try:
-        certs = identity.read_bundle(bundle)
+        certs = (identity._parse_bundle(bundle) if isinstance(bundle, bytes)
+                 else identity.read_bundle(bundle))
         for block, der in zip(blocks, certs):
             private = load_pem_private_key(block, password=None)
             public = x509.load_der_x509_certificate(der).public_key()
@@ -145,20 +151,24 @@ class ProtectedIdentity:
             raise CustodyRefused("Expected record and public bundle paths")
 
     def _operation_key(self, leaf: Path, *, signing: bool):
-        from .native import ML_DSA, ML_KEM, _OperationKey, _parse_private_key
-
         data = _recover(self.record, self.pin, self.scope, b"identity")
-        certs, blocks = _check_identity(data, self.bundle)
-        index = 0 if signing else 1
-        # Match the exact pinned leaf, including when a key was reissued.
-        der = ssl.PEM_cert_to_DER_cert(leaf.read_text(encoding="ascii").strip())
-        if not hmac.compare_digest(der, certs[index]):
-            raise CustodyRefused("Protected identity does not own this certificate")
-        family = ML_DSA if signing else ML_KEM
-        try:
-            return _OperationKey(*_parse_private_key(blocks[index], family))
-        except (ValueError, TypeError, PyAsn1Error, OverflowError, KeyError, IndexError) as exc:
-            raise CustodyRefused("Unsupported native operation key") from exc
+        return _operation_key(data, self.bundle, leaf, signing=signing)
+
+
+def _operation_key(data, bundle, leaf, *, signing):
+    from .native import ML_DSA, ML_KEM, _OperationKey, _parse_private_key
+
+    certs, blocks = _check_identity(data, bundle)
+    index = 0 if signing else 1
+    # Match the exact pinned leaf, including when a key was reissued.
+    der = ssl.PEM_cert_to_DER_cert(leaf.read_text(encoding="ascii").strip())
+    if not hmac.compare_digest(der, certs[index]):
+        raise CustodyRefused("Protected identity does not own this certificate")
+    family = ML_DSA if signing else ML_KEM
+    try:
+        return _OperationKey(*_parse_private_key(blocks[index], family))
+    except (ValueError, TypeError, PyAsn1Error, OverflowError, KeyError, IndexError) as exc:
+        raise CustodyRefused("Unsupported native operation key") from exc
 
 
 @dataclass(frozen=True)

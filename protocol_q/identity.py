@@ -104,6 +104,10 @@ def read_bundle(path: Path, *, max_bytes=262144):
         data = stream.read(max_bytes + 1)
     if len(data) > max_bytes:
         raise IdentityError("Identity file is too large")
+    return _parse_bundle(data)
+
+
+def _parse_bundle(data: bytes):
     blocks = _der_blocks(data)
     stripped = PEM_CERT.sub(b"", data).strip()
     if len(blocks) != 2 or stripped:
@@ -273,14 +277,16 @@ def keygen(name: str, directory: Path, profile: str = "v1", backend: str = "nati
 
 
 def _keygen_native(name, suite="v1"):
-    from cryptography import x509
-    from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric import mldsa, mlkem
-    from cryptography.x509.oid import NameOID
     signing_cls, decrypting_cls = {"v1": (mldsa.MLDSA65PrivateKey, mlkem.MLKEM768PrivateKey),
                                    "cnsa2": (mldsa.MLDSA87PrivateKey, mlkem.MLKEM1024PrivateKey)}[suite]
-    signing = signing_cls.generate()
-    decrypting = decrypting_cls.generate()
+    return _native_bundle(name, signing_cls.generate(), decrypting_cls.generate())
+
+
+def _native_bundle(name, signing, decrypting):
+    from cryptography import x509
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.x509.oid import NameOID
     subject = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, name)])
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
 

@@ -80,3 +80,41 @@ independent release result is claimed. Q02 is the next implementation lane.
 Final Linux regression using the Q01 provider environment above, python -m pytest
 -q -rs, passed 282 with 12 skips and 2 warnings in 87.94 seconds. Skips were
 6 Windows DPAPI, 3 optional IBM/Qiskit, 2 Bouncy Castle and 1 SARIF schema.
+
+## Q02 — Domain-separated keys and password storage, 2026-12-14
+
+Based on d7705d9. Added [opt-in Python APIs](../docs/password-keys.md) for
+domain-separated native v1 and cnsa2 identities, 32-byte PSKs, password-encrypted
+identity and PSK records, and password verification. Each identity is one sealed
+file including the public bundle. The native SDK checks both pinned leaves and
+the record pin and unlocks the requested role in memory. Existing keygen, DPAPI,
+wire profiles and CLI defaults remain unchanged.
+
+Storage choices for this preview are HKDF-SHA-512 with distinct suite, role and
+algorithm labels, Argon2id v19 with 64 MiB, three passes and four lanes, and
+AES-256-GCM with authenticated version and purpose. Password verifiers use PHC
+encoding. A verifier cannot serve as the encryption key. Record costs are fixed.
+
+Linux test environment used Python 3.12.16, cryptography 50.0.0 and the same
+pinned OpenSSL 4.1.1 executable as Q01. Disposable tests compare the five
+generated outputs against HMAC extract and expand under identical test entropy.
+The PHC fixture and the Argon2id key for the fixed PSK vector were generated
+with argon2-cffi 25.1.0 in a separate local test directory. AES-GCM used
+cryptography. This is a local component cross-check, with no independent
+qualification claim.
+
+Built a local wheel with pip wheel --no-deps --no-build-isolation, installed it
+with --no-index --no-deps into a separate directory, copied only test_keys.py
+there and unset PYTHONPATH. All 10 Q02 tests passed from the installed package.
+Controls included wrong passwords, record relabeling and tampering, cost changes,
+invalid pins, unavailable KDF, failed readback, output collision and no output on
+refused delivery. No package was published.
+
+Q03 still requires the Windows evidence above. The [qualification run](https://github.com/AetherAi4/Protocol-Q/actions/runs/49301714842)
+and [native matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49301714821)
+for d7705d9 remain failed. Windows and non-Linux password record interoperability
+are unverified. Q05 purpose-bound detached signatures and manifest receipts are next.
+
+Final python -m pytest -q -rs regression passed 292 with 12 skips and 2 warnings
+in 107.19 seconds. Skips covered 6 Windows DPAPI, 3 IBM/Qiskit, 2 Bouncy Castle
+and 1 SARIF schema case.

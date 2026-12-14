@@ -13,7 +13,7 @@ from pyasn1_alt_modules import rfc5083, rfc5084, rfc5280, rfc5652, rfc9629
 
 from . import psk as psk_layer
 from .backend import as_backend
-from .custody import ProtectedIdentity, ProtectedPSK
+from .keys import IdentityRef, PSKRef
 from .provider import ALGORITHM_NAMES, ORI_KEM, PROFILES, profile
 
 
@@ -183,13 +183,13 @@ def _inner_wire(content, v2):
 
 
 def _operation_key(key, leaf, *, signing):
-    if not isinstance(key, ProtectedIdentity):
+    if not isinstance(key, IdentityRef):
         return key
     return key._operation_key(leaf, signing=signing)
 
 
 def _psk_bytes(key):
-    return key._load() if isinstance(key, ProtectedPSK) else key
+    return key._load() if isinstance(key, PSKRef) else key
 
 
 def _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, *, v2, suite="v1"):
@@ -213,7 +213,7 @@ def _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, *, v2, sui
 
 
 def seal(backend, data, recipient_cert, sender_cert, sender_key, suite="v1"):
-    _require(not isinstance(sender_key, ProtectedIdentity), "Use pinned delivery for protected identities")
+    _require(not isinstance(sender_key, IdentityRef), "Use pinned delivery for protected identities")
     return _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, v2=False, suite=suite)
 
 
@@ -233,7 +233,7 @@ def _open_cms(backend, wire, recipient_cert, sender_cert, recipient_key, *, v2, 
 
 
 def open_envelope(backend, wire, recipient_cert, sender_cert, recipient_key, min_suite=None):
-    _require(not isinstance(recipient_key, ProtectedIdentity), "Use pinned delivery for protected identities")
+    _require(not isinstance(recipient_key, IdentityRef), "Use pinned delivery for protected identities")
     return _open_cms(backend, wire, recipient_cert, sender_cert, recipient_key, v2=False,
                      min_suite=min_suite)
 
@@ -307,7 +307,7 @@ def _deliver_payload(backend, action, source: Path | bytes, recipient_cert, send
         if v2:
             raise ValueError(f"Input exceeds the Protocol-Q v2 {limit}-byte limit")
         raise ValueError("Input exceeds the 16 MiB in-memory delivery limit")
-    if isinstance(private_key, ProtectedIdentity):
+    if isinstance(private_key, IdentityRef):
         from .native import NativeBackend
         _require(type(backend) is NativeBackend, "Protected identities require the native backend")
         _require(sender_sha256 is not None and recipient_sha256 is not None,
