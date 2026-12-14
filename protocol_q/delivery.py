@@ -274,13 +274,17 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
         backend, action, source, recipient_cert, sender_cert, private_key,
         sender_sha256=sender_sha256, recipient_sha256=recipient_sha256,
         profile=profile, suite=suite, min_suite=min_suite, psk=psk)
-    # Stage only after every transport check succeeds. A link publishes without replacing an existing file.
+    _publish(result, output)
+    return suite
+
+
+def _publish(result: bytes, output: Path):
+    """Stage only after all checks succeed. Never replace an existing file."""
     with tempfile.TemporaryDirectory(dir=output.parent) as td:
         staged = Path(td) / "result"
         with os.fdopen(os.open(staged, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
             f.write(result)
         os.link(staged, output)
-    return suite
 
 
 def _deliver_payload(backend, action, source: Path | bytes, recipient_cert, sender_cert,

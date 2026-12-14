@@ -33,3 +33,8 @@ Catch DeliveryRefused for all SDK refusals. InputRefused covers pins, malformed 
 profile checks and native authentication failures. StorageRefused covers I/O failures.
 ProviderRefused covers provider process errors including OpenSSL verification failures.
 Avoid exposing chained diagnostic exceptions to untrusted callers.
+
+## Detached verification
+
+See [detached signatures and manifest receipts](detached-signatures.md) for
+signing content independently of delivery and verifying named artifact sets.

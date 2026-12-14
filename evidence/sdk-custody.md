@@ -118,3 +118,41 @@ are unverified. Q05 purpose-bound detached signatures and manifest receipts are 
 Final python -m pytest -q -rs regression passed 292 with 12 skips and 2 warnings
 in 107.19 seconds. Skips covered 6 Windows DPAPI, 3 IBM/Qiskit, 2 Bouncy Castle
 and 1 SARIF schema case.
+
+## Q05 — Detached signatures and manifest receipts, 2026-12-14
+
+Based on 3b734c1. [SignaturePolicy and encoding](../docs/detached-signatures.md)
+require a caller-pinned signing certificate, purpose and exact suite. Content
+and manifest signatures use distinct ML-DSA contexts. The manifest API reconstructs
+the entire labeled set from application-supplied bytes or files before returning
+success. File publication shares the delivery staging routine. CMS profiles,
+CLI defaults and tools/evidence_sig.py are unchanged.
+
+The local Linux run used Python 3.12.16, cryptography 50.0.0 and the Q01 pinned
+OpenSSL 4.1.1 executable. Disposable identities covered ML-DSA-65 and ML-DSA-87.
+OpenSSL pkeyutl checked Python signatures and Python checked OpenSSL signatures
+for both content and manifest claims under both suites. The checks included
+wrong contexts, wrong pins, wrong keys and purposes, duplicate or altered claims,
+content versus manifest confusion, changed artifact sets and existing outputs.
+The password identity path used the real local KDF. The DPAPI call was simulated.
+
+- python -m pytest -q tests/test_signatures.py — 14 passed from the checkout.
+- Built a wheel locally with pip wheel --no-deps --no-build-isolation and installed
+  it with --no-index --no-deps into a separate directory. With PYTHONPATH unset,
+  14 focused tests passed there against the installed modules.
+- [Fixed vectors](../fixtures/detached) contain public certificates and signed
+  test data only. Their JSON file digests are pinned in tests/test_signatures.py.
+
+The [qualification](https://github.com/AetherAi4/Protocol-Q/actions/runs/49314100065)
+and [matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49314100232)
+runs for 3b734c1 reported failure. Q03 still requires live Windows and two-account
+evidence. No independent release, hardware or .NET result is claimed. Q04 rotation,
+revocation and historical verification are next. Q05 establishes cryptographic
+validity against the supplied pin. It supplies no trusted signing time or history.
+
+Final python -m pytest -q -rs passed 306 with 12 skips and 2 warnings in 105.59
+seconds. Skips covered 6 Windows DPAPI, 3 IBM/Qiskit, 2 Bouncy Castle and 1 SARIF
+schema case. A separate mutation check verified both original vectors and then
+XORed one byte at a time with 0x01, restoring each byte before the next trial.
+SignatureRefused was raised for 4761/4761 content and 6526/6526 manifest receipt
+changes. This checks one bit per byte, not every possible mutation.
