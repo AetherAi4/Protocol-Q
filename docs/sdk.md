@@ -15,9 +15,11 @@ wire = channel.seal_bytes(backend, b"example", Path("alice-sign.key"))
 payload = channel.open_bytes(backend, wire, Path("bob-decrypt.key"), min_suite="v1")
 ```
 
-Pass a configured Provider or backend and one operation-specific key path. The byte
+Pass a configured Provider or backend and one operation-specific key path.
+The native backend also accepts a [protected identity reference](windows-custody.md)
+for either role. Both file and byte methods accept a protected PSK reference for v2. The byte
 methods take immutable bytes and return bytes. They keep payloads in memory, snapshot
-public certificates in a temporary directory and still use key files. The file methods
+public certificates in a temporary directory and resolve the supplied key source. The file methods
 `seal_file(backend, source, output, signing_key)` and
 `open_file(backend, source, output, decryption_key)` take Path arguments and return
 the suite name. Use a fresh output path. Existing files are never replaced.

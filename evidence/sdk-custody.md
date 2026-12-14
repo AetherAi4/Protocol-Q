@@ -46,3 +46,37 @@ unsupported until the provider-specific key checks are implemented and exercised
 Combined Linux regression with the Q01 environment above, python -m pytest -q -rs,
 passed 269 with 9 skips (the same 6 optional cases plus 3 live Windows tests)
 and 2 warnings in 75.79 seconds.
+
+## Q03 — Protected delivery and Windows rehearsal, 2026-12-14
+
+Based on 88189c9. Native SDK file and byte operations now accept ProtectedIdentity
+references. The selected key is parsed in memory after the record, bundle and
+exact pinned leaf are checked. Opening verifies the signed envelope before
+recovering the recipient identity. ProtectedPSK resolves the exact v2 secret.
+No CLI defaults, pins or profile definitions changed.
+
+Tests used disposable keys and a simulated DPAPI call on Linux. They removed
+plaintext fixture sources before the protected round trips, exercised both scopes,
+layouts and native suites, and checked interoperability in both directions with
+the pinned OpenSSL 4.1.1 provider using its normal file keys. Negative controls
+covered reissued leaves with the same key, wrong roles, damaged records, signature
+and suite refusals before unprotection, missing files, unpinned calls, backend
+substitution, and absent output on refusal. The new two-account check also ran
+through prepare, owner, other and an output collision with simulated accounts
+and protection. Linux refused the live command without creating a fixture.
+
+The previous commit's [Windows run](https://github.com/AetherAi4/Protocol-Q/actions/runs/49290624181)
+and [matrix](https://github.com/AetherAi4/Protocol-Q/actions/runs/49290624264) reported failure
+without job steps or retrievable Windows logs. No Windows pass inferred.
+
+Remaining Q03 evidence requires Windows with DPAPI and two disposable accounts on
+the same host. Run the Windows cases in tests/test_custody.py and the
+[two-account rehearsal](../docs/windows-custody.md#two-account-windows-rehearsal).
+Retain the common fixture digest and all three phase results. Both CurrentUser
+records must refuse under the second SID and both explicit LocalMachine fixtures
+must recover. Protected identities are native-only. No slh192, hardware or
+independent release result is claimed. Q02 is the next implementation lane.
+
+Final Linux regression using the Q01 provider environment above, python -m pytest
+-q -rs, passed 282 with 12 skips and 2 warnings in 87.94 seconds. Skips were
+6 Windows DPAPI, 3 optional IBM/Qiskit, 2 Bouncy Castle and 1 SARIF schema.

@@ -41,7 +41,7 @@ Before retiring any source, compare recovered bytes with the originals in a trus
 process and verify a disposable exchange. Recovery returns secret bytes in memory.
 Avoid printing or logging them. Python cannot guarantee erasure of all copies.
 The recovered PSK works with the SDK's psk parameter. Identity recovery returns the
-two-key bundle. SDK operations still require individual key paths.
+two-key bundle. Use the references below for routine native SDK delivery.
 
 CurrentUser is the default. A copied DPAPI file alone cannot guarantee recovery after
 loss of a Windows profile or machine. Keep a separately secured recovery source in
@@ -53,3 +53,69 @@ record could decrypt it. File ACLs matter. A scope change requires a new migrati
 and pin. See Microsoft's [CryptProtectData](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata)
 and [CryptUnprotectData](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptunprotectdata)
 documentation.
+
+
+## Delivery from a protected record
+
+Pass a record reference in place of the operation key path. For example, on the
+sender's machine, use the [pinned channel](sdk.md) with the signing certificate
+from the migrated public bundle. The other peer still needs its own confirmed pin.
+
+```python
+from protocol_q.native import NativeBackend
+
+sender = custody.ProtectedIdentity(record, identity_pin, public)
+shared = custody.ProtectedPSK(Path("fixture-psk.dpapi"), psk_pin)
+wire = channel.seal_bytes(NativeBackend(), b"fixture", sender, psk=shared)
+```
+
+On the recipient's machine, construct the recipient reference using its own record,
+pin and bundle. Its PSK record protects the same shared bytes under the recipient's
+Windows profile. Each protected file has its own pin.
+
+```python
+recipient = custody.ProtectedIdentity(local_record, local_pin, local_bundle)
+shared = custody.ProtectedPSK(local_psk_record, local_psk_pin)
+payload = channel.open_bytes(NativeBackend(), wire, recipient, psk=shared)
+```
+
+The file methods accept the same references. Omit psk for an unlayered envelope.
+Only v2 supports the PSK layer. Each protected identity operation checks the
+record digest, both keys and the exact pinned leaf for that role. The native backend
+parses the selected PKCS#8 block in memory without writing a split key. Opening
+checks the CMS signature and suite before retrieving the recipient identity. No
+unwrapped keys are cached on the references. This is software custody, and the
+process has access to plaintext key material during use. Protected identities
+require NativeBackend and do not support slh192 or the OpenSSL command line.
+
+## Two-account Windows rehearsal
+
+Use two disposable accounts on the same Windows test host. Run from the checkout
+root with the package dependencies installed. The explicit flag permits machine
+protection only for newly generated test data. No account changes are made.
+
+Under the first account, create a new fixture. Save the printed SHA-256 separately.
+
+```powershell
+python -m tools.check_windows_custody prepare test.json --allow-machine-fixtures
+```
+
+Set `$pin` to that SHA-256 in each session. From the first account, replay the
+file in a new process. Both identities and both PSKs must recover.
+
+```powershell
+python -m tools.check_windows_custody owner test.json --sha256 $pin --allow-machine-fixtures
+```
+
+Give the second account a readable copy of only test.json. In that account, run
+
+```powershell
+python -m tools.check_windows_custody other test.json --sha256 $pin --allow-machine-fixtures
+```
+
+The second account must recover the two machine fixtures. Both CurrentUser
+operations must return dpapi-refused. The program checks different Windows SIDs
+and reconstructs the encrypted records in a private temporary directory so an
+unreadable source cannot count as DPAPI isolation. Preserve the three JSON results
+with their common digest, revision and Windows build. Delete the disposable fixture
+copies after the drill. These diagnostics are unsigned and do not qualify a release.

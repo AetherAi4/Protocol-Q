@@ -13,6 +13,7 @@ from pyasn1_alt_modules import rfc5083, rfc5084, rfc5280, rfc5652, rfc9629
 
 from . import psk as psk_layer
 from .backend import as_backend
+from .custody import ProtectedIdentity, ProtectedPSK
 from .provider import ALGORITHM_NAMES, ORI_KEM, PROFILES, profile
 
 
@@ -181,10 +182,21 @@ def _inner_wire(content, v2):
     return encoder.encode(ci)
 
 
+def _operation_key(key, leaf, *, signing):
+    if not isinstance(key, ProtectedIdentity):
+        return key
+    return key._operation_key(leaf, signing=signing)
+
+
+def _psk_bytes(key):
+    return key._load() if isinstance(key, ProtectedPSK) else key
+
+
 def _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, *, v2, suite="v1"):
     backend = as_backend(backend)
     entry = profile(suite)
     _engine_can(backend, entry)
+    sender_key = _operation_key(sender_key, sender_cert, signing=True)
     _check_keys(backend, entry, recipient_cert, sender_cert, sender_key)
     encrypted = backend.encrypt_cms(data, recipient_cert, entry)
     inner, envelope = _check_inner(encrypted, entry)
@@ -201,6 +213,7 @@ def _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, *, v2, sui
 
 
 def seal(backend, data, recipient_cert, sender_cert, sender_key, suite="v1"):
+    _require(not isinstance(sender_key, ProtectedIdentity), "Use pinned delivery for protected identities")
     return _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, v2=False, suite=suite)
 
 
@@ -215,10 +228,12 @@ def _open_cms(backend, wire, recipient_cert, sender_cert, recipient_key, *, v2, 
     encrypted = backend.verify_cms(wire, sender_cert)
     encrypted = _inner_wire(encrypted, v2)
     _same_suite(outer, _check_inner(encrypted, outer)[0])
+    recipient_key = _operation_key(recipient_key, recipient_cert, signing=False)
     return backend.decrypt_cms(encrypted, recipient_cert, recipient_key)
 
 
 def open_envelope(backend, wire, recipient_cert, sender_cert, recipient_key, min_suite=None):
+    _require(not isinstance(recipient_key, ProtectedIdentity), "Use pinned delivery for protected identities")
     return _open_cms(backend, wire, recipient_cert, sender_cert, recipient_key, v2=False,
                      min_suite=min_suite)
 
@@ -292,7 +307,14 @@ def _deliver_payload(backend, action, source: Path | bytes, recipient_cert, send
         if v2:
             raise ValueError(f"Input exceeds the Protocol-Q v2 {limit}-byte limit")
         raise ValueError("Input exceeds the 16 MiB in-memory delivery limit")
-    key = private_key.resolve(strict=True)
+    if isinstance(private_key, ProtectedIdentity):
+        from .native import NativeBackend
+        _require(type(backend) is NativeBackend, "Protected identities require the native backend")
+        _require(sender_sha256 is not None and recipient_sha256 is not None,
+                 "Protected identities require both certificate pins")
+        key = private_key
+    else:
+        key = private_key.resolve(strict=True)
     with tempfile.TemporaryDirectory() as folder:
         recipient = _snapshot_cert(recipient_cert, Path(folder) / "recipient.pem", recipient_sha256, strict_der=v2)
         sender = _snapshot_cert(sender_cert, Path(folder) / "sender.pem", sender_sha256, strict_der=v2)
@@ -300,7 +322,7 @@ def _deliver_payload(backend, action, source: Path | bytes, recipient_cert, send
             sender_pin, recipient_pin = bytes.fromhex(sender_sha256), bytes.fromhex(recipient_sha256)
         if action == "seal":
             if psk is not None:
-                data = _pack_frame(psk_layer.wrap(psk, data, sender_pin, recipient_pin),
+                data = _pack_frame(psk_layer.wrap(_psk_bytes(psk), data, sender_pin, recipient_pin),
                                    sender_pin, recipient_pin, _FRAME_MAGIC_PSK)
             elif v2:
                 data = _pack_frame(data, sender_pin, recipient_pin)
@@ -320,5 +342,5 @@ def _deliver_payload(backend, action, source: Path | bytes, recipient_cert, send
                     raise ProfileMismatch("This envelope has no pre-shared key layer; refusing to "
                                           "open it as if it had one")
                 if layered:
-                    result = psk_layer.unwrap(psk, result, sender_pin, recipient_pin)
+                    result = psk_layer.unwrap(_psk_bytes(psk), result, sender_pin, recipient_pin)
     return result, suite

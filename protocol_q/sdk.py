@@ -5,6 +5,7 @@ import re
 from subprocess import SubprocessError
 
 from . import psk as psk_layer
+from .custody import ProtectedIdentity, ProtectedPSK
 
 
 class DeliveryRefused(ValueError):
@@ -48,21 +49,21 @@ class Channel:
         if not all(isinstance(peer, Peer) for peer in (self.sender, self.recipient)):
             raise InputRefused("Both peers must be pinned")
 
-    def seal_file(self, backend, source: Path, output: Path, signing_key: Path,
+    def seal_file(self, backend, source: Path, output: Path, signing_key: Path | ProtectedIdentity,
                   *, suite="v1", psk=None) -> str:
         return self._deliver(backend, "seal", source, output, signing_key,
                              suite=suite, psk=psk)
 
-    def open_file(self, backend, source: Path, output: Path, decryption_key: Path,
+    def open_file(self, backend, source: Path, output: Path, decryption_key: Path | ProtectedIdentity,
                   *, min_suite=None, psk=None) -> str:
         return self._deliver(backend, "open", source, output, decryption_key,
                              min_suite=min_suite, psk=psk)
 
-    def seal_bytes(self, backend, data: bytes, signing_key: Path, *,
+    def seal_bytes(self, backend, data: bytes, signing_key: Path | ProtectedIdentity, *,
                    suite="v1", psk=None) -> bytes:
         return self._memory(backend, "seal", data, signing_key, suite=suite, psk=psk)
 
-    def open_bytes(self, backend, wire: bytes, decryption_key: Path, *,
+    def open_bytes(self, backend, wire: bytes, decryption_key: Path | ProtectedIdentity, *,
                    min_suite=None, psk=None) -> bytes:
         return self._memory(backend, "open", wire, decryption_key,
                             min_suite=min_suite, psk=psk)
@@ -83,11 +84,11 @@ class Channel:
         return self._run(deliver_file, backend, action, source, output, key=key, **options)
 
     def _run(self, operation, backend, action, *args, key, **options):
-        if not isinstance(key, Path):
-            raise InputRefused("Expected a private key path")
+        if not isinstance(key, (Path, ProtectedIdentity)):
+            raise InputRefused("Expected a private key path or protected identity")
         psk = options["psk"]
-        if psk is not None and (not isinstance(psk, bytes)
-                                or not psk_layer.MIN_KEY <= len(psk) <= psk_layer.MAX_KEY):
+        if psk is not None and not isinstance(psk, ProtectedPSK) and (
+                not isinstance(psk, bytes) or not psk_layer.MIN_KEY <= len(psk) <= psk_layer.MAX_KEY):
             raise InputRefused("Invalid pre-shared key")
         try:
             return operation(

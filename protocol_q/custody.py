@@ -1,22 +1,29 @@
 """Opt-in Windows DPAPI custody. Keep the returned record pin in trusted configuration."""
 import ctypes
+from dataclasses import dataclass
 from enum import Enum
 import hashlib
 import hmac
 import os
 from pathlib import Path
 import re
+import ssl
 import tempfile
 
 from cryptography import x509
 from cryptography.exceptions import UnsupportedAlgorithm
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
+from pyasn1.error import PyAsn1Error
 
 from . import identity, psk
 
 
 class CustodyRefused(ValueError):
     """The record, policy, identity or Windows protection operation was refused."""
+
+
+class DPAPIRefused(CustodyRefused):
+    """Windows declined the protection or unprotection call."""
 
 
 class Scope(Enum):
@@ -57,7 +64,7 @@ def _dpapi(data: bytes, entropy: bytes, scope: Scope, *, protect: bool) -> bytes
     try:
         if not call(ctypes.byref(source), None, ctypes.byref(context), None, None,
                     flags, ctypes.byref(result)):
-            raise CustodyRefused("Windows DPAPI refused the operation")
+            raise DPAPIRefused("Windows DPAPI refused the operation")
         if not result.data or not 0 < result.size <= _LIMIT:
             raise CustodyRefused("Invalid DPAPI result")
         return ctypes.string_at(result.data, result.size)
@@ -112,15 +119,61 @@ def _check_identity(data, bundle):
     blocks = identity.PEM_KEY.findall(data)
     if len(blocks) != 2 or identity.PEM_KEY.sub(b"", data).strip():
         raise CustodyRefused("Expected two PKCS#8 keys")
-    certs = identity.read_bundle(bundle)
     try:
+        certs = identity.read_bundle(bundle)
         for block, der in zip(blocks, certs):
             private = load_pem_private_key(block, password=None)
             public = x509.load_der_x509_certificate(der).public_key()
             if private.public_key() != public:
                 raise CustodyRefused("Identity does not match its public bundle")
-    except (ValueError, TypeError, UnsupportedAlgorithm) as exc:
+        return certs, blocks
+    except (ValueError, TypeError, UnsupportedAlgorithm, PyAsn1Error, OverflowError,
+            KeyError, IndexError) as exc:
         raise CustodyRefused("Unsupported or mismatched identity") from exc
+
+
+@dataclass(frozen=True)
+class ProtectedIdentity:
+    """A pinned record reference. Neither private key is cached on this object."""
+    record: Path
+    pin: str
+    bundle: Path
+    scope: Scope = Scope.CURRENT_USER
+
+    def __post_init__(self):
+        if not isinstance(self.record, Path) or not isinstance(self.bundle, Path):
+            raise CustodyRefused("Expected record and public bundle paths")
+
+    def _operation_key(self, leaf: Path, *, signing: bool):
+        from .native import ML_DSA, ML_KEM, _OperationKey, _parse_private_key
+
+        data = _recover(self.record, self.pin, self.scope, b"identity")
+        certs, blocks = _check_identity(data, self.bundle)
+        index = 0 if signing else 1
+        # Match the exact pinned leaf, including when a key was reissued.
+        der = ssl.PEM_cert_to_DER_cert(leaf.read_text(encoding="ascii").strip())
+        if not hmac.compare_digest(der, certs[index]):
+            raise CustodyRefused("Protected identity does not own this certificate")
+        family = ML_DSA if signing else ML_KEM
+        try:
+            return _OperationKey(*_parse_private_key(blocks[index], family))
+        except (ValueError, TypeError, PyAsn1Error, OverflowError, KeyError, IndexError) as exc:
+            raise CustodyRefused("Unsupported native operation key") from exc
+
+
+@dataclass(frozen=True)
+class ProtectedPSK:
+    """A pinned PSK record resolved only when the v2 layer needs it."""
+    record: Path
+    pin: str
+    scope: Scope = Scope.CURRENT_USER
+
+    def __post_init__(self):
+        if not isinstance(self.record, Path):
+            raise CustodyRefused("Expected a record path")
+
+    def _load(self):
+        return recover_psk(self.record, self.pin, scope=self.scope)
 
 
 def migrate_identity(source: Path, bundle: Path, output: Path, *,
