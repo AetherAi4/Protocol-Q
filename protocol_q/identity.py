@@ -191,9 +191,22 @@ def _key_blocks(path: Path):
     return blocks
 
 
+def _windows_system_directory() -> Path:
+    # Resolve trusted system utilities even when the caller supplies a minimal environment.
+    import ctypes
+    directory = ctypes.create_unicode_buffer(32768)
+    get_directory = ctypes.WinDLL("kernel32.dll", use_last_error=True).GetSystemDirectoryW
+    get_directory.argtypes = [ctypes.c_wchar_p, ctypes.c_uint]
+    get_directory.restype = ctypes.c_uint
+    length = get_directory(directory, len(directory))
+    if not 0 < length < len(directory):
+        raise IdentityError("Cannot resolve the Windows system directory")
+    return Path(directory.value)
+
+
 def _windows_private_acl(path: Path):
     # An inherited USERNAME can name a different account, or be missing under isolation.
-    system = Path(os.environ["SystemRoot"]) / "System32"
+    system = _windows_system_directory()
     result = subprocess.run([str(system / "whoami.exe"), "/user", "/fo", "csv", "/nh"],
                             check=True, capture_output=True, timeout=10)
     match = re.search(rb',"(S-1-[0-9]+(?:-[0-9]+)+)"\s*\Z', result.stdout)

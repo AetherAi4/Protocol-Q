@@ -549,3 +549,28 @@ Both regenerated SBOMs passed the CycloneDX 1.6 schema from the specification
 30 skipped and 4 failed in 334.47 s. Follow-up required for Windows mission
 file permissions, subprocess SystemRoot forwarding, QR output encoding and
 the missing NumPy test dependency. These results preclude release approval.
+
+## Windows checkout follow-up, 2026-12-15
+
+The SLH-DSA subprocess test filtered uppercase SYSTEMROOT out of its environment.
+Preserve the existing allowlist case-insensitively on Windows. Resolve the
+Windows private-file utilities from GetSystemDirectoryW, even when the
+environment omits SystemRoot. Mission files now use the same exclusive,
+owner-only private writer as keys. Check the actual protected Windows DACL
+instead of interpreting Windows st_mode as POSIX permissions. Explicit UTF-8
+for the QR test pipe carries block glyphs, and the test extra declares NumPy,
+which the image decoder test imports.
+
+With NumPy 2.3.5 installed, the focused suite covering test_private_acl,
+test_commops, test_slh192_psk, test_fingerprint_words and test_custody
+reported 108 passed, 2 skipped and one failure in 121.84 seconds. The
+remaining failure was PowerShell failing to autoload Get-Acl during the
+mission permission assertion. The revised assertion uses the .NET Framework
+File.GetAccessControl API in Windows PowerShell. It still requires protected
+access rules, exactly one grant and the process SID.
+
+Repeated Windows setup-helper cancellations (1223) prevented the final
+assertion rerun and full regression. The final test edit and test-extra
+declaration are pending verification. Rebuild from this corrected source
+after verification. The kit for 28b53b1 remains evidence for that revision
+only. No independent or hosted success is claimed.

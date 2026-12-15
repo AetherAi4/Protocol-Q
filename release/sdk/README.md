@@ -1,5 +1,8 @@
 # Offline SDK preview rehearsal
 
+> **Rehearsal only.** These hashes cover 28b53b1. The later private-file and
+> checkout fixes require a fresh build and new reviewed pins before promotion.
+
 **Independent Windows and Linux evidence is pending.** This handoff covers the
 Python SDK wheel and unsigned .NET preview built from
 `28b53b1e2bf7ed7e23577b38f1f59c54e122a576`. The RC4 export, v2 acceptance

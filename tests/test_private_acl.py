@@ -8,7 +8,7 @@ from protocol_q import identity
 
 
 def test_unparseable_sid_refuses_before_grant(tmp_path, monkeypatch):
-    monkeypatch.setenv("SystemRoot", str(tmp_path))
+    monkeypatch.setattr(identity, "_windows_system_directory", lambda: tmp_path)
     calls = []
 
     def run(args, **kwargs):
@@ -26,6 +26,7 @@ def test_unparseable_sid_refuses_before_grant(tmp_path, monkeypatch):
 def test_process_account_owns_private_output(tmp_path, monkeypatch, name):
     if name is None:
         monkeypatch.delenv("USERNAME", raising=False)
+        monkeypatch.delenv("SystemRoot", raising=False)
     else:
         monkeypatch.setenv("USERNAME", name)
     path = tmp_path / "private fixture"
