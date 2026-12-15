@@ -447,3 +447,29 @@ plugin and the existing FFDH fixture. The Java peer used OpenJDK 21.0.13.1
 and the three Bouncy Castle 1.87 JARs checked against cms-interop.json.
 The separate wheel build warned about the existing setuptools license-files
 setting. No change to the pinned source was made.
+
+## Q03 — Live Windows account ACL correction, 2026-12-15
+
+Windows NT 10.0.19045, CPython 3.12.10, cryptography 50.0.0 and pytest 9.2.0.
+Checked out 09a7def in a disposable directory. Downloaded the 11 applicable
+Windows dependency wheels, checked each SHA-256 against release/sdk/wheels.json
+and installed from the local directory in a new venv. Used fresh --basetemp
+directories after the default shared pytest directory denied access.
+
+The process account differed from USERNAME. Six live Windows cases failed
+because the old ACL made newly written files unreadable to the caller. The
+replay runner also omits USERNAME entirely. Resolve the account SID with
+the system whoami executable and set the explicit grant on the empty file
+before writing any secret. Retain exclusive creation and remove failed outputs.
+
+- python -m pytest -q -rs tests/test_private_acl.py tests/test_custody.py
+  -k "windows_ or private_acl" with a new --basetemp passed 10, deselected 21.
+  Six exercised native DPAPI including both scopes, migration, protected
+  delivery and owner recovery across processes. Four tested ACL handling.
+- The seven-module Windows selection from release/sdk/replay.py went from
+  44 failures, 9 errors and 53 passes to 105 passes and one failure.
+  The remaining failure was the Q08 worker readiness line ending.
+
+This was one Windows account in a managed workspace. It establishes neither
+second-account refusal nor independent offline qualification. Rebuild and
+re-pin the candidate before independent replay. The old wheel lacks this fix.

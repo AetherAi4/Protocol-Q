@@ -191,17 +191,30 @@ def _key_blocks(path: Path):
     return blocks
 
 
+def _windows_private_acl(path: Path):
+    # An inherited USERNAME can name a different account, or be missing under isolation.
+    system = Path(os.environ["SystemRoot"]) / "System32"
+    result = subprocess.run([str(system / "whoami.exe"), "/user", "/fo", "csv", "/nh"],
+                            check=True, capture_output=True, timeout=10)
+    match = re.search(rb',"(S-1-[0-9]+(?:-[0-9]+)+)"\s*\Z', result.stdout)
+    if not match:
+        raise IdentityError("Cannot determine the Windows account SID")
+    sid = match.group(1).decode("ascii")
+    subprocess.run([str(system / "icacls.exe"), str(path), "/inheritance:r", "/grant:r",
+                    f"*{sid}:F"], check=True, capture_output=True, timeout=30)
+
+
 def write_private(path: Path, data: bytes):
     """Create a new private file: 0600 on POSIX, owner-only ACL on Windows. Never overwrites."""
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
-    with os.fdopen(fd, "wb") as stream:
-        stream.write(data)
-    if os.name == "nt":
-        user = os.environ.get("USERNAME")
-        if not user:
-            raise IdentityError("Cannot determine the Windows user to own the key file")
-        subprocess.run(["icacls", str(path), "/inheritance:r", "/grant:r", f"{user}:F"],
-                       check=True, capture_output=True, timeout=30)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            if os.name == "nt":
+                _windows_private_acl(path)
+            stream.write(data)
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
 
 
 def _write_public(path: Path, data: bytes):

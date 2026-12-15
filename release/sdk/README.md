@@ -1,5 +1,10 @@
 # Offline SDK preview rehearsal
 
+> **Historical build only.** The pinned wheel predates the Windows account
+> ACL correction. Do not use this kit for release approval. Rebuild from
+> the corrected revision, review new hashes and SBOMs, then repeat both
+> independent runs. Keep the original measurements tied to their source.
+
 **Independent Windows and Linux evidence is pending.** This handoff covers the
 Python SDK wheel and unsigned .NET preview built from
 `d06b0ecb63787011def715eb016f33270a50bd67`. The RC4 export, v2 acceptance
