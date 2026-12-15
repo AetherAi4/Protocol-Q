@@ -1,0 +1,242 @@
+{
+  "candidate_sha256": "eaa5e7128cc4526dc83c7426ea1dbfdb1c22eba8d48c238afe44c515a5f7979b",
+  "dll_sha256": "e6d027dd285e3f8fdf35d046a2fad060f60c63e2e24d36c12341659f65d79292",
+  "dotnet": "10.0.405",
+  "machine": "x86_64",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "replay_sha256": "9aca348adae1d50aae815099a3414b211cf28d2ce0208143d2f8f1c112261ad8",
+  "results": {
+    "native_openssl": "OpenSSL 4.0.1 9 Jun 2026",
+    "rows": [
+      {
+        "dotnet_tamper_refused": true,
+        "dotnet_to_python": true,
+        "layout": "v1",
+        "psk": false,
+        "python_to_dotnet": true,
+        "suite": "v1",
+        "timings": [
+          {
+            "envelope_bytes": [
+              4897,
+              4897
+            ],
+            "median_open_ns": 11670383,
+            "median_seal_ns": 11324218,
+            "payload_bytes": 0
+          },
+          {
+            "envelope_bytes": [
+              5925,
+              5925
+            ],
+            "median_open_ns": 11011618,
+            "median_seal_ns": 11014346,
+            "payload_bytes": 1024
+          },
+          {
+            "envelope_bytes": [
+              1053488,
+              1053488
+            ],
+            "median_open_ns": 23656392,
+            "median_seal_ns": 20364691,
+            "payload_bytes": 1048576
+          }
+        ]
+      },
+      {
+        "dotnet_tamper_refused": true,
+        "dotnet_to_python": true,
+        "layout": "v2",
+        "psk": false,
+        "python_to_dotnet": true,
+        "suite": "v1",
+        "timings": [
+          {
+            "envelope_bytes": [
+              4960,
+              4960
+            ],
+            "median_open_ns": 11307238,
+            "median_seal_ns": 12576377,
+            "payload_bytes": 0
+          },
+          {
+            "envelope_bytes": [
+              5988,
+              5988
+            ],
+            "median_open_ns": 12551394,
+            "median_seal_ns": 11216114,
+            "payload_bytes": 1024
+          },
+          {
+            "envelope_bytes": [
+              1053549,
+              1053549
+            ],
+            "median_open_ns": 25708036,
+            "median_seal_ns": 28361549,
+            "payload_bytes": 1048576
+          }
+        ]
+      },
+      {
+        "dotnet_tamper_refused": true,
+        "dotnet_to_python": true,
+        "layout": "v2",
+        "psk": true,
+        "python_to_dotnet": true,
+        "suite": "v1",
+        "timings": [
+          {
+            "envelope_bytes": [
+              5022,
+              5022
+            ],
+            "median_open_ns": 11603689,
+            "median_seal_ns": 12757724,
+            "payload_bytes": 0
+          },
+          {
+            "envelope_bytes": [
+              6048,
+              6048
+            ],
+            "median_open_ns": 11930487,
+            "median_seal_ns": 12664173,
+            "payload_bytes": 1024
+          },
+          {
+            "envelope_bytes": [
+              1053609,
+              1053609
+            ],
+            "median_open_ns": 24752928,
+            "median_seal_ns": 22194640,
+            "payload_bytes": 1048576
+          }
+        ]
+      },
+      {
+        "dotnet_tamper_refused": true,
+        "dotnet_to_python": true,
+        "layout": "v1",
+        "psk": false,
+        "python_to_dotnet": true,
+        "suite": "cnsa2",
+        "timings": [
+          {
+            "envelope_bytes": [
+              6695,
+              6695
+            ],
+            "median_open_ns": 10841240,
+            "median_seal_ns": 11942944,
+            "payload_bytes": 0
+          },
+          {
+            "envelope_bytes": [
+              7723,
+              7723
+            ],
+            "median_open_ns": 10061840,
+            "median_seal_ns": 11593769,
+            "payload_bytes": 1024
+          },
+          {
+            "envelope_bytes": [
+              1055286,
+              1055286
+            ],
+            "median_open_ns": 27202215,
+            "median_seal_ns": 22390848,
+            "payload_bytes": 1048576
+          }
+        ]
+      },
+      {
+        "dotnet_tamper_refused": true,
+        "dotnet_to_python": true,
+        "layout": "v2",
+        "psk": false,
+        "python_to_dotnet": true,
+        "suite": "cnsa2",
+        "timings": [
+          {
+            "envelope_bytes": [
+              6758,
+              6758
+            ],
+            "median_open_ns": 11935546,
+            "median_seal_ns": 12811605,
+            "payload_bytes": 0
+          },
+          {
+            "envelope_bytes": [
+              7786,
+              7786
+            ],
+            "median_open_ns": 12683869,
+            "median_seal_ns": 13901966,
+            "payload_bytes": 1024
+          },
+          {
+            "envelope_bytes": [
+              1055347,
+              1055347
+            ],
+            "median_open_ns": 29860309,
+            "median_seal_ns": 23171661,
+            "payload_bytes": 1048576
+          }
+        ]
+      },
+      {
+        "dotnet_tamper_refused": true,
+        "dotnet_to_python": true,
+        "layout": "v2",
+        "psk": true,
+        "python_to_dotnet": true,
+        "suite": "cnsa2",
+        "timings": [
+          {
+            "envelope_bytes": [
+              6820,
+              6820
+            ],
+            "median_open_ns": 13101833,
+            "median_seal_ns": 13857393,
+            "payload_bytes": 0
+          },
+          {
+            "envelope_bytes": [
+              7846,
+              7846
+            ],
+            "median_open_ns": 12701772,
+            "median_seal_ns": 12494900,
+            "payload_bytes": 1024
+          },
+          {
+            "envelope_bytes": [
+              1055407,
+              1055407
+            ],
+            "median_open_ns": 32516440,
+            "median_seal_ns": 29776035,
+            "payload_bytes": 1048576
+          }
+        ]
+      }
+    ],
+    "samples": 11,
+    "warmups": 1
+  },
+  "selection": "not openssl and not test_schema_and_determinism and not test_windows_",
+  "source": "d06b0ecb63787011def715eb016f33270a50bd67",
+  "target": "linux",
+  "tests_passed": 102
+}

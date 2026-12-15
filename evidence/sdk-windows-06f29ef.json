@@ -1,0 +1,81 @@
+{
+  "source": "06f29efdf56f0bc94924b3f4ddf527fb2ab53313",
+  "candidate_sha256": "7d506ad7fdf32c0d82462902fb97addcde9d8bc3cfd61f227402cecfc3c24d72",
+  "transfer_sha256": "5d72b06b1d2ffd2011b3622a52be3116f042117cdead55c68b29f762d0d9792e",
+  "transfer_members": 19,
+  "builds_matched": 2,
+  "independent": false,
+  "native_and_inventory": {
+    "fuzz_examples": 300,
+    "hosted": false,
+    "native_passed": 101,
+    "platform": "Windows-10-10.0.19045-SP0",
+    "provider_sha256": "97e86f96435d446e35bf3d78f76cdca1cf55f89e09504cf868cecfd2f72608e7",
+    "python": "3.12.10",
+    "sarif_results": 71,
+    "sarif_sha256": "4765be2c8c4c7fa67bb43e27106c3eceafcdcf79d141def48b6b79d98cba8801",
+    "source": "06f29efdf56f0bc94924b3f4ddf527fb2ab53313",
+    "tracked_changes": false
+  },
+  "quickstart": {
+    "readme_sha256": "a59dd4ca881041bfeda1b4b4ffc3ccfe5b897f0decf80a176343e6b77f77ab13",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.10",
+    "install_source": "aether_protocol_q-0.2.0a1-py3-none-any.whl",
+    "commands_per_person": {
+      "alice": 5,
+      "bob": 5
+    },
+    "floor": 5,
+    "seal_backend": "native",
+    "open_backend": "native",
+    "exact_recovery": true,
+    "payload_sha256": "3c563f5a56a44848ca9c86d5b8c0415e39bbc8b61001ac81719c0f1dadf6d291"
+  },
+  "dpapi": {
+    "prepare": {
+      "phase": "prepare",
+      "results": {
+        "CURRENT_USER.identity": "recovered",
+        "CURRENT_USER.psk": "recovered",
+        "LOCAL_MACHINE.identity": "recovered",
+        "LOCAL_MACHINE.psk": "recovered"
+      },
+      "sha256": "d91db3b5a01c7c47a227d39f6118510ee1a11c6b918dfd87e8c83485ea5572f5"
+    },
+    "owner": {
+      "phase": "owner",
+      "results": {
+        "CURRENT_USER.identity": "recovered",
+        "CURRENT_USER.psk": "recovered",
+        "LOCAL_MACHINE.identity": "recovered",
+        "LOCAL_MACHINE.psk": "recovered"
+      },
+      "sha256": "d91db3b5a01c7c47a227d39f6118510ee1a11c6b918dfd87e8c83485ea5572f5"
+    },
+    "other_account_verified": false
+  },
+  "capability_probe": {
+    "MLKem": false,
+    "MLDsa": false,
+    "Shake256": false,
+    "AesGcm": true
+  },
+  "concurrent_runs": {
+    "checkout_passed": 383,
+    "checkout_skipped": 30,
+    "installed_passed": 109,
+    "failed_in_both": "test_concurrent_processes_and_restart",
+    "isolated_diagnostic_reruns_passed": 8
+  },
+  "sequential_runs": {
+    "checkout_passed": 384,
+    "checkout_skipped": 30,
+    "checkout_warnings": 1,
+    "installed_python_passed": 110,
+    "installed_assembly_sha256": "53874706ed22656039a1105b5274b80b8ec564844af4c590ab1983b8a6c2699b",
+    "replay_exit": 1,
+    "success_report_bytes": 0,
+    "failed_operation": "dotnet seal"
+  }
+}

@@ -7,6 +7,7 @@ RFC 9629 (KEMRecipientInfo), RFC 9936 (ML-KEM in CMS) and RFC 9882 (ML-DSA in CM
 from __future__ import annotations
 
 import base64
+from dataclasses import dataclass
 import datetime
 import os
 import re
@@ -142,9 +143,23 @@ class Certificate:
         return ias
 
 
-def load_private_key(path: Path, family: dict):
+@dataclass(frozen=True, repr=False)
+class _OperationKey:
+    """One validated native key, held for one delivery only."""
+    name: str
+    key: object
+
+
+def load_private_key(path: Path | _OperationKey, family: dict):
     """Load one PKCS#8 ML-KEM or ML-DSA private key. Seed-only and seed+expanded forms are accepted."""
-    data = Path(path).read_bytes()
+    if isinstance(path, _OperationKey):
+        _need(any(name == path.name and cls is not None and isinstance(path.key, cls)
+                  for name, cls in family.values()), "Key does not match the operation")
+        return path.name, path.key
+    return _parse_private_key(Path(path).read_bytes(), family)
+
+
+def _parse_private_key(data: bytes, family: dict):
     blocks = re.findall(rb"-----BEGIN PRIVATE KEY-----([A-Za-z0-9+/=\s]+)-----END PRIVATE KEY-----", data)
     _need(len(blocks) == 1, "Supply exactly one unencrypted PEM private key")
     der = base64.b64decode(b"".join(blocks[0].split()), validate=True)
@@ -465,6 +480,8 @@ class NativeBackend:
         def run():
             if kind == "cert":
                 public = Certificate.from_file(path).public_key()
+            elif isinstance(path, _OperationKey):
+                public = path.key.public_key()
             else:
                 data = Path(path).read_bytes()
                 family = ML_DSA if _private_key_oid(data) in ML_DSA else ML_KEM

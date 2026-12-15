@@ -243,7 +243,7 @@ def test_key_layer_needs_the_v2_layout_and_a_real_key(engines, parties, tmp_path
 def test_command_line_end_to_end_with_slh192_and_a_key_file(provider, tmp_path):
     env = {"PROTOCOL_Q_HOME": str(tmp_path / "home"), "PATH": "/usr/bin:/bin",
            **{k: v for k, v in __import__("os").environ.items()
-              if k in ("LD_LIBRARY_PATH", "PYTHONPATH", "SystemRoot")}}
+              if k.upper() in ("LD_LIBRARY_PATH", "PYTHONPATH", "SYSTEMROOT")}}
     tool = ["--backend", "openssl", "--openssl", str(provider.path), "--sha256", provider.sha256]
 
     def run(*args, ok=True):

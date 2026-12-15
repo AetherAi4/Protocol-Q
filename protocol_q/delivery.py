@@ -13,6 +13,7 @@ from pyasn1_alt_modules import rfc5083, rfc5084, rfc5280, rfc5652, rfc9629
 
 from . import psk as psk_layer
 from .backend import as_backend
+from .keys import IdentityRef, PSKRef
 from .provider import ALGORITHM_NAMES, ORI_KEM, PROFILES, profile
 
 
@@ -181,10 +182,21 @@ def _inner_wire(content, v2):
     return encoder.encode(ci)
 
 
+def _operation_key(key, leaf, *, signing):
+    if not isinstance(key, IdentityRef):
+        return key
+    return key._operation_key(leaf, signing=signing)
+
+
+def _psk_bytes(key):
+    return key._load() if isinstance(key, PSKRef) else key
+
+
 def _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, *, v2, suite="v1"):
     backend = as_backend(backend)
     entry = profile(suite)
     _engine_can(backend, entry)
+    sender_key = _operation_key(sender_key, sender_cert, signing=True)
     _check_keys(backend, entry, recipient_cert, sender_cert, sender_key)
     encrypted = backend.encrypt_cms(data, recipient_cert, entry)
     inner, envelope = _check_inner(encrypted, entry)
@@ -201,6 +213,7 @@ def _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, *, v2, sui
 
 
 def seal(backend, data, recipient_cert, sender_cert, sender_key, suite="v1"):
+    _require(not isinstance(sender_key, IdentityRef), "Use pinned delivery for protected identities")
     return _seal_cms(backend, data, recipient_cert, sender_cert, sender_key, v2=False, suite=suite)
 
 
@@ -215,10 +228,12 @@ def _open_cms(backend, wire, recipient_cert, sender_cert, recipient_key, *, v2, 
     encrypted = backend.verify_cms(wire, sender_cert)
     encrypted = _inner_wire(encrypted, v2)
     _same_suite(outer, _check_inner(encrypted, outer)[0])
+    recipient_key = _operation_key(recipient_key, recipient_cert, signing=False)
     return backend.decrypt_cms(encrypted, recipient_cert, recipient_key)
 
 
 def open_envelope(backend, wire, recipient_cert, sender_cert, recipient_key, min_suite=None):
+    _require(not isinstance(recipient_key, IdentityRef), "Use pinned delivery for protected identities")
     return _open_cms(backend, wire, recipient_cert, sender_cert, recipient_key, v2=False,
                      min_suite=min_suite)
 
@@ -255,6 +270,27 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
     """Seal or open one file. `profile` is the wire layout (v1 or v2); `suite` is the
     algorithm set. `psk` adds or requires the pre-shared key layer (v2 layout only).
     Returns the suite name of the envelope handled."""
+    result, suite = _deliver_payload(
+        backend, action, source, recipient_cert, sender_cert, private_key,
+        sender_sha256=sender_sha256, recipient_sha256=recipient_sha256,
+        profile=profile, suite=suite, min_suite=min_suite, psk=psk)
+    _publish(result, output)
+    return suite
+
+
+def _publish(result: bytes, output: Path):
+    """Stage only after all checks succeed. Never replace an existing file."""
+    with tempfile.TemporaryDirectory(dir=output.parent) as td:
+        staged = Path(td) / "result"
+        with os.fdopen(os.open(staged, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
+            f.write(result)
+        os.link(staged, output)
+
+
+def _deliver_payload(backend, action, source: Path | bytes, recipient_cert, sender_cert,
+                     private_key, *, sender_sha256, recipient_sha256, profile,
+                     suite="v1", min_suite=None, psk=None) -> tuple[bytes, str]:
+    """Apply identical limits, pin checks and CMS policy before either form of publication."""
     if profile not in ("v1", "v2") or action not in ("seal", "open"):
         raise ValueError("Unknown delivery operation or profile")
     v2 = profile == "v2"
@@ -266,13 +302,23 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
     limit = V2_FILE_LIMIT if v2 and action == "seal" else ENVELOPE_LIMIT
     if psk is not None and action == "seal":
         limit -= psk_layer.OVERHEAD
-    with source.open("rb") as stream:
-        data = stream.read(limit + 1)
+    if isinstance(source, bytes):
+        data = source
+    else:
+        with source.open("rb") as stream:
+            data = stream.read(limit + 1)
     if len(data) > limit:
         if v2:
             raise ValueError(f"Input exceeds the Protocol-Q v2 {limit}-byte limit")
         raise ValueError("Input exceeds the 16 MiB in-memory delivery limit")
-    key = private_key.resolve(strict=True)
+    if isinstance(private_key, IdentityRef):
+        from .native import NativeBackend
+        _require(type(backend) is NativeBackend, "Protected identities require the native backend")
+        _require(sender_sha256 is not None and recipient_sha256 is not None,
+                 "Protected identities require both certificate pins")
+        key = private_key
+    else:
+        key = private_key.resolve(strict=True)
     with tempfile.TemporaryDirectory() as folder:
         recipient = _snapshot_cert(recipient_cert, Path(folder) / "recipient.pem", recipient_sha256, strict_der=v2)
         sender = _snapshot_cert(sender_cert, Path(folder) / "sender.pem", sender_sha256, strict_der=v2)
@@ -280,7 +326,7 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
             sender_pin, recipient_pin = bytes.fromhex(sender_sha256), bytes.fromhex(recipient_sha256)
         if action == "seal":
             if psk is not None:
-                data = _pack_frame(psk_layer.wrap(psk, data, sender_pin, recipient_pin),
+                data = _pack_frame(psk_layer.wrap(_psk_bytes(psk), data, sender_pin, recipient_pin),
                                    sender_pin, recipient_pin, _FRAME_MAGIC_PSK)
             elif v2:
                 data = _pack_frame(data, sender_pin, recipient_pin)
@@ -300,11 +346,5 @@ def deliver_file(backend, action, source, output, recipient_cert, sender_cert, p
                     raise ProfileMismatch("This envelope has no pre-shared key layer; refusing to "
                                           "open it as if it had one")
                 if layered:
-                    result = psk_layer.unwrap(psk, result, sender_pin, recipient_pin)
-    # Stage only after every transport check succeeds. A link publishes without replacing an existing file.
-    with tempfile.TemporaryDirectory(dir=output.parent) as td:
-        staged = Path(td) / "result"
-        with os.fdopen(os.open(staged, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as f:
-            f.write(result)
-        os.link(staged, output)
-    return suite
+                    result = psk_layer.unwrap(_psk_bytes(psk), result, sender_pin, recipient_pin)
+    return result, suite

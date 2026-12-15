@@ -1,0 +1,83 @@
+{
+  "label": "measured",
+  "base": "63132f488e62fc0b083229519f0d4d05baa0f8bb",
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "cryptography": "50.0.0",
+    "jsonschema": "4.26.0"
+  },
+  "files_sha256": {
+    "protocol_q/inventory.py": "45050a3e86ee321c320a58e0cf4098f369142041737e37688178d07f21d1f176",
+    "protocol_q/legacy_inventory.py": "a86d6a6eed64872704d871e04f7b2305caecdf711602e4a8cbdc3d967a2319f9",
+    "fixtures/inventory/expected.json": "c88a3d2cf612b5f37fb8d22b99e78a47b0b0fb2a30b002f5c1e3b981dd936d6f",
+    "tests/test_inventory.py": "22457aa57acb180aa3a3b886bc2970229592f3aa8e8fe273aa2d9d0afa8d659b",
+    "tests/test_legacy_inventory.py": "139f40e38d64c7a29b231ecac98e46210cbba946d6784a418912c649b114899e"
+  },
+  "command": "python -m protocol_q inventory fixtures/inventory --legacy-sarif",
+  "stdout_sha256": "3669d9ebd37ddf062fc000939d918dce387fa76d9181d3103fe3886224fafbb9",
+  "installed_wheel_stdout_identical": true,
+  "properties": {
+    "policy": {
+      "version": "protocol-q/legacy-inventory/v1",
+      "keyAlgorithms": [
+        "dh",
+        "dsa",
+        "ec",
+        "ed25519",
+        "ed448",
+        "rsa",
+        "x25519",
+        "x448"
+      ],
+      "signatureSchemes": [
+        "dsa",
+        "ecdsa",
+        "ed25519",
+        "ed448",
+        "rsa-pkcs1v15",
+        "rsa-pss"
+      ]
+    },
+    "policySha256": "e5bb5be6e749fdb392e4392118fc23a2aa375abf4b81efde2e5a161d80ed2bc0",
+    "rules": {
+      "version": "2026-12-04.1",
+      "sha256": "032028b2c8106cd655430c22453bcf404acd786949a107c06f387e732ea78931"
+    },
+    "summary": {
+      "files_seen": 48,
+      "candidates": 45,
+      "records": 50,
+      "distinctClassicalKeys": 24,
+      "resultsByRule": {
+        "PQLEGACY-KEY": 33,
+        "PQLEGACY-SIGNATURE": 15,
+        "PQLEGACY-NOT-INSPECTED": 7
+      }
+    },
+    "footer": "This is a file inventory. It reports which algorithm each key or certificate file uses and which NSA list names that algorithm. It does not see TLS configurations, hardware security modules or cloud key services. Being outside a list is not a finding of breakage."
+  },
+  "schema": {
+    "url": "https://json.schemastore.org/sarif-2.1.0.json",
+    "sha256": "c96eb2d311c37b0a38cbd18c52d79a68f778bbd2d831abed7412d9850740f785",
+    "git_blob_sha1": "a84f8ed002a68052d25256f35a157ee944cc4e6a",
+    "draft7_validation_with_format_checker": "passed"
+  },
+  "baseline": {
+    "command": "python tools/score_inventory.py <temporary receipt>",
+    "correct": 50,
+    "misclassified": 0,
+    "matched_original_stdout_on_corpus": [
+      "table",
+      "--json",
+      "--sarif"
+    ]
+  },
+  "installed_tests": {
+    "command": "python -m pytest -q -rs tests/test_inventory.py tests/test_legacy_inventory.py",
+    "passed": 27,
+    "warnings": 2
+  },
+  "limits": "Synthetic file corpus. No hosted code scanning, Windows or independent release qualification."
+}

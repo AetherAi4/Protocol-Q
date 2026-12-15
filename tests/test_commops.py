@@ -1,6 +1,8 @@
 """Comm-ops mission keys: fixed vectors, every refusal, and a sealed hand-off between two people."""
 import datetime
 import json
+import os
+import subprocess
 
 import pytest
 
@@ -65,7 +67,21 @@ def test_mission_file_is_private_and_never_overwritten(tmp_path):
     mission = new_mission("demo-mission-01", TARGET, "2026-12-31T00:00:00Z")
     path = tmp_path / "mission.json"
     commops.write_mission(mission, path)
-    assert path.stat().st_mode & 0o077 == 0
+    if os.name == "nt":
+        # Windows st_mode cannot represent ACLs. Require only the process SID.
+        check = """
+        $ErrorActionPreference = 'Stop'
+        $acl = [IO.File]::GetAccessControl($env:PQ_TEST_MISSION)
+        $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+        $rules = @($acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier]))
+        if (!$acl.AreAccessRulesProtected -or $rules.Count -ne 1 -or
+            $rules[0].IdentityReference.Value -ne $sid -or
+            $rules[0].AccessControlType -ne 'Allow') { exit 1 }
+        """
+        subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", check],
+                       env=dict(os.environ, PQ_TEST_MISSION=str(path)), timeout=30, check=True)
+    else:
+        assert path.stat().st_mode & 0o077 == 0
     with pytest.raises(FileExistsError):
         commops.write_mission(mission, path)
     assert commops.load_mission(path) == mission
