@@ -473,3 +473,30 @@ before writing any secret. Retain exclusive creation and remove failed outputs.
 This was one Windows account in a managed workspace. It establishes neither
 second-account refusal nor independent offline qualification. Rebuild and
 re-pin the candidate before independent replay. The old wheel lacks this fix.
+
+## Q08 and Q10 — Windows regression, 2026-12-15
+
+The Windows worker emitted CRLF on a byte pipe. Write the exact readiness
+bytes and require the one-byte start signal before attempting a grant.
+The test still requires one successful action, seven operator refusals,
+a denied restart and a single marker. No runtime authentication policy changed.
+
+- One initial focused attempt after the line ending change returned a replay
+  state refusal (exit 3) instead of an operator refusal (exit 2) for a worker.
+  Only one worker succeeded. Cause unconfirmed. The next isolated run passed
+  and five additional runs with diagnostic logging on the error path passed.
+- On the Q03 Windows setup above, the combined source checkout run passed
+  110 tests, 14 deselected in 84.17 seconds. Command from the checkout root
+  with a fresh private basetemp and the pinned Windows dependencies
+
+~~~powershell
+python -m pytest -q -rs tests/test_private_acl.py tests/test_sdk.py tests/test_custody.py tests/test_keys.py tests/test_signatures.py tests/test_history.py tests/test_legacy_inventory.py tests/test_operator_auth.py -k "not openssl and not test_schema_and_determinism and not test_no_plaintext_fallback and not test_no_links_or_special_files" --basetemp=<new-private-directory> --tb=short
+~~~
+
+This covers the 106 selected Python tests plus four ACL tests. No installed
+candidate, NuGet, second account or physical device is claimed by this run.
+WSL was disabled and dotnet --list-sdks returned no SDK. All four PR checks
+failed on e4acb15. Keep PR #21 in draft pending working CI, the two-account
+Windows drill, physical cross-OS token results and a new Linux build with
+updated SBOMs and pins followed by independent disconnected Windows and Linux
+runs. Preserve the prior reports as historical evidence.

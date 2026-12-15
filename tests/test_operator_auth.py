@@ -235,8 +235,10 @@ operator = auth.Operator("alice", lambda: (b"1234567890"*4)[:32])
 def action():
     Path(sys.argv[3]).write_bytes(b"accepted")
     os._exit(0)
-print("ready", flush=True)
-sys.stdin.read(1)
+sys.stdout.buffer.write(b"ready\\n")
+sys.stdout.buffer.flush()
+if sys.stdin.buffer.read(1) != b"x":
+    sys.exit(4)
 try:
     store.run(operator, "68084774", action)
 except auth.ReplayStateRefused:
