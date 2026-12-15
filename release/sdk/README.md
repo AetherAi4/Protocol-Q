@@ -1,16 +1,11 @@
 # Offline SDK preview rehearsal
 
-> **Historical build only.** The pinned wheel predates the Windows account
-> ACL correction. Do not use this kit for release approval. Rebuild from
-> the corrected revision, review new hashes and SBOMs, then repeat both
-> independent runs. Keep the original measurements tied to their source.
-
 **Independent Windows and Linux evidence is pending.** This handoff covers the
 Python SDK wheel and unsigned .NET preview built from
-`d06b0ecb63787011def715eb016f33270a50bd67`. The RC4 export, v2 acceptance
+`28b53b1e2bf7ed7e23577b38f1f59c54e122a576`. The RC4 export, v2 acceptance
 matrix, provider pins and defaults are unchanged. Do not publish these packages.
 
-## Prepare once on Linux x64
+## Prepare once on Windows x64
 
 Use an authenticated checkout containing this handoff and the source commit.
 The builder reads the source from Git. It stages only the named tests, their
@@ -18,8 +13,8 @@ synthetic inventory and public detached vectors, the Windows rehearsal helper
 and the .NET consumer. Keep the transfer directory separate from the trusted
 runner. Use a new output path.
 
-The reference build used CPython 3.12.16, pip 26.3, setuptools 84.2.1, wheel
-0.48.0, packaging 26.4, Git 2.56.1 and .NET SDK 10.0.405. The build environment
+The reference build used CPython 3.12.10, pip 26.3, setuptools 84.2.1, wheel
+0.48.0, packaging 26.4, Git 2.52.0.windows.1 and .NET SDK 10.0.405. The build environment
 and compiler are trusted inputs. Packages for both operating systems come
 from the exact URLs and SHA-256 values in [wheels.json](wheels.json).
 For a disconnected build supply a directory of those exact wheels after
@@ -28,6 +23,11 @@ For a disconnected build supply a directory of those exact wheels after
 ```sh
 python -I release/sdk/build.py ../sdk-kit
 ```
+
+The reference build ran on Windows. Transfer its unchanged output to both
+systems. Linux builds may have different wheel metadata or compiler output.
+A locally rebuilt artifact with a different digest is ineligible for this
+rehearsal. Keep the approved artifact set together.
 
 The builder normalizes ZIP metadata on the unsigned NuGet archive and check
 fixtures. It compares all 19 filenames and digests against
@@ -38,8 +38,8 @@ these hashes independently of that media.
 
 | Trusted input | SHA-256 |
 | --- | --- |
-| candidate.json | `eaa5e7128cc4526dc83c7426ea1dbfdb1c22eba8d48c238afe44c515a5f7979b` |
-| replay.py | `9aca348adae1d50aae815099a3414b211cf28d2ce0208143d2f8f1c112261ad8` |
+| candidate.json | `791744334a76d8426d257aeea9db7664293a2031a1a671f335686f0e4160a0cf` |
+| replay.py | `d951675f85d756c3c351a47109ec7e4bd9f991ac944d309e3666e8dfd72ec2d6` |
 
 [Linux](linux.cdx.json) and [Windows](win32.cdx.json) CycloneDX 1.6 inventories
 describe the installed preview packages, Python runtime dependencies and pytest
@@ -66,7 +66,7 @@ copy of replay.py next to the verified candidate.json, outside the transfer
 directory. Use the following command on both hosts with the appropriate paths.
 
 ```sh
-python -I release/sdk/replay.py ../sdk-kit --sha256 eaa5e7128cc4526dc83c7426ea1dbfdb1c22eba8d48c238afe44c515a5f7979b
+python -I release/sdk/replay.py ../sdk-kit --sha256 791744334a76d8426d257aeea9db7664293a2031a1a671f335686f0e4160a0cf
 ```
 
 Retain stdout as UTF-8 JSON only after exit zero. Save stderr and exit status
@@ -78,8 +78,8 @@ Failures produce no success report. Unsupported providers remain blockers.
 
 The selected tests cover pinned delivery, custody, passwords and keys, detached
 signatures, signer history, legacy inventory and operator authentication.
-Expect 102 tests on Linux and 106 on Windows, with zero skips. The Windows count
-is a collection expectation. The run excludes external OpenSSL cases, SARIF
+Expect 103 tests on Linux and 110 on Windows, with zero skips. The Linux count
+includes the new portable SID parsing test and awaits execution. The run excludes external OpenSSL cases, SARIF
 schema validation and host-inapplicable cases. Hardware and optional integrations
 are separate checks.
 
@@ -91,6 +91,29 @@ Python native byte timings cover 0, 1,024 and 1,048,576 bytes. Each median uses
 excludes identity creation and checks every recovery. Timings describe one
 host and do not establish a performance guarantee.
 
+## Local checks while hosted runners are unavailable
+
+Use a clean checkout and trusted test dependencies. Stage the pinned provider
+with tests/windows_provider.py or tests/posix_providers.py as in
+[the native workflow](../../.github/workflows/native-matrix.yml). Set
+PROTOCOL_Q_OPENSSL and PROTOCOL_Q_OPENSSL_SHA256 from that setup. Compile
+tests/interop/CmsPeer.java with Java 21 and the three Bouncy Castle 1.87 JARs
+after checking their SHA-256 against evidence/cms-interop.json. Set BC_CLASSPATH
+to the class directory and those JARs. Run from the repository root.
+
+```sh
+python tools/local_sdk_checks.py
+```
+
+Save stdout as local evidence only after exit zero. The command runs the six
+native modules with 300 configured fuzz examples, rejects skips and missing
+peer directions, then runs both inventory output modes and checks the SARIF
+version and findings. Check the recorded revision and tracked changes before
+review. Also run the quickstart using tools/quickstart_replay.py with
+docs/quickstart.md and --install-from pointing to the kit wheel. Keep each
+run's receipt. These checks cannot confer a hosted status, run another
+operating system, or replace the v2 offline acceptance or installed SDK tests.
+
 ## Review
 
 ```sh
@@ -101,7 +124,7 @@ Review checks report structure, platform pair, candidate, runner and DLL hashes,
 counts, interop outcomes and timings. Its output is a pair of report hashes.
 The reports are unsigned. Independently authenticate each operator's record,
 match its report digest, check disconnection and machine separation, and retain
-failures alongside reruns. Never substitute the [local run](../../evidence/sdk-linux-local.json)
+failures alongside reruns. Never substitute the [historical Linux run](../../evidence/sdk-linux-local.json)
 for an independent result. Record the [two-account Windows drill](../../docs/windows-custody.md)
 and [physical token transfer](../../docs/token-custody.md) separately. Neither
 is established by this replay. No automatic promotion follows any of these steps.

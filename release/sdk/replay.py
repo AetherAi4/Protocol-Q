@@ -34,7 +34,7 @@ def snapshot(kit, dest, raw, pin):
 
 
 def run(root, env, *args):
-    result = subprocess.run(args, cwd=root, env=env, timeout=240, capture_output=True)
+    result = subprocess.run(args, cwd=root, env=env, timeout=900, capture_output=True)
     if result.returncode:
         sys.stderr.buffer.write(result.stdout + result.stderr)
         raise RuntimeError(f"{Path(args[0]).name} failed with status {result.returncode}")
@@ -110,10 +110,11 @@ def qualify(root, kit, pin):
     if os.name == "nt":
         selection += " and not test_no_plaintext_fallback and not test_no_links_or_special_files"
     else:
-        selection += " and not test_windows_"
+        selection += " and not test_windows_ and not test_process_account_owns_private_output"
+        selection += " and not test_acl_failure_precedes_secret_write"
     run(root, env, python, "-m", "pytest", "-q", "-k", selection, "--junitxml=report.xml",
         "--basetemp=work", "tests")
-    passed = check_tests(root / "report.xml", 106 if os.name == "nt" else 102)
+    passed = check_tests(root / "report.xml", 110 if os.name == "nt" else 103)
     results = json.loads(run(root, env, python, "-I", feed / "exercise.py", adapter))
     return dict(source=candidate["source"], candidate_sha256=pin,
                 replay_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

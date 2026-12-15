@@ -500,3 +500,52 @@ failed on e4acb15. Keep PR #21 in draft pending working CI, the two-account
 Windows drill, physical cross-OS token results and a new Linux build with
 updated SBOMs and pins followed by independent disconnected Windows and Linux
 runs. Preserve the prior reports as historical evidence.
+
+## Q10 — Corrected candidate and local CI, 2026-12-15
+
+Source 28b53b1e2bf7ed7e23577b38f1f59c54e122a576. GitHub check annotations
+for [the PR](https://github.com/AetherAi4/Protocol-Q/pull/21) reported an
+account billing lock before execution for all six jobs. Check runs
+152155995201, 152155994792, 152155994753, 152155994350, 152155993764 and
+152155993269 were queried directly. Do not infer any test result from them.
+
+[Windows evidence](sdk-windows-local.json) and [handoff](../release/sdk/README.md)
+
+- Two clean builds on Windows 10.0.19045 reproduced the same 19-file manifest
+  791744334a76d8426d257aeea9db7664293a2031a1a671f335686f0e4160a0cf.
+  The builder uses an explicit local-only NuGet configuration. The previous
+  Linux wheel, DLL and benchmark receipt remain historical. Hashes for the
+  new Python and NuGet packages and both regenerated SBOMs are in candidate.json.
+- The isolated runner installed from the kit, verified the restored DLL
+  and passed 110 selected Python tests before the first .NET seal failed.
+  Exit 1, zero bytes of success output. A separate .NET 10.0.405 capability
+  probe reported MLKem, MLDsa and Shake256 unsupported and AesGcm supported.
+  No provider fallback. This is a connected local rehearsal.
+- On the source revision with no tracked edits, tools/local_sdk_checks.py
+  passed 101 native tests in 71.14 s, including both Bouncy Castle directions,
+  with PROTOCOL_Q_FUZZ_EXAMPLES=300 and the pinned Windows OpenSSL 4.1.1.
+  Java 21.0.13.1, Bouncy Castle 1.87 JAR hashes checked against cms-interop.json.
+  Javac emitted an access warning closing the archive after producing the
+  peer class. Both inventory formats ran and SARIF 2.1.0 had 71 results.
+- The quickstart initially exited before transfer when a new PowerShell
+  session had no LASTEXITCODE after activation. Initializing it to zero
+  retained the per-command failure checks. The corrected replay installed
+  the wheel with a local wheelhouse and recovered exact bytes in five
+  commands per person. The release gate suite passed 13 tests.
+- On the same host, both prepare and owner phases recovered all four
+  DPAPI fixtures with digest
+  c068828b34f075e612b7abbb6f3d7b9190b054acc0d82539faf30030417711b7.
+  The other phase rejected the same SID before recovery. No second account
+  or disposable physical token was available.
+
+Open gates include the actual other-account check, cross-OS physical token
+exchange, independent disconnected Windows and Linux reports on this exact
+kit and review of local CI coverage. The local commands do not replicate
+the hosted Linux v2 qualification or macOS runner and do not change branch
+protection or hosted statuses. No package publication.
+
+Both regenerated SBOMs passed the CycloneDX 1.6 schema from the specification
+1.6 tag. The initial broader Windows checkout run reported 380 passed,
+30 skipped and 4 failed in 334.47 s. Follow-up required for Windows mission
+file permissions, subprocess SystemRoot forwarding, QR output encoding and
+the missing NumPy test dependency. These results preclude release approval.

@@ -87,10 +87,20 @@ def test_incomplete_coverage(tmp_path, status):
     assert replay.check_tests(report, 1) == 1
 
 
-def test_local_measurements_are_bound_to_candidate():
+def test_reviewer_rejects_stale_and_incomplete_reports():
     from release.sdk import review
 
     raw = (Path(__file__).resolve().parents[1] / "evidence/sdk-linux-local.json").read_bytes()
+    with pytest.raises(ValueError):
+        review.check(raw, "linux")  # The historical report must stay tied to its old pins.
+
+    # In-memory parser fixture only. Never publish it as a measurement.
+    pins = (review.HERE / "candidate.json").read_bytes()
+    sample = json.loads(raw)
+    sample.update(source=json.loads(pins)["source"], candidate_sha256=sha(pins),
+                  replay_sha256=sha((review.HERE / "replay.py").read_bytes()),
+                  dll_sha256=review.DLL, tests_passed=103)
+    raw = json.dumps(sample).encode()
     assert review.check(raw, "linux") == sha(raw)
     with pytest.raises(ValueError):
         review.check(raw, "win32")
@@ -109,3 +119,22 @@ def test_local_measurements_are_bound_to_candidate():
         edit(data)
         with pytest.raises(ValueError):
             review.check(json.dumps(data).encode(), "linux")
+
+
+def test_local_checks_require_complete_matrix_and_findings(tmp_path):
+    from tools.local_sdk_checks import SUITES, check_results
+
+    xml, sarif = tmp_path / "tests.xml", tmp_path / "inventory.sarif"
+    cases = [f'<testcase classname="tests.test_{suite}" name="example"/>' for suite in SUITES]
+    cases += [f'<testcase classname="tests.test_native_interop" name="test_bouncy_castle[{i}]"/>'
+              for i in range(2)]
+    sarif.write_text('{"version":"2.1.0","runs":[{"results":[{}]}]}')
+    for rows in (cases[:-1], cases[1:], cases + ["<testcase><skipped/></testcase>"]):
+        xml.write_text("<testsuite>" + "".join(rows) + "</testsuite>")
+        with pytest.raises(ValueError):
+            check_results(xml, sarif)
+    xml.write_text("<testsuite>" + "".join(cases) + "</testsuite>")
+    assert check_results(xml, sarif) == (len(cases), 1)
+    sarif.write_text('{"version":"2.1.0","runs":[{"results":[]}]}')
+    with pytest.raises(ValueError):
+        check_results(xml, sarif)

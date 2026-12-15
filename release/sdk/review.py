@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DLL = "e6d027dd285e3f8fdf35d046a2fad060f60c63e2e24d36c12341659f65d79292"
+DLL = "53874706ed22656039a1105b5274b80b8ec564844af4c590ab1983b8a6c2699b"
 
 
 def unique(pairs):
@@ -30,7 +30,7 @@ def check(raw, target):
     require(data["target"] == target and data["machine"].lower() in ("amd64", "x86_64"))
     require(data["platform"].startswith("Linux-" if target == "linux" else "Windows-"))
     require(data["dll_sha256"] == DLL and data["dotnet"].startswith("10."))
-    require(data["python"].startswith("3.12.") and data["tests_passed"] == (102 if target == "linux" else 106))
+    require(data["python"].startswith("3.12.") and data["tests_passed"] == (103 if target == "linux" else 110))
     results = data["results"]
     require(results["native_openssl"] and results["warmups"] == 1 and results["samples"] == 11)
     expected = [(s, p, k) for s in ("v1", "cnsa2") for p, k in (("v1", False), ("v2", False), ("v2", True))]

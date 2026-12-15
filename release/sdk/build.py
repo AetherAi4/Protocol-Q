@@ -16,8 +16,8 @@ from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name, parse_wheel_filename
 
 HERE = Path(__file__).resolve().parent
-SOURCE = "d06b0ecb63787011def715eb016f33270a50bd67"
-TESTS = ("sdk", "custody", "keys", "signatures", "history", "legacy_inventory", "operator_auth")
+SOURCE = "28b53b1e2bf7ed7e23577b38f1f59c54e122a576"
+TESTS = ("sdk", "custody", "private_acl", "keys", "signatures", "history", "legacy_inventory", "operator_auth")
 NUGET = "Aether.ProtocolQ.0.2.0-preview.1.nupkg"
 
 
@@ -47,7 +47,7 @@ def sbom(dest, target):
     environment = dict(sys_platform=target, platform_system="Windows" if windows else "Linux",
                        platform_machine="AMD64" if windows else "x86_64", extra="")
     components, graph, versions = [], {}, {}
-    for path in sorted(dest.glob("*.whl")):
+    for path in sorted(dest.glob("*.whl"), key=lambda item: item.name):
         name, version, _, tags = parse_wheel_filename(path.name)
         if not any(t.platform == "any" or (t.platform == "win_amd64" if windows
                                            else t.platform.startswith("manylinux")) for t in tags):
@@ -95,12 +95,15 @@ def build(root, dest):
         z.extractall(root)
     env = dict(os.environ, SOURCE_DATE_EPOCH="1797281912", DOTNET_CLI_TELEMETRY_OPTOUT="1",
                DOTNET_GENERATE_ASPNET_CERTIFICATE="false", DOTNET_NOLOGO="1",
+               APPDATA=str(root), LOCALAPPDATA=str(root), USERPROFILE=str(root),
                NUGET_PACKAGES=str(root / "cache"), DOTNET_CLI_HOME=str(root))
     (root / "NuGet.Config").write_text("<configuration><packageSources><clear/></packageSources></configuration>")
     subprocess.run([sys.executable, "-I", "-m", "pip", "--isolated", "wheel", "--no-index",
                     "--no-deps", "--no-build-isolation", "--no-cache-dir", "-w", dest, "."],
                    cwd=root, env=env, check=True)
-    subprocess.run(["dotnet", "pack", "dotnet/Aether.ProtocolQ", "-c", "Release", "-o", root,
+    subprocess.run(["dotnet", "restore", "dotnet/Aether.ProtocolQ", "--configfile", root / "NuGet.Config",
+                    "-p:NuGetAudit=false", "--no-http-cache"], cwd=root, env=env, check=True)
+    subprocess.run(["dotnet", "pack", "--no-restore", "dotnet/Aether.ProtocolQ", "-c", "Release", "-o", root,
                     "-p:NuGetAudit=false", "-p:UseSharedCompilation=false", f"-p:PathMap={root}=/src"],
                    cwd=root, env=env, check=True)
     archive(root / "checks.zip", "dotnet/Interop", "fixtures/detached", "fixtures/inventory",
@@ -121,8 +124,8 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--cache", type=Path, help="use only pre-fetched locked wheels")
     args = parser.parse_args()
-    if sys.version_info[:2] != (3, 12) or sys.platform != "linux" or sys.implementation.name != "cpython":
-        parser.error("build on Linux CPython 3.12")
+    if sys.version_info[:2] != (3, 12) or sys.platform not in ("win32", "linux") or sys.implementation.name != "cpython":
+        parser.error("build on Windows or Linux CPython 3.12")
     dest = args.destination.absolute()
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         root = Path(tmp)
