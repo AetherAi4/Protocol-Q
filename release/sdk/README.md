@@ -1,11 +1,8 @@
 # Offline SDK preview rehearsal
 
-> **Rehearsal only.** These hashes cover 28b53b1. The later private-file and
-> checkout fixes require a fresh build and new reviewed pins before promotion.
-
 **Independent Windows and Linux evidence is pending.** This handoff covers the
 Python SDK wheel and unsigned .NET preview built from
-`28b53b1e2bf7ed7e23577b38f1f59c54e122a576`. The RC4 export, v2 acceptance
+`06f29efdf56f0bc94924b3f4ddf527fb2ab53313`. The RC4 export, v2 acceptance
 matrix, provider pins and defaults are unchanged. Do not publish these packages.
 
 ## Prepare once on Windows x64
@@ -41,7 +38,7 @@ these hashes independently of that media.
 
 | Trusted input | SHA-256 |
 | --- | --- |
-| candidate.json | `791744334a76d8426d257aeea9db7664293a2031a1a671f335686f0e4160a0cf` |
+| candidate.json | `7d506ad7fdf32c0d82462902fb97addcde9d8bc3cfd61f227402cecfc3c24d72` |
 | replay.py | `d951675f85d756c3c351a47109ec7e4bd9f991ac944d309e3666e8dfd72ec2d6` |
 
 [Linux](linux.cdx.json) and [Windows](win32.cdx.json) CycloneDX 1.6 inventories
@@ -50,6 +47,13 @@ dependencies for each target. Each component identifies its artifact and hash.
 The scope excludes OS libraries, vendored native subcomponents, interpreters,
 bootstrap pip, compilers, optional extras and external providers. The test ZIP
 and exercise script are pinned separately in the candidate manifest.
+
+The local transfer ZIP for this build contains only the 19 files under
+`sdk-kit/`. Its SHA-256 is
+`5d72b06b1d2ffd2011b3622a52be3116f042117cdead55c68b29f762d0d9792e`.
+This identifies the specific transfer container. The runner checks the
+extracted files against the candidate hash above. Obtain the runner and
+pins over a separate trusted channel.
 
 ## Run on two independent machines
 
@@ -61,6 +65,17 @@ directory with restrictive permissions, and a filesystem supporting hard
 links on Linux. Windows tests include explicit machine-scope DPAPI **test**
 records. Never supply production identities, tokens or credentials.
 
+Before scheduling a host, check the .NET runtime on that host. In a local
+net10.0 console project, the following must print four True values. A
+supported Python backend alone is insufficient for the .NET exchange.
+
+```csharp
+using System;
+using System.Security.Cryptography;
+
+Console.WriteLine($"{MLKem.IsSupported} {MLDsa.IsSupported} {Shake256.IsSupported} {AesGcm.IsSupported}");
+```
+
 Disconnect networking before installation and keep it disconnected until
 the process exits. Record how isolation was enforced, the host and runtime
 builds, provider versions, operator, UTC time and trusted revision separately.
@@ -69,7 +84,7 @@ copy of replay.py next to the verified candidate.json, outside the transfer
 directory. Use the following command on both hosts with the appropriate paths.
 
 ```sh
-python -I release/sdk/replay.py ../sdk-kit --sha256 791744334a76d8426d257aeea9db7664293a2031a1a671f335686f0e4160a0cf
+python -I release/sdk/replay.py ../sdk-kit --sha256 7d506ad7fdf32c0d82462902fb97addcde9d8bc3cfd61f227402cecfc3c24d72
 ```
 
 Retain stdout as UTF-8 JSON only after exit zero. Save stderr and exit status

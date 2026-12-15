@@ -574,3 +574,52 @@ assertion rerun and full regression. The final test edit and test-extra
 declaration are pending verification. Rebuild from this corrected source
 after verification. The kit for 28b53b1 remains evidence for that revision
 only. No independent or hosted success is claimed.
+
+## Windows rebuild from 06f29ef, 2026-12-15
+
+[Local results](sdk-windows-06f29ef.json) and [transfer instructions](../release/sdk/README.md).
+The Windows session recovered. Verified Git source 06f29efdf56f0bc94924b3f4ddf527fb2ab53313.
+The protected mission ACL regression passed on Windows 10 build 19045 with
+CPython 3.12.10. The four failures from the previous broad checkout run
+did not recur. Both builds used the cached dependencies and .NET SDK 10.0.405.
+
+- Two fresh builds matched all 19 files. Rechecked all members of the
+  local transfer ZIP against the manifest. New candidate SHA-256
+  7d506ad7fdf32c0d82462902fb97addcde9d8bc3cfd61f227402cecfc3c24d72.
+  Both updated inventories passed CycloneDX 1.6 Draft7 validation.
+  The release gate suite passed 13 tests.
+- Clean source local SDK checks passed 101 native tests, including both
+  Bouncy Castle directions, with 300 configured fuzz examples. The inventory
+  smoke test reported 71 SARIF results. The quickstart installed the new
+  wheel using only the wheelhouse and recovered the exact payload.
+- The DPAPI prepare and fresh owner processes both recovered all four records.
+  The other-account command on the older fixture recognized the same SID and
+  rejected the phase before recovery. This cannot establish cross-account
+  protection. Transfer only the new fixture to a disposable second account
+  on the same host. Its SHA-256 is
+  d91db3b5a01c7c47a227d39f6118510ee1a11c6b918dfd87e8c83485ea5572f5.
+- Overlapping checkout and installed runs each failed the eight-worker replay
+  test. Each produced a single successful worker and two state refusals in
+  place of two ordinary denials. The restart assertion was not reached in
+  those failures. The checkout had 383 passes, one failure and 30 skips.
+  The installed set had 109 passes and one failure. Eight isolated diagnostic
+  reruns passed, retaining all assertions and printing exception details only
+  on state refusal. The cause is unconfirmed. Preserve these failures.
+
+The sequential checkout rerun passed 384 with 30 skips and one warning
+in 190.81 seconds. The separate installed replay then passed all 110
+selected Python tests and verified the NuGet consumer DLL. It exited 1 on
+the first .NET seal and wrote zero report bytes. The .NET 10.0.405 probe
+on Windows 10.0.19045 returned False for MLKem, MLDsa and Shake256 and
+True for AesGcm. No fallback or success claim.
+
+Still required before merge
+
+1. Distinct disposable SID on this same host with the matching fixture.
+   Confirm both user refusals and both explicitly permitted machine recoveries.
+2. A physical test token with a disposable key, pinned modules and operators
+   on two OSes. Verify exchange, negative controls and hardware provenance.
+3. Independent disconnected Windows and Linux operators with supported
+   .NET providers, the identical kit, authenticated records and both reports.
+   Review the intermittent state refusals before acceptance. Local CI
+   does not satisfy hosted checks or establish independent execution.

@@ -16,7 +16,7 @@ from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name, parse_wheel_filename
 
 HERE = Path(__file__).resolve().parent
-SOURCE = "28b53b1e2bf7ed7e23577b38f1f59c54e122a576"
+SOURCE = "06f29efdf56f0bc94924b3f4ddf527fb2ab53313"
 TESTS = ("sdk", "custody", "private_acl", "keys", "signatures", "history", "legacy_inventory", "operator_auth")
 NUGET = "Aether.ProtocolQ.0.2.0-preview.1.nupkg"
 

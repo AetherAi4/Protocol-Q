@@ -6,7 +6,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "53fb440f43bc6db8be063fe1d0002978017b8b8ea9049a5e5e64a6e74df4bea6"
+          "content": "87bf584278f7b2b75bc4001816f914dea621115ead18d7fe78c37c3f2863c8ae"
         }
       ],
       "name": "aether-protocol-q",
@@ -323,7 +323,7 @@
     "properties": [
       {
         "name": "protocol-q:source",
-        "value": "28b53b1e2bf7ed7e23577b38f1f59c54e122a576"
+        "value": "06f29efdf56f0bc94924b3f4ddf527fb2ab53313"
       },
       {
         "name": "protocol-q:target",
