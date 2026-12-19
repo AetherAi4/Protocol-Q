@@ -22,8 +22,9 @@ EXAMPLES = int(os.environ.get("PROTOCOL_Q_WORDS_EXAMPLES", "2000"))
 
 
 def _q(*args, cwd, env, ok=True):
-    p = subprocess.run([sys.executable, "-m", "protocol_q", *args], cwd=cwd, env=env,
-                       capture_output=True, text=True, timeout=120)
+    p = subprocess.run([sys.executable, "-m", "protocol_q", *args], cwd=cwd,
+                       env=dict(env, PYTHONIOENCODING="utf-8"),
+                       capture_output=True, encoding="utf-8", timeout=120)
     assert (p.returncode == 0) == ok, p.stderr
     return p
 

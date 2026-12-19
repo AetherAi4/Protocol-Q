@@ -238,6 +238,7 @@ class Item:
     signature: dict = field(default_factory=dict)
     not_before: str = ""
     not_after: str = ""
+    line: int = 1  # Internal location for the opt-in migration report.
 
 
 class _FileParser:
@@ -273,20 +274,28 @@ def parse_bytes(rel, data):
         return p.items
     blocks = list(PEM_BLOCK.finditer(data))
     if blocks:
+        line, offset = 1, 0
         for block in blocks:
+            line += data.count(b"\n", offset, block.start())
+            offset = block.start()
+            start = len(p.items)
             _parse_pem_block(p, block.group(1).decode("ascii"), block.group(0))
+            for item in p.items[start:]:
+                item.line = line
         return p.items
     if data.lstrip().startswith(b"-----BEGIN"):
         p.status(UNPARSEABLE, "pem")
         return p.items
-    ssh_lines = [line.strip() for line in data.splitlines() if line.strip().startswith(SSH_PUBLIC_PREFIXES)]
+    ssh_lines = [(number, line.strip()) for number, line in enumerate(data.splitlines(), 1)
+                 if line.strip().startswith(SSH_PUBLIC_PREFIXES)]
     if ssh_lines:
         from cryptography.hazmat.primitives import serialization as s
-        for line in ssh_lines:
+        for number, line in ssh_lines:
             try:
                 p.public("public-key", s.load_ssh_public_key(line), "openssh")
             except Exception:
                 p.status(UNPARSEABLE, "openssh")
+            p.items[-1].line = number
         return p.items
     _parse_der(p, data)
     return p.items
@@ -646,8 +655,11 @@ def add_inventory_command(commands):
     fmt = cmd.add_mutually_exclusive_group()
     fmt.add_argument("--json", action="store_true", help="Machine-readable report")
     fmt.add_argument("--sarif", action="store_true", help="SARIF 2.1.0 for GitHub code scanning")
+    fmt.add_argument("--legacy-sarif", action="store_true",
+                     help="SARIF migration inventory of classical keys, signatures and inspection gaps")
     cmd.add_argument("--output", type=Path, help="Write the report here instead of standard output")
-    cmd.add_argument("--fail-on", choices=["outside"], help="Exit 1 when any key or signature is outside the NSA suites")
+    cmd.add_argument("--fail-on", choices=["outside", "legacy"],
+                     help="Exit 1 for outside-suite records, or legacy matches with --legacy-sarif")
     cmd.add_argument("--rules", type=Path, help="Rules file (default: the copy shipped in the package)")
     return cmd
 
@@ -671,6 +683,12 @@ def run_inventory(args):
     problem = _cryptography_ready()
     if problem:
         sys.stderr.write(f"protocol-q inventory: {problem}\n")
+        return 2
+    if getattr(args, "legacy_sarif", False):
+        from .legacy_inventory import run
+        return run(args)
+    if args.fail_on == "legacy":
+        sys.stderr.write("protocol-q inventory: --fail-on legacy requires --legacy-sarif\n")
         return 2
     if not args.path.exists():
         sys.stderr.write(f"protocol-q inventory: {args.path} does not exist\n")

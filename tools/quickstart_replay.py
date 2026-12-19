@@ -42,7 +42,7 @@ def run_lines(lines, cwd, env):
     """Run one person's commands in one shell, so venv activation carries through."""
     if WINDOWS:
         translated = [ln.replace(". pq/bin/activate", r"pq\Scripts\Activate.ps1") for ln in lines]
-        script = "\n".join(["$ErrorActionPreference = 'Stop'"] + [
+        script = "\n".join(["$ErrorActionPreference = 'Stop'", "$global:LASTEXITCODE = 0"] + [
             f"{ln}\nif ($LASTEXITCODE -ne 0) {{ exit $LASTEXITCODE }}" for ln in translated])
         argv = ["pwsh", "-NoProfile", "-Command", script]
     else:

@@ -61,8 +61,8 @@ def new_mission(mission_id: str, target_digest: str, not_after: str) -> dict:
 
 def write_mission(mission: dict, path: Path) -> None:
     data = json.dumps(_validate(mission), sort_keys=True, separators=(",", ":")).encode("ascii")
-    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as stream:
-        stream.write(data)
+    from .identity import write_private
+    write_private(path, data)
 
 
 def load_mission(path: Path) -> dict:

@@ -13,7 +13,7 @@ import pytest
 
 pytest.importorskip("cryptography")
 
-from protocol_q import inventory as inv  # noqa: E402
+from protocol_q import inventory as inv, legacy_inventory  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "fixtures" / "inventory"
@@ -40,6 +40,7 @@ def renderings(report):
         "json": json.dumps(report, indent=2),
         "table": inv.render_table(report),
         "sarif": json.dumps(inv.render_sarif(report), indent=2),
+        "legacy": json.dumps(legacy_inventory.scan(CORPUS), indent=2),
     }
 
 
@@ -208,7 +209,7 @@ def test_rendered_reports_avoid_verdict_words_and_carry_footer(renderings, repor
         lowered = lowered.lower()
         for word in BANNED:
             assert word not in lowered, f"{name} report contains {word!r}"
-    for name in ("table", "json", "sarif"):
+    for name in ("table", "json", "sarif", "legacy"):
         assert "file inventory" in renderings[name]
         assert "does not see TLS configurations, hardware security modules or cloud key services" in renderings[name]
         assert "not a finding of breakage" in renderings[name]
